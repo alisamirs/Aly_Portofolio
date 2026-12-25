@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ThemePicker } from "./ThemePicker";
+import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
 type Collection = {
   key: string;
@@ -116,9 +117,6 @@ export default function PortfolioHome() {
   return (
     <main className="min-h-screen overflow-auto bg-root text-text-primary noise-overlay">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-16">
-        <div className="mb-2 flex justify-end">
-          <ThemePicker />
-        </div>
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative">
@@ -189,14 +187,18 @@ export default function PortfolioHome() {
               <p className="font-heading text-sm tracking-wide text-text-secondary">Senior Associate</p>
             </div>
           </div>
-          <a
+          <div className="flex items-center gap-3">
+            <SoundtrackControl />
+            <ThemePicker />
+            <a
               href="https://www.linkedin.com/in/ali-samir-ifrdip-aa-and-fm-acca-in-progress-ab2b26109/"
               target="_blank"
               rel="noreferrer"
               className="rounded-lg border border-border-medium bg-elevated px-4 py-2 text-sm text-text-secondary transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            LinkedIn profile ↗
-          </a>
+            >
+              LinkedIn profile ↗
+            </a>
+          </div>
         </header>
 
         <section className="mt-16 w-full">

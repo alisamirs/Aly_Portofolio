@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ThemePicker } from "./ThemePicker";
+import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
 interface Article {
   slug: string;
@@ -66,6 +67,7 @@ export default function ArticlesPage() {
             >
               Portfolio
             </a>
+            <SoundtrackControl />
             <ThemePicker />
           </div>
         </header>

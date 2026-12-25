@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { articles, type ArticleRecord } from "../data/articles";
 import { ThemePicker } from "./ThemePicker";
+import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
 const articleBodies = import.meta.glob<string>("../articles/*.md", { eager: true, query: "?raw", import: "default" });
 
@@ -77,7 +78,10 @@ export default function ArticlesCollectionPage() {
           <a href={import.meta.env.BASE_URL} className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent">← Portfolio</a>
         )}
       </div>
-      <ThemePicker />
+      <div className="flex items-center gap-3">
+        <SoundtrackControl />
+        <ThemePicker />
+      </div>
     </header>
     {selected ? <Reader article={selected} /> : <>
       <section className="max-w-3xl py-12 sm:py-16"><p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Writing · Audit · Accounting</p><h1 className="mt-4 font-heading text-4xl leading-tight text-text-primary sm:text-6xl">Articles</h1><p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg">A growing collection of practical notes on audit, accounting, and professional development.</p></section>

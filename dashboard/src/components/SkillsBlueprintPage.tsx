@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ThemePicker } from "./ThemePicker";
+import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
 type Skill = {
   id: string;
@@ -154,6 +155,7 @@ export default function SkillsBlueprintPage() {
               SLIDE {String(activeProfileSlide + 1).padStart(2, "0")} / 02
             </span>
           )}
+          <SoundtrackControl />
           <ThemePicker />
         </div>
       </header>

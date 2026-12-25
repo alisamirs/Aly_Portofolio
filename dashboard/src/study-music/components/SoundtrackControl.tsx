@@ -151,13 +151,13 @@ export function SoundtrackControl() {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-4 right-4 z-[100] flex flex-col items-center gap-1.5"
+      className="group relative inline-flex shrink-0 flex-col items-center"
     >
       {isOpen && (
         <section
           id="soundtrack-editor"
           aria-label="Soundtrack settings"
-          className="absolute bottom-full right-0 mb-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-border-medium bg-root/95 p-4 text-text-primary shadow-2xl backdrop-blur-xl"
+          className="absolute right-0 top-full z-[100] mt-9 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-border-medium bg-root/95 p-4 text-text-primary shadow-2xl backdrop-blur-xl"
         >
           <div className="mb-4 flex items-center gap-2 border-b border-border-subtle pb-3">
             <SlidersHorizontal className="h-4 w-4 text-accent" />
@@ -218,7 +218,7 @@ export function SoundtrackControl() {
         title={`${isPlaying ? "Pause" : "Play"} ${preset.name}`}
         onClick={() => void togglePlayback()}
         disabled={isBusy}
-        className={`flex h-12 w-12 items-center justify-center rounded-full border shadow-lg backdrop-blur-xl transition disabled:cursor-wait disabled:opacity-70 ${
+        className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-xl transition disabled:cursor-wait disabled:opacity-70 ${
           isPlaying
             ? "border-accent/60 bg-accent/20 text-accent"
             : "border-border-medium bg-root/90 text-text-secondary hover:border-accent/50 hover:text-accent"
@@ -231,7 +231,11 @@ export function SoundtrackControl() {
         aria-expanded={isOpen}
         aria-controls="soundtrack-editor"
         onClick={() => setIsOpen((open) => !open)}
-        className="rounded-full border border-border-subtle bg-root/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-text-secondary shadow-md backdrop-blur-xl transition hover:border-accent/50 hover:text-accent"
+        className={`absolute left-1/2 top-full z-[101] -translate-x-1/2 whitespace-nowrap rounded-full border border-border-subtle bg-root/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-text-secondary shadow-md backdrop-blur-xl transition-all hover:border-accent/50 hover:text-accent ${
+          isOpen
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100"
+        }`}
       >
         Edit
       </button>
