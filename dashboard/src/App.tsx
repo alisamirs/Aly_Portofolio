@@ -42,6 +42,7 @@ const PathFinderModal = lazy(() => import("./components/PathFinderModal"));
 const KeyboardShortcutsHelp = lazy(
   () => import("./components/KeyboardShortcutsHelp"),
 );
+const StudyMusicApp = lazy(() => import("./study-music/App"));
 
 const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 const SESSION_TOKEN_KEY = "understand-anything-token";
@@ -97,6 +98,18 @@ function App() {
   }, []);
 
     const collection = new URLSearchParams(window.location.search).get("collection");
+
+    if (collection === "study-music") {
+      return (
+        <I18nProvider language="en">
+          <ThemeProvider>
+            <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-root text-text-secondary">Loading soundscape...</div>}>
+              <StudyMusicApp />
+            </Suspense>
+          </ThemeProvider>
+        </I18nProvider>
+      );
+    }
 
     if (collection === "blueprint") {
       return (

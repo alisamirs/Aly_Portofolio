@@ -8,7 +8,6 @@ type Collection = {
   description: string;
   action: string;
   available: boolean;
-  href?: string;
 };
 
 const collections: Collection[] = [
@@ -29,15 +28,6 @@ const collections: Collection[] = [
   available: true,
   },
   {
-    key: "study-music",
-    eyebrow: "OPEN-SOURCE PROJECT",
-    title: "Study Music & Ambient Soundscape",
-    description: "A study-focused soundscape with generative music, ambient audio, and a Pomodoro study timer.",
-    action: "Explore the project",
-    available: true,
-    href: "https://github.com/alisamirs/Study-Music-Ambient-Sound",
-  },
-  {
     key: "tx-uk",
     eyebrow: "ACCA · PASSED EXAM",
     title: "Taxation — TX-UK",
@@ -53,6 +43,14 @@ const collections: Collection[] = [
     description:
       "Explore a connected study map of selected IFRS, IAS, and related interpretation topics, built from the IFRS Study collection.",
     action: "Open IFRS knowledge graph",
+    available: true,
+  },
+  {
+    key: "study-music",
+    eyebrow: "STUDY APP",
+    title: "Study Music & Ambient Soundscape",
+    description: "A study-focused soundscape with generative music, ambient audio, and a Pomodoro study timer.",
+    action: "Open the app",
     available: true,
   },
   {
@@ -230,26 +228,14 @@ export default function PortfolioHome() {
               <h2 className="mt-8 font-heading text-2xl text-text-primary">{collection.title}</h2>
               <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{collection.description}</p>
               {collection.available ? (
-                collection.href ? (
-                  <a
-                    href={collection.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 flex items-center justify-between rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-left text-sm font-medium text-accent transition-colors hover:bg-accent/20"
-                  >
-                    {collection.action}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => openCollection(collection.key)}
-                    className="mt-6 flex items-center justify-between rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-left text-sm font-medium text-accent transition-colors hover:bg-accent/20"
-                  >
-                    {collection.action}
-                    <span aria-hidden="true">→</span>
-                  </button>
-                )
+                <button
+                  type="button"
+                  onClick={() => openCollection(collection.key)}
+                  className="mt-6 flex items-center justify-between rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-left text-sm font-medium text-accent transition-colors hover:bg-accent/20"
+                >
+                  {collection.action}
+                  <span aria-hidden="true">→</span>
+                </button>
               ) : (
                 <div className="mt-6 rounded-lg border border-border-subtle bg-elevated/60 px-4 py-3 text-sm text-text-muted">{collection.action}</div>
               )}
