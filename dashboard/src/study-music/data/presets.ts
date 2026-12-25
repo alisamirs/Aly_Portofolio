@@ -114,7 +114,7 @@ export const STUDY_PRESETS: AudioPreset[] = [
       vinyl: 0.1,
     },
     binauralFreq: 8,
-    visualizerTheme: 'aura',
+    visualizerTheme: 'waves',
     tags: ['Organic Kalimba', 'Natural Flow', 'Stress Relief'],
   },
   {
@@ -143,7 +143,7 @@ export const STUDY_PRESETS: AudioPreset[] = [
       vinyl: 0.4,
     },
     binauralFreq: 14,
-    visualizerTheme: 'zen',
+    visualizerTheme: 'equalizer',
     tags: ['Cozy Atmosphere', 'Focus Jazz', 'Warmth'],
   },
   {
@@ -174,5 +174,34 @@ export const STUDY_PRESETS: AudioPreset[] = [
     binauralFreq: 40, // 40Hz Gamma wave for maximum cognitive processing
     visualizerTheme: 'waves',
     tags: ['40Hz Gamma', 'Peak Focus', 'Exam Prep'],
+  },
+  {
+    id: 'neon-nights',
+    name: 'Neon Nights',
+    category: '80s-vibe',
+    description: 'Original synthwave with bright analog-style chords and shimmering arpeggios for a retro night drive.',
+    icon: 'Zap',
+    bpm: 92,
+    key: 'F',
+    scale: 'minor',
+    chordProgression: [
+      ['F2', 'Ab2', 'C3', 'Eb3'],
+      ['Db2', 'F2', 'Ab2', 'C3'],
+      ['Ab2', 'C3', 'Eb3', 'G3'],
+      ['Eb2', 'G2', 'Bb2', 'Db3'],
+    ],
+    levels: {
+      keys: 0.65,
+      pad: 0.8,
+      arp: 0.85,
+      binaural: 0,
+      rain: 0,
+      wind: 0,
+      fire: 0,
+      vinyl: 0.1,
+    },
+    binauralFreq: 8,
+    visualizerTheme: 'equalizer',
+    tags: ['Synthwave', 'Retro', 'Night Drive'],
   },
 ];

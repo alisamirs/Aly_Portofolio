@@ -1,4 +1,4 @@
-export type PresetCategory = 'lofi' | 'ambient' | 'binaural' | 'nature' | 'focus';
+export type PresetCategory = 'lofi' | 'ambient' | 'binaural' | 'nature' | 'focus' | '80s-vibe';
 
 export interface AudioPreset {
   id: string;
@@ -68,5 +68,5 @@ export interface StudyLog {
   presetUsed: string;
 }
 
-export type VisualizerMode = 'waves' | 'aura' | 'starfield' | 'equalizer' | 'zen';
+export type VisualizerMode = 'waves' | 'starfield' | 'equalizer';
 

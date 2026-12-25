@@ -192,6 +192,11 @@ class AudioEngine {
 
     this.currentPreset = preset;
     this.lastMixerState = mixer;
+    const isEightiesVibe = preset.category === '80s-vibe';
+    this.keysSynth.set({ oscillator: { type: isEightiesVibe ? 'sawtooth' : 'sine' } });
+    this.padSynth.set({ oscillator: { type: isEightiesVibe ? 'sawtooth' : 'triangle' } });
+    this.arpSynth.set({ oscillator: { type: isEightiesVibe ? 'square' : 'sine' } });
+    this.filter.frequency.rampTo(isEightiesVibe ? 5200 : 2400, 0.5);
     Tone.getTransport().bpm.value = mixer.tempo || preset.bpm;
 
     // Ensure master is unmuted and playing state is active before applying volumes

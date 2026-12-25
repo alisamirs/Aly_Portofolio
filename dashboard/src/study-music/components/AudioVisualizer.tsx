@@ -75,33 +75,6 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
           }
           ctx.stroke();
         }
-      } else if (mode === 'aura') {
-        // Concentric Glowing Aura Rings
-        const centerX = width / 2;
-        const centerY = height / 2;
-        const ringCount = 5;
-
-        for (let r = 0; r < ringCount; r++) {
-          const index = r * 8;
-          const rawVal = audioValues[index] || -60;
-          const normVal = Math.max(0, (rawVal + 80) / 80);
-
-          const radius =
-            (60 + r * 35) * window.devicePixelRatio +
-            (isPlaying ? normVal * 45 * window.devicePixelRatio : Math.sin(phase + r) * 10);
-
-          ctx.beginPath();
-          ctx.arc(centerX, centerY, Math.max(10, radius), 0, Math.PI * 2);
-          const previousAlpha = ctx.globalAlpha;
-          ctx.globalAlpha = 0.15 + (ringCount - r) * 0.12;
-          ctx.strokeStyle = accent.accentBright;
-          ctx.lineWidth = (2 + r * 0.5) * window.devicePixelRatio;
-          ctx.shadowBlur = 15;
-          ctx.shadowColor = accent.accent;
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-          ctx.globalAlpha = previousAlpha;
-        }
       } else if (mode === 'equalizer') {
         // Minimalist Smooth Bar Equalizer
         const barCount = 28;
@@ -149,28 +122,6 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
           ctx.shadowBlur = 0;
           ctx.globalAlpha = previousAlpha;
         }
-      } else if (mode === 'zen') {
-        // Breathing Zen Pulsing Mandala
-        const centerX = width / 2;
-        const centerY = height / 2;
-        const breathRadius =
-          (90 + Math.sin(phase * 0.5) * 25) * window.devicePixelRatio;
-
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, breathRadius, 0, Math.PI * 2);
-        const zenGrad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, breathRadius);
-        zenGrad.addColorStop(0, accent.accentBright);
-        zenGrad.addColorStop(1, 'transparent');
-        ctx.fillStyle = zenGrad;
-        const previousAlpha = ctx.globalAlpha;
-        ctx.globalAlpha = 0.25;
-        ctx.fill();
-
-        ctx.strokeStyle = accent.accentBright;
-        ctx.globalAlpha = 0.4;
-        ctx.lineWidth = 2 * window.devicePixelRatio;
-        ctx.stroke();
-        ctx.globalAlpha = previousAlpha;
       }
 
       animationFrameId = requestAnimationFrame(render);

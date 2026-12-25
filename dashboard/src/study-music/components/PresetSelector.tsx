@@ -12,6 +12,7 @@ interface Props {
 
 const CATEGORIES: { id: PresetCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All Presets' },
+  { id: '80s-vibe', label: '🕶️ 80s Vibe' },
   { id: 'focus', label: '🧠 Deep Focus' },
   { id: 'lofi', label: '☕ Lofi & Chill' },
   { id: 'ambient', label: '🌌 Ethereal Ambient' },

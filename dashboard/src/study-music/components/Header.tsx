@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play, Pause, Headphones, Eye } from 'lucide-react';
 import { AudioPreset, VisualizerMode } from '../types';
+import { ThemePicker } from '../../components/ThemePicker';
 
 interface Props {
   activePreset: AudioPreset;
@@ -12,10 +13,8 @@ interface Props {
 
 const VISUALIZER_MODES: { id: VisualizerMode; label: string }[] = [
   { id: 'waves', label: '🌊 Waves' },
-  { id: 'aura', label: '⭕ Aura' },
   { id: 'starfield', label: '✨ Stars' },
   { id: 'equalizer', label: '📊 Equalizer' },
-  { id: 'zen', label: '🧘 Zen' },
 ];
 
 export const Header: React.FC<Props> = ({
@@ -48,6 +47,7 @@ export const Header: React.FC<Props> = ({
 
         {/* Action Controls */}
         <div className="flex items-center gap-3">
+          <ThemePicker />
           <a
             href={import.meta.env.BASE_URL}
             aria-label="Return to Portfolio"
