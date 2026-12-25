@@ -82,26 +82,16 @@ export function SoundtrackControl() {
 
   useEffect(() => {
     if (!claimInitialSoundtrackAutoplay()) return;
-    const promptTimer = window.setTimeout(() => {
-      setError("Your browser may block autoplay. Click the speaker to start the soundtrack.");
-      setIsOpen(true);
-    }, 1500);
     void import("../lib/audioEngine")
       .then(({ audioEngine }) => audioEngine.startPreset(preset, mixer))
       .then(() => {
-        window.clearTimeout(promptTimer);
         setIsPlaying(true);
         setError("");
-        setIsOpen(false);
         announceSoundtrackPlayback(true);
       })
       .catch((cause: unknown) => {
-        window.clearTimeout(promptTimer);
         console.warn("Initial soundtrack autoplay was blocked or unavailable.", cause);
-        setError("Autoplay may be blocked. Click the speaker to start the soundtrack.");
-        setIsOpen(true);
-      })
-    return () => window.clearTimeout(promptTimer);
+      });
   }, []);
 
   async function togglePlayback() {

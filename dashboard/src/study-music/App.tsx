@@ -265,6 +265,11 @@ export default function App() {
     }));
   };
 
+  const today = new Date().toDateString();
+  const todayLogs = logs.filter(
+    (log) => new Date(log.timestamp).toDateString() === today,
+  );
+
   return (
     <div className="study-music-theme min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased">
       {/* Top Header */}
@@ -351,6 +356,7 @@ export default function App() {
           <div className="lg:col-span-1">
             <PomodoroTimer
               timer={timer}
+              sessionsDone={todayLogs.length}
               onUpdateTimer={setTimer}
               onTimerComplete={handleTimerComplete}
             />
@@ -423,7 +429,7 @@ export default function App() {
           <StudyGoals
             goal={goal}
             onUpdateGoal={setGoal}
-            logs={logs}
+            logs={todayLogs}
             onAddLog={handleAddManualLog}
           />
         )}

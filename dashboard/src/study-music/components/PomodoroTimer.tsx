@@ -5,12 +5,14 @@ import confetti from 'canvas-confetti';
 
 interface Props {
   timer: TimerState;
+  sessionsDone: number;
   onUpdateTimer: (updater: (prev: TimerState) => TimerState) => void;
   onTimerComplete: (completedMode: TimerMode) => void;
 }
 
 export const PomodoroTimer: React.FC<Props> = ({
   timer,
+  sessionsDone,
   onUpdateTimer,
   onTimerComplete,
 }) => {
@@ -167,7 +169,7 @@ export const PomodoroTimer: React.FC<Props> = ({
         {/* Sessions Counter Badge */}
         <div className="flex items-center gap-1.5 text-xs text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded-lg border border-indigo-800/40">
           <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>{timer.sessionsCompleted} Sessions Done</span>
+          <span>{sessionsDone} Sessions Done</span>
         </div>
       </div>
 
