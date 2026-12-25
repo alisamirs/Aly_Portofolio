@@ -12,6 +12,7 @@ import { audioEngine } from './lib/audioEngine';
 import {
   announceSoundtrackMixer,
   announceSoundtrackPlayback,
+  claimInitialSoundtrackAutoplay,
   createSoundtrackMixer,
   getSelectedSoundtrackPreset,
   getSoundtrackPlaybackState,
@@ -29,6 +30,9 @@ export default function App() {
   // 1. Audio State
   const [activePreset, setActivePreset] = useState<AudioPreset>(getSelectedSoundtrackPreset);
   const [isPlaying, setIsPlaying] = useState<boolean>(getSoundtrackPlaybackState);
+  const [isStartingAudio, setIsStartingAudio] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [soundtrackError, setSoundtrackError] = useState("");
   const [visualizerMode, setVisualizerMode] = useState<VisualizerMode>(activePreset.visualizerTheme);
 
   // 2. Mixer State initialized from preset
@@ -79,6 +83,19 @@ export default function App() {
 
   // Active Tab View on Mobile / Tablet
   const [activeTab, setActiveTab] = useState<'presets' | 'mixer' | 'goals'>('presets');
+
+  useEffect(() => {
+    if (!claimInitialSoundtrackAutoplay()) return;
+    void audioEngine.startPreset(activePreset, mixer)
+      .then(() => {
+        setIsPlaying(true);
+        announceSoundtrackPlayback(true);
+      })
+      .catch((cause: unknown) => {
+        console.warn("Initial soundtrack autoplay was blocked or unavailable.", cause);
+        setAutoplayBlocked(true);
+      });
+  }, []);
 
   useEffect(() => {
     const handlePresetChange = (event: Event) => {
@@ -136,6 +153,9 @@ export default function App() {
 
   // Handle Preset Change
   const handleSelectPreset = async (preset: AudioPreset) => {
+    if (isStartingAudio) return;
+    setIsStartingAudio(true);
+    setSoundtrackError("");
     setActivePreset(preset);
     setVisualizerMode(preset.visualizerTheme);
     saveSelectedSoundtrackPreset(preset.id);
@@ -143,21 +163,40 @@ export default function App() {
     const newMixer = createSoundtrackMixer(preset, mixer.masterVolume);
     setMixer(newMixer);
 
-    await audioEngine.startPreset(preset, newMixer);
-    setIsPlaying(true);
-    announceSoundtrackPlayback(true);
+    try {
+      await audioEngine.startPreset(preset, newMixer);
+      setIsPlaying(true);
+      setAutoplayBlocked(false);
+      announceSoundtrackPlayback(true);
+    } catch (cause) {
+      console.error("Could not start the selected soundscape.", cause);
+      setSoundtrackError("This soundscape could not start. Check your browser audio settings.");
+    } finally {
+      setIsStartingAudio(false);
+    }
   };
 
   // Toggle Master Play / Pause
   const handleTogglePlay = async () => {
-    if (!isPlaying) {
-      await audioEngine.startPreset(activePreset, mixer);
-      setIsPlaying(true);
-      announceSoundtrackPlayback(true);
-    } else {
-      audioEngine.pause();
-      setIsPlaying(false);
-      announceSoundtrackPlayback(false);
+    if (isStartingAudio) return;
+    setIsStartingAudio(true);
+    setSoundtrackError("");
+    try {
+      if (!isPlaying) {
+        await audioEngine.startPreset(activePreset, mixer);
+        setIsPlaying(true);
+        announceSoundtrackPlayback(true);
+        setAutoplayBlocked(false);
+      } else {
+        audioEngine.pause();
+        setIsPlaying(false);
+        announceSoundtrackPlayback(false);
+      }
+    } catch (cause) {
+      console.error("Could not change soundtrack playback.", cause);
+      setSoundtrackError("Soundtrack playback failed. Check your browser audio settings.");
+    } finally {
+      setIsStartingAudio(false);
     }
   };
 
@@ -227,10 +266,17 @@ export default function App() {
       <Header
         activePreset={activePreset}
         isPlaying={isPlaying}
+        isStarting={isStartingAudio}
         onTogglePlay={handleTogglePlay}
         visualizerMode={visualizerMode}
         onChangeVisualizerMode={setVisualizerMode}
       />
+      {(autoplayBlocked || soundtrackError) && (
+        <p role="status" className="mx-auto mt-2 w-full max-w-7xl px-4 text-xs text-text-secondary">
+          {soundtrackError ||
+            "Your browser blocked autoplay. Choose Play Soundscape to start Neon Nights."}
+        </p>
+      )}
 
       {/* Main Workspace Layout */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-6">

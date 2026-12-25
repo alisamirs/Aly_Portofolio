@@ -3,13 +3,15 @@ import type { AudioPreset, MixerState } from "./types";
 
 const PRESET_STORAGE_KEY = "study-music-preset";
 const VOLUME_STORAGE_KEY = "study-music-master-volume";
+const AUTOPLAY_ATTEMPT_STORAGE_KEY = "study-music-autoplay-attempted";
 export const PRESET_CHANGED_EVENT = "study-music:preset-changed";
 export const VOLUME_CHANGED_EVENT = "study-music:volume-changed";
 export const MIXER_CHANGED_EVENT = "study-music:mixer-changed";
 export const PLAYBACK_CHANGED_EVENT = "study-music:playback-changed";
-export const DEFAULT_PRESET_ID = "celestial-space";
+export const DEFAULT_PRESET_ID = "neon-nights";
 const DEFAULT_MASTER_VOLUME = 0.85;
 let soundtrackIsPlaying = false;
+let initialAutoplayClaimed = false;
 
 export function getSelectedSoundtrackPreset(): AudioPreset {
   try {
@@ -84,6 +86,18 @@ export function announceSoundtrackPlayback(isPlaying: boolean): void {
 
 export function getSoundtrackPlaybackState(): boolean {
   return soundtrackIsPlaying;
+}
+
+export function claimInitialSoundtrackAutoplay(): boolean {
+  if (initialAutoplayClaimed || soundtrackIsPlaying) return false;
+  initialAutoplayClaimed = true;
+  try {
+    if (localStorage.getItem(AUTOPLAY_ATTEMPT_STORAGE_KEY)) return false;
+    localStorage.setItem(AUTOPLAY_ATTEMPT_STORAGE_KEY, "true");
+  } catch {
+    // Limit this to one attempt for the current page when storage is unavailable.
+  }
+  return true;
 }
 
 export function announceSoundtrackMixer(mixer: MixerState): void {

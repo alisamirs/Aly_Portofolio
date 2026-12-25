@@ -5,6 +5,7 @@ import type { AudioPreset, MixerState } from "../types";
 import {
   announceSoundtrackMixer,
   announceSoundtrackPlayback,
+  claimInitialSoundtrackAutoplay,
   createSoundtrackMixer,
   getSelectedSoundtrackPreset,
   getSoundtrackMasterVolume,
@@ -78,6 +79,20 @@ export function SoundtrackControl() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!claimInitialSoundtrackAutoplay()) return;
+    void import("../lib/audioEngine")
+      .then(({ audioEngine }) => audioEngine.startPreset(preset, mixer))
+      .then(() => {
+        setIsPlaying(true);
+        announceSoundtrackPlayback(true);
+      })
+      .catch((cause: unknown) => {
+        console.warn("Initial soundtrack autoplay was blocked or unavailable.", cause);
+        setError("Autoplay may be blocked. Click the speaker to start the soundtrack.");
+      })
+  }, []);
 
   async function togglePlayback() {
     if (isBusy) return;
@@ -216,7 +231,7 @@ export function SoundtrackControl() {
         type="button"
         aria-label={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
         aria-pressed={isPlaying}
-        title={`${isPlaying ? "Pause" : "Play"} ${preset.name}`}
+        title={error || `${isPlaying ? "Pause" : "Play"} ${preset.name}`}
         onClick={() => void togglePlayback()}
         disabled={isBusy}
         className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-xl transition disabled:cursor-wait disabled:opacity-70 ${

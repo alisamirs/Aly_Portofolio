@@ -4,6 +4,7 @@ import { AudioPreset, MixerState } from '../types';
 class AudioEngine {
   private isInitialized = false;
   private isPlaying = false;
+  private initializationPromise: Promise<void> | null = null;
 
   // Master & Effects
   private masterVolumeNode!: Tone.Volume;
@@ -55,7 +56,17 @@ class AudioEngine {
 
   public async init() {
     if (this.isInitialized) return;
+    if (this.initializationPromise) return this.initializationPromise;
+    this.initializationPromise = this.initialize();
+    try {
+      await this.initializationPromise;
+    } catch (cause) {
+      this.initializationPromise = null;
+      throw cause;
+    }
+  }
 
+  private async initialize() {
     await Tone.start();
 
     // Master bus

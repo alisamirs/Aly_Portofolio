@@ -6,6 +6,7 @@ import { ThemePicker } from '../../components/ThemePicker';
 interface Props {
   activePreset: AudioPreset;
   isPlaying: boolean;
+  isStarting: boolean;
   onTogglePlay: () => void;
   visualizerMode: VisualizerMode;
   onChangeVisualizerMode: (mode: VisualizerMode) => void;
@@ -20,6 +21,7 @@ const VISUALIZER_MODES: { id: VisualizerMode; label: string }[] = [
 export const Header: React.FC<Props> = ({
   activePreset,
   isPlaying,
+  isStarting,
   onTogglePlay,
   visualizerMode,
   onChangeVisualizerMode,
@@ -47,7 +49,6 @@ export const Header: React.FC<Props> = ({
 
         {/* Action Controls */}
         <div className="flex items-center gap-3">
-          <ThemePicker />
           <a
             href={import.meta.env.BASE_URL}
             aria-label="Return to Portfolio"
@@ -57,6 +58,7 @@ export const Header: React.FC<Props> = ({
             <span aria-hidden="true" className="sm:hidden">←</span>
             <span className="hidden sm:inline">← Portfolio</span>
           </a>
+          <ThemePicker />
           {/* Visualizer Mode Switcher */}
           <div className="hidden md:flex items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
             <span className="px-2 text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
@@ -79,8 +81,10 @@ export const Header: React.FC<Props> = ({
 
           {/* Master Play/Pause Header Button */}
           <button
-            onClick={onTogglePlay}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md ${
+            onClick={() => void onTogglePlay()}
+            disabled={isStarting}
+            title={isStarting ? 'Starting soundscape...' : undefined}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-md disabled:cursor-wait disabled:opacity-70 ${
               isPlaying
                 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-950/40'
                 : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-950/40'
