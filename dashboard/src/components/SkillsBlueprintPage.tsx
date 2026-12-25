@@ -8,13 +8,6 @@ type Skill = {
   details: string;
 };
 
-type SkillDraft = Omit<Skill, "id">;
-
-type SkillState = {
-  skills: Skill[];
-  notice: string;
-};
-
 type AmbientAudio = {
   context: AudioContext;
   master: GainNode;
@@ -22,9 +15,7 @@ type AmbientAudio = {
   timer: number;
 };
 
-const STORAGE_KEY = "portfolio-blueprint-skills-v1";
-
-const starterSkills: Skill[] = [
+const skills: Skill[] = [
   {
     id: "banking-audit",
     name: "Banking & financial services audit",
@@ -83,13 +74,6 @@ const starterSkills: Skill[] = [
   },
 ];
 
-const emptyDraft: SkillDraft = {
-  name: "",
-  category: "",
-  overview: "",
-  details: "",
-};
-
 const chords = [
   [146.83, 220, 293.66],
   [116.54, 174.61, 233.08],
@@ -97,53 +81,13 @@ const chords = [
   [130.81, 196, 261.63],
 ];
 
-function isSkill(value: unknown): value is Skill {
-  if (typeof value !== "object" || value === null) return false;
-  const skill = value as Record<string, unknown>;
-  return (
-    typeof skill.id === "string" &&
-    typeof skill.name === "string" &&
-    typeof skill.category === "string" &&
-    typeof skill.overview === "string" &&
-    typeof skill.details === "string"
-  );
-}
-
-function loadSkills(): SkillState {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === null) return { skills: starterSkills, notice: "" };
-
-    const parsed: unknown = JSON.parse(saved);
-    if (Array.isArray(parsed) && parsed.every(isSkill)) {
-      return { skills: parsed, notice: "" };
-    }
-
-    return {
-      skills: starterSkills,
-      notice: "Saved skills could not be read. The starter list is shown instead.",
-    };
-  } catch (error) {
-    console.error("Could not load saved blueprint skills.", error);
-    return {
-      skills: starterSkills,
-      notice: "Saved skills could not be loaded. The starter list is shown instead.",
-    };
-  }
-}
-
 export default function SkillsBlueprintPage() {
-  const [skillState, setSkillState] = useState(loadSkills);
-  const [status, setStatus] = useState(skillState.notice);
   const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
   const [activeSkillId, setActiveSkillId] = useState<string | null>(null);
-  const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
-  const [draft, setDraft] = useState<SkillDraft>(emptyDraft);
   const [soundOn, setSoundOn] = useState(false);
   const [soundError, setSoundError] = useState("");
   const audioRef = useRef<AmbientAudio | null>(null);
   const slideViewportRef = useRef<HTMLDivElement>(null);
-  const skills = skillState.skills;
   const activeIndex = Math.max(0, skills.findIndex((skill) => skill.id === activeSkillId));
 
   useEffect(() => {
@@ -168,50 +112,9 @@ export default function SkillsBlueprintPage() {
     [],
   );
 
-  function persistSkills(nextSkills: Skill[]) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSkills));
-      setSkillState({ skills: nextSkills, notice: "" });
-      setStatus("Changes saved in this browser.");
-    } catch (error) {
-      console.error("Could not save blueprint skills.", error);
-      setStatus("Changes could not be saved. Check this browser's storage settings.");
-    }
-  }
-
-  function openEditor(skill: Skill) {
-    setEditingSkillId(skill.id);
-    setDraft({ name: skill.name, category: skill.category, overview: skill.overview, details: skill.details });
-    setStatus("");
-  }
-
-  function saveSkill(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!editingSkillId) return;
-
-    const normalizedDraft = {
-      name: draft.name.trim(),
-      category: draft.category.trim(),
-      overview: draft.overview.trim(),
-      details: draft.details.trim(),
-    };
-
-    if (!normalizedDraft.name || !normalizedDraft.category || !normalizedDraft.overview) {
-      setStatus("Add a name, category, and overview before saving.");
-      return;
-    }
-
-    const nextSkills = skills.map((skill) =>
-      skill.id === editingSkillId ? { ...skill, ...normalizedDraft } : skill,
-    );
-    persistSkills(nextSkills);
-    setEditingSkillId(null);
-  }
-
   function openSkill(skillId: string) {
     setActiveSkillId(skillId);
     setSelectedSkillId(skillId);
-    setStatus("");
   }
 
   function goToSlide(index: number) {
@@ -293,8 +196,6 @@ export default function SkillsBlueprintPage() {
   }
 
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
-  const editingSkill = skills.find((skill) => skill.id === editingSkillId);
-  const isEditorOpen = Boolean(editingSkill);
 
   return (
     <main className="relative h-screen overflow-hidden bg-[#070b13] text-[#e8edf5]">
@@ -423,41 +324,10 @@ export default function SkillsBlueprintPage() {
                 <p className="font-mono text-xs tracking-[0.3em] text-cyan-200/65">FIELD NOTES / 01</p>
                 <h1 className="mt-5 font-heading text-5xl leading-tight text-white sm:text-7xl">Blueprint</h1>
                 <p className="mt-5 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
-                  A living record of the skills, tools, and experience that shape my work. Open a profile to explore it, or edit an existing entry.
+                  A living record of the skills, tools, and experience that shape my work. Open a profile to explore it.
                 </p>
               </div>
             </div>
-
-            {status && <p className="mt-6 text-sm text-cyan-100/75" role="status">{status}</p>}
-
-            {isEditorOpen && (
-              <form onSubmit={saveSkill} className="mt-10 grid gap-5 rounded-2xl border border-cyan-100/20 bg-white/[0.04] p-6 sm:grid-cols-2 sm:p-8">
-                <div className="sm:col-span-2">
-                  <h2 className="font-heading text-2xl text-white">Edit skill</h2>
-                  <p className="mt-2 text-sm text-white/50">Changes are saved in this browser.</p>
-                </div>
-                <label className="grid gap-2 text-xs uppercase tracking-[0.16em] text-white/60">
-                  Skill name
-                  <input required value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} className="rounded-lg border border-white/15 bg-black/25 px-4 py-3 text-sm normal-case tracking-normal text-white outline-none focus:border-cyan-100/60" />
-                </label>
-                <label className="grid gap-2 text-xs uppercase tracking-[0.16em] text-white/60">
-                  Category
-                  <input required value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} className="rounded-lg border border-white/15 bg-black/25 px-4 py-3 text-sm normal-case tracking-normal text-white outline-none focus:border-cyan-100/60" />
-                </label>
-                <label className="grid gap-2 text-xs uppercase tracking-[0.16em] text-white/60 sm:col-span-2">
-                  Overview
-                  <textarea required rows={2} value={draft.overview} onChange={(event) => setDraft({ ...draft, overview: event.target.value })} className="resize-y rounded-lg border border-white/15 bg-black/25 px-4 py-3 text-sm normal-case leading-6 tracking-normal text-white outline-none focus:border-cyan-100/60" />
-                </label>
-                <label className="grid gap-2 text-xs uppercase tracking-[0.16em] text-white/60 sm:col-span-2">
-                  Details
-                  <textarea rows={4} value={draft.details} onChange={(event) => setDraft({ ...draft, details: event.target.value })} className="resize-y rounded-lg border border-white/15 bg-black/25 px-4 py-3 text-sm normal-case leading-6 tracking-normal text-white outline-none focus:border-cyan-100/60" />
-                </label>
-                <div className="flex flex-wrap gap-3 sm:col-span-2">
-                  <button type="submit" className="rounded-full bg-cyan-100 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-950 transition hover:bg-white">Save skill</button>
-                  <button type="button" onClick={() => { setEditingSkillId(null); setStatus(""); }} className="rounded-full border border-white/15 px-6 py-3 text-xs uppercase tracking-[0.16em] text-white/65 transition hover:border-white/35 hover:text-white">Cancel</button>
-                </div>
-              </form>
-            )}
 
             <section className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Skills">
               {skills.map((skill, index) => (
@@ -470,20 +340,17 @@ export default function SkillsBlueprintPage() {
                     <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-cyan-100 transition hover:text-white">
                       Open profile <span aria-hidden="true">↗</span>
                     </button>
-                    <div className="flex gap-3">
-                      <button type="button" onClick={() => openEditor(skill)} className="text-xs text-white/45 transition hover:text-cyan-100">Edit</button>
-                    </div>
                   </div>
                 </article>
               ))}
             </section>
             {skills.length === 0 && (
               <p className="mt-12 rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-white/50">
-                Add skills to the starter list in the repository to populate your blueprint.
+                No skills have been added to the repository list yet.
               </p>
             )}
             <p className="mt-10 border-t border-white/10 pt-5 text-xs text-white/35">
-              Your edits stay in this browser on this device.
+              Skills are maintained in the portfolio repository.
             </p>
           </div>
         </div>
