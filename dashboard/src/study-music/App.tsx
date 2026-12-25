@@ -86,15 +86,20 @@ export default function App() {
 
   useEffect(() => {
     if (!claimInitialSoundtrackAutoplay()) return;
+    const promptTimer = window.setTimeout(() => setAutoplayBlocked(true), 1500);
     void audioEngine.startPreset(activePreset, mixer)
       .then(() => {
+        window.clearTimeout(promptTimer);
         setIsPlaying(true);
+        setAutoplayBlocked(false);
         announceSoundtrackPlayback(true);
       })
       .catch((cause: unknown) => {
+        window.clearTimeout(promptTimer);
         console.warn("Initial soundtrack autoplay was blocked or unavailable.", cause);
         setAutoplayBlocked(true);
       });
+    return () => window.clearTimeout(promptTimer);
   }, []);
 
   useEffect(() => {

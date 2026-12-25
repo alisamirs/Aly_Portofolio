@@ -56,7 +56,10 @@ class AudioEngine {
 
   public async init() {
     if (this.isInitialized) return;
-    if (this.initializationPromise) return this.initializationPromise;
+    if (this.initializationPromise) {
+      await Tone.start();
+      return this.initializationPromise;
+    }
     this.initializationPromise = this.initialize();
     try {
       await this.initializationPromise;
@@ -68,6 +71,9 @@ class AudioEngine {
 
   private async initialize() {
     await Tone.start();
+    if (Tone.getContext().state !== 'running') {
+      throw new Error('Audio playback requires a user interaction in this browser.');
+    }
 
     // Master bus
     this.masterVolumeNode = new Tone.Volume(0).toDestination();

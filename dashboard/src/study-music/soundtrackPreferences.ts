@@ -3,7 +3,6 @@ import type { AudioPreset, MixerState } from "./types";
 
 const PRESET_STORAGE_KEY = "study-music-preset";
 const VOLUME_STORAGE_KEY = "study-music-master-volume";
-const AUTOPLAY_ATTEMPT_STORAGE_KEY = "study-music-autoplay-attempted";
 export const PRESET_CHANGED_EVENT = "study-music:preset-changed";
 export const VOLUME_CHANGED_EVENT = "study-music:volume-changed";
 export const MIXER_CHANGED_EVENT = "study-music:mixer-changed";
@@ -91,12 +90,6 @@ export function getSoundtrackPlaybackState(): boolean {
 export function claimInitialSoundtrackAutoplay(): boolean {
   if (initialAutoplayClaimed || soundtrackIsPlaying) return false;
   initialAutoplayClaimed = true;
-  try {
-    if (localStorage.getItem(AUTOPLAY_ATTEMPT_STORAGE_KEY)) return false;
-    localStorage.setItem(AUTOPLAY_ATTEMPT_STORAGE_KEY, "true");
-  } catch {
-    // Limit this to one attempt for the current page when storage is unavailable.
-  }
   return true;
 }
 
