@@ -76,7 +76,6 @@ export default function ArticlesCollectionPage() {
         ) : (
           <a href={import.meta.env.BASE_URL} className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent">← Portfolio</a>
         )}
-        <span className="font-heading text-lg text-text-primary">Articles</span>
       </div>
       <ThemePicker />
     </header>
