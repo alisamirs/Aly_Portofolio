@@ -10,6 +10,7 @@ import { STUDY_PRESETS } from './data/presets';
 import type { AudioPreset, MixerState, TimerState, StudyGoal, StudyLog, VisualizerMode, TimerMode } from './types';
 import { audioEngine } from './lib/audioEngine';
 import { Sparkles, Sliders, Music, Target, Brain, Info } from 'lucide-react';
+import './theme.css';
 
 export default function App() {
   // 1. Audio State
@@ -189,7 +190,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased">
+    <div className="study-music-theme min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white antialiased">
       {/* Top Header */}
       <Header
         activePreset={activePreset}

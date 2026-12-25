@@ -1,0 +1,61 @@
+.study-music-theme {
+  --color-slate-950: var(--color-root);
+  --color-slate-900: var(--color-surface);
+  --color-slate-800: var(--color-elevated);
+  --color-slate-700: var(--color-border-medium);
+  --color-slate-500: var(--color-text-muted);
+  --color-slate-400: var(--color-text-secondary);
+  --color-slate-300: var(--color-text-secondary);
+  --color-slate-200: var(--color-text-primary);
+  --color-slate-100: var(--color-text-primary);
+
+  --color-indigo-950: var(--color-panel);
+  --color-indigo-800: var(--color-accent-overlay-border);
+  --color-indigo-600: var(--color-accent);
+  --color-indigo-500: var(--color-accent-dim);
+  --color-indigo-400: var(--color-accent-bright);
+  --color-indigo-300: var(--color-accent-bright);
+  --color-purple-600: var(--color-accent-dim);
+
+  --color-emerald-600: var(--color-accent);
+  --color-emerald-500: var(--color-accent-dim);
+  --color-emerald-400: var(--color-accent-bright);
+  --color-emerald-300: var(--color-accent-bright);
+  --color-teal-400: var(--color-accent-bright);
+  --color-yellow-400: var(--color-accent-bright);
+  --color-amber-600: var(--color-accent);
+  --color-amber-500: var(--color-accent);
+  --color-amber-400: var(--color-accent-bright);
+
+  --study-on-accent: var(--color-root);
+}
+
+[data-theme="light"] .study-music-theme {
+  --study-on-accent: var(--color-text-primary);
+}
+
+[data-theme="light"] .study-music-theme [class~="text-slate-950"] {
+  color: var(--color-text-primary);
+}
+
+.study-music-theme [class~="bg-indigo-600"],
+.study-music-theme [class~="bg-indigo-600/90"],
+.study-music-theme [class~="bg-indigo-500"],
+.study-music-theme [class~="bg-emerald-600"],
+.study-music-theme [class~="bg-amber-600"],
+.study-music-theme [class~="from-indigo-500"][class~="to-purple-600"] {
+  color: var(--study-on-accent);
+}
+
+.study-music-theme [class~="hover:bg-indigo-600"]:hover,
+.study-music-theme [class~="hover:bg-indigo-500"]:hover,
+.study-music-theme [class~="hover:bg-emerald-500"]:hover,
+.study-music-theme [class~="hover:bg-amber-500"]:hover {
+  color: var(--study-on-accent);
+}
+
+.study-music-theme::selection,
+.study-music-theme *::selection {
+  background: var(--color-accent);
+  color: var(--study-on-accent);
+}

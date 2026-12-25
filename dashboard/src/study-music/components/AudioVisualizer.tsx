@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { VisualizerMode } from '../types';
 import { audioEngine } from '../lib/audioEngine';
+import { getAccent } from '../../themes/presets';
+import { useTheme } from '../../themes/ThemeContext';
 
 interface Props {
   mode: VisualizerMode;
@@ -10,6 +12,8 @@ interface Props {
 
 export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = '' }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { config, preset } = useTheme();
+  const accent = getAccent(preset, config.accentId);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -45,8 +49,14 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
         for (let w = 0; w < waveCount; w++) {
           ctx.beginPath();
           const gradient = ctx.createLinearGradient(0, 0, width, 0);
-          gradient.addColorStop(0, w === 0 ? '#818cf8' : w === 1 ? '#34d399' : '#f472b6');
-          gradient.addColorStop(1, w === 0 ? '#6366f1' : w === 1 ? '#059669' : '#db2777');
+          gradient.addColorStop(
+            0,
+            w === 0 ? accent.accentBright : w === 1 ? accent.accent : accent.accentDim,
+          );
+          gradient.addColorStop(
+            1,
+            w === 0 ? accent.accent : w === 1 ? accent.accentDim : accent.accentBright,
+          );
           ctx.strokeStyle = gradient;
 
           for (let x = 0; x < width; x += 8) {
@@ -82,12 +92,15 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
 
           ctx.beginPath();
           ctx.arc(centerX, centerY, Math.max(10, radius), 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(129, 140, 248, ${0.15 + (ringCount - r) * 0.12})`;
+          const previousAlpha = ctx.globalAlpha;
+          ctx.globalAlpha = 0.15 + (ringCount - r) * 0.12;
+          ctx.strokeStyle = accent.accentBright;
           ctx.lineWidth = (2 + r * 0.5) * window.devicePixelRatio;
           ctx.shadowBlur = 15;
-          ctx.shadowColor = '#6366f1';
+          ctx.shadowColor = accent.accent;
           ctx.stroke();
           ctx.shadowBlur = 0;
+          ctx.globalAlpha = previousAlpha;
         }
       } else if (mode === 'equalizer') {
         // Minimalist Smooth Bar Equalizer
@@ -106,8 +119,8 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
           const y = (height - barHeight) / 2;
 
           const barGrad = ctx.createLinearGradient(x, y, x, y + barHeight);
-          barGrad.addColorStop(0, '#a7f3d0');
-          barGrad.addColorStop(1, '#6366f1');
+          barGrad.addColorStop(0, accent.accentBright);
+          barGrad.addColorStop(1, accent.accent);
 
           ctx.fillStyle = barGrad;
           ctx.beginPath();
@@ -127,11 +140,14 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
 
           ctx.beginPath();
           ctx.arc(pX, pY, size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(224, 231, 255, ${0.2 + Math.sin(phase + i) * 0.3})`;
+          const previousAlpha = ctx.globalAlpha;
+          ctx.globalAlpha = Math.max(0, 0.2 + Math.sin(phase + i) * 0.3);
+          ctx.fillStyle = accent.accentBright;
           ctx.shadowBlur = 10;
-          ctx.shadowColor = '#818cf8';
+          ctx.shadowColor = accent.accent;
           ctx.fill();
           ctx.shadowBlur = 0;
+          ctx.globalAlpha = previousAlpha;
         }
       } else if (mode === 'zen') {
         // Breathing Zen Pulsing Mandala
@@ -143,14 +159,18 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
         ctx.beginPath();
         ctx.arc(centerX, centerY, breathRadius, 0, Math.PI * 2);
         const zenGrad = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, breathRadius);
-        zenGrad.addColorStop(0, 'rgba(167, 243, 208, 0.25)');
-        zenGrad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        zenGrad.addColorStop(0, accent.accentBright);
+        zenGrad.addColorStop(1, 'transparent');
         ctx.fillStyle = zenGrad;
+        const previousAlpha = ctx.globalAlpha;
+        ctx.globalAlpha = 0.25;
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(167, 243, 208, 0.4)';
+        ctx.strokeStyle = accent.accentBright;
+        ctx.globalAlpha = 0.4;
         ctx.lineWidth = 2 * window.devicePixelRatio;
         ctx.stroke();
+        ctx.globalAlpha = previousAlpha;
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -161,7 +181,7 @@ export const AudioVisualizer: React.FC<Props> = ({ mode, isPlaying, className = 
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [mode, isPlaying]);
+  }, [mode, isPlaying, accent.accent, accent.accentDim, accent.accentBright]);
 
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-slate-950/80 border border-slate-800/80 backdrop-blur-md ${className}`}>
