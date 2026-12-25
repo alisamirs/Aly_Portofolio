@@ -6,7 +6,7 @@ const collections = [
     key: "blueprint",
     eyebrow: "SKILLS",
     title: "Blueprint",
-    description: "A living blueprint of my professional skills, experience, and the work behind them.",
+    description: "A blueprint of my professional skills, experience, and the work behind them. A living record of the skills, tools, and experience that shape my work. ",
     action: "Explore my skills",
     available: true,
   },
@@ -41,7 +41,7 @@ const collections = [
     eyebrow: "ACCA · PASSED EXAM",
     title: "Financial Management",
     description:
-      "A future knowledge base for finance techniques, decision-making, valuation, and performance analysis.",
+      "(Coming soon) A knowledge base for finance techniques, decision-making, valuation, and performance analysis.",
     action: "Collection coming soon",
     available: false,
   },
@@ -50,7 +50,7 @@ const collections = [
     eyebrow: "ACCA · PASSED EXAM",
     title: "Audit & Assurance",
     description:
-      "A future knowledge base for audit planning, risk, evidence, controls, and assurance conclusions.",
+      "(Coming soon) A knowledge base for audit planning, risk, evidence, controls, and assurance conclusions.",
     action: "Collection coming soon",
     available: false,
   },
@@ -182,7 +182,7 @@ export default function PortfolioHome() {
           </a>
         </header>
 
-        <section className="mt-16 max-w-3xl">
+        <section className="mt-16 max-w-3x3">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Audit & Assurance - AA Platform</p>
           <h1 className="mt-4 font-heading text-4xl leading-tight tracking-tight text-text-primary sm:text-6xl">
 

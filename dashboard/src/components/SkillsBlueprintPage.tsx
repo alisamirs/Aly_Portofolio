@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ThemePicker } from "./ThemePicker";
 
 type Skill = {
   id: string;
@@ -198,48 +199,49 @@ export default function SkillsBlueprintPage() {
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
 
   return (
-    <main className="relative h-screen overflow-hidden bg-[#070b13] text-[#e8edf5]">
+    <main className="relative h-screen overflow-hidden bg-root text-text-primary">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_38%,rgba(39,91,130,0.25),transparent_52%),radial-gradient(ellipse_at_12%_85%,rgba(26,57,82,0.2),transparent_42%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_38%,var(--glow-accent),transparent_52%),radial-gradient(ellipse_at_12%_85%,var(--color-accent-overlay-bg),transparent_42%)]"
       />
-      <header className="absolute inset-x-0 top-0 z-30 flex h-20 items-center justify-between border-b border-white/10 bg-[#070b13]/80 px-5 backdrop-blur-xl sm:px-10">
+      <header className="absolute inset-x-0 top-0 z-30 flex h-20 items-center justify-between border-b border-border-subtle bg-root/80 px-5 backdrop-blur-xl sm:px-10">
         <div className="flex min-w-0 items-center gap-4">
           {selectedSkill ? (
             <button
               type="button"
               onClick={() => setSelectedSkillId(null)}
-              className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-white/70 transition hover:border-cyan-200/50 hover:text-cyan-100"
+              className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent"
             >
               ← Blueprint
             </button>
           ) : (
             <a
               href={import.meta.env.BASE_URL}
-              className="rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-white/70 transition hover:border-cyan-200/50 hover:text-cyan-100"
+              className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent"
             >
               ← Portfolio
             </a>
           )}
           <div className="hidden min-w-0 sm:block">
-            <p className="truncate text-[10px] uppercase tracking-[0.3em] text-cyan-200/70">Professional archive</p>
-            <p className="truncate text-sm tracking-wide text-white/90">Blueprint / Skills</p>
+            <p className="truncate text-[10px] uppercase tracking-[0.3em] text-accent/70">Professional archive</p>
+            <p className="truncate text-sm tracking-wide text-text-primary">Blueprint / Skills</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           {selectedSkill && skills.length > 0 && (
-            <span className="hidden font-mono text-xs tracking-[0.2em] text-white/50 sm:inline">
+            <span className="hidden font-mono text-xs tracking-[0.2em] text-text-muted sm:inline">
               {String(activeIndex + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}
             </span>
           )}
+          <ThemePicker />
           <button
             type="button"
             aria-pressed={soundOn}
             onClick={toggleSoundtrack}
             className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
               soundOn
-                ? "border-cyan-200/50 bg-cyan-200/10 text-cyan-100"
-                : "border-white/15 text-white/65 hover:border-white/35 hover:text-white"
+                ? "border-accent/50 bg-accent/10 text-accent"
+                : "border-border-medium text-text-secondary hover:border-accent/40 hover:text-accent"
             }`}
           >
             {soundOn ? "Soundtrack on" : "Soundtrack off"}
@@ -248,7 +250,7 @@ export default function SkillsBlueprintPage() {
       </header>
 
       {soundError && (
-        <p className="absolute right-5 top-24 z-30 max-w-sm rounded-lg border border-rose-200/20 bg-[#070b13]/90 px-4 py-3 text-sm text-rose-100" role="status">
+        <p className="absolute right-5 top-24 z-30 max-w-sm rounded-lg border border-diff-changed/30 bg-elevated/95 px-4 py-3 text-sm text-diff-changed" role="status">
           {soundError}
         </p>
       )}
@@ -267,27 +269,27 @@ export default function SkillsBlueprintPage() {
               data-skill-slide={skill.id}
               className="relative flex min-h-[calc(100vh-5rem)] snap-start items-center px-6 py-12 sm:px-14 lg:px-24"
             >
-              <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-cyan-100/10 lg:block">
-                <div className="absolute inset-[12%] rounded-full border border-cyan-100/10" />
-                <div className="absolute inset-[26%] rounded-full border border-cyan-100/10" />
-                <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-cyan-100/10 to-transparent" />
-                <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-cyan-100/10 to-transparent" />
-                <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_22px_rgba(165,243,252,0.8)]" />
+              <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-accent/10 lg:block">
+                <div className="absolute inset-[12%] rounded-full border border-accent/10" />
+                <div className="absolute inset-[26%] rounded-full border border-accent/10" />
+                <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-accent/10 to-transparent" />
+                <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-accent/10 to-transparent" />
+                <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
               </div>
               <div className="relative z-10 mx-auto w-full max-w-5xl">
-                <p className="font-mono text-xs tracking-[0.3em] text-cyan-200/65">
+                <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
                   SKILL PROFILE / {String(index + 1).padStart(2, "0")}
                 </p>
-                <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-white/45">{skill.category}</p>
-                <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-white sm:text-6xl lg:text-7xl">
+                <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{skill.category}</p>
+                <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl lg:text-7xl">
                   {skill.name}
                 </h1>
-                <p className="mt-8 max-w-2xl text-lg leading-8 text-cyan-50/80 sm:text-xl">
+                <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl">
                   {skill.overview}
                 </p>
-                <div className="mt-8 h-px w-24 bg-cyan-200/60" />
+                <div className="mt-8 h-px w-24 bg-accent/60" />
                 {skill.details.split("\n").filter(Boolean).map((detail, detailIndex) => (
-                  <p key={`${skill.id}-${detailIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-white/60 sm:text-base">
+                  <p key={`${skill.id}-${detailIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
                     {detail}
                   </p>
                 ))}
@@ -296,7 +298,7 @@ export default function SkillsBlueprintPage() {
                     type="button"
                     disabled={index === 0}
                     onClick={() => goToSlide(index - 1)}
-                    className="rounded-full border border-white/15 px-5 py-3 text-xs uppercase tracking-[0.16em] text-white/70 transition hover:border-cyan-200/50 hover:text-cyan-100 disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-full border border-border-medium px-5 py-3 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     ↑ Previous
                   </button>
@@ -304,12 +306,12 @@ export default function SkillsBlueprintPage() {
                     type="button"
                     disabled={index === skills.length - 1}
                     onClick={() => goToSlide(index + 1)}
-                    className="rounded-full border border-cyan-100/35 bg-cyan-100/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-cyan-50 transition hover:border-cyan-100/65 hover:bg-cyan-100/10 disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     Next skill ↓
                   </button>
                 </div>
-                <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-white/35">
+                <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
                   Scroll or use the arrows to move between skills
                 </p>
               </div>
@@ -321,9 +323,9 @@ export default function SkillsBlueprintPage() {
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-10 sm:py-20">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs tracking-[0.3em] text-cyan-200/65">FIELD NOTES / 01</p>
-                <h1 className="mt-5 font-heading text-5xl leading-tight text-white sm:text-7xl">Blueprint</h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
+                <p className="font-mono text-xs tracking-[0.3em] text-accent/70">FIELD NOTES / 01</p>
+                <h1 className="mt-5 font-heading text-5xl leading-tight text-text-primary sm:text-7xl">Blueprint</h1>
+                <p className="mt-5 max-w-xl text-base leading-7 text-text-secondary sm:text-lg">
                   A living record of the skills, tools, and experience that shape my work. Open a profile to explore it.
                 </p>
               </div>
@@ -331,13 +333,13 @@ export default function SkillsBlueprintPage() {
 
             <section className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Skills">
               {skills.map((skill, index) => (
-                <article key={skill.id} className="group relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-100/35 hover:bg-cyan-100/[0.06]">
-                  <span className="font-mono text-[10px] tracking-[0.24em] text-cyan-100/55">PROFILE / {String(index + 1).padStart(2, "0")}</span>
-                  <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-white/40">{skill.category}</p>
-                  <h2 className="mt-3 font-heading text-2xl leading-snug text-white">{skill.name}</h2>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-white/55">{skill.overview}</p>
+                  <article key={skill.id} className="group relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/[0.06]">
+                    <span className="font-mono text-[10px] tracking-[0.24em] text-accent/65">PROFILE / {String(index + 1).padStart(2, "0")}</span>
+                    <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-text-muted">{skill.category}</p>
+                    <h2 className="mt-3 font-heading text-2xl leading-snug text-text-primary">{skill.name}</h2>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{skill.overview}</p>
                   <div className="mt-6 flex items-center justify-between gap-3">
-                    <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-cyan-100 transition hover:text-white">
+                      <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-accent transition hover:text-accent-bright">
                       Open profile <span aria-hidden="true">↗</span>
                     </button>
                   </div>
@@ -345,11 +347,11 @@ export default function SkillsBlueprintPage() {
               ))}
             </section>
             {skills.length === 0 && (
-              <p className="mt-12 rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-white/50">
+              <p className="mt-12 rounded-2xl border border-dashed border-border-medium p-10 text-center text-sm text-text-secondary">
                 No skills have been added to the repository list yet.
               </p>
             )}
-            <p className="mt-10 border-t border-white/10 pt-5 text-xs text-white/35">
+            <p className="mt-10 border-t border-border-subtle pt-5 text-xs text-text-muted">
               Skills are maintained in the portfolio repository.
             </p>
           </div>
@@ -365,7 +367,7 @@ export default function SkillsBlueprintPage() {
               aria-label={`Go to skill ${index + 1}: ${skill.name}`}
               aria-current={activeSkillId === skill.id ? "step" : undefined}
               onClick={() => goToSlide(index)}
-              className={`h-2 rounded-full transition-all ${activeSkillId === skill.id ? "w-7 bg-cyan-100" : "w-2 bg-white/35 hover:bg-white/70"}`}
+              className={`h-2 rounded-full transition-all ${activeSkillId === skill.id ? "w-7 bg-accent" : "w-2 bg-text-muted/50 hover:bg-accent/60"}`}
             />
           ))}
         </nav>
