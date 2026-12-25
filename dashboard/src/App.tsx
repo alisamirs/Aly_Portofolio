@@ -15,6 +15,7 @@ import ExportMenu from "./components/ExportMenu";
 import PersonaSelector from "./components/PersonaSelector";
 import ProjectOverview from "./components/ProjectOverview";
 import PortfolioHome from "./components/PortfolioHome";
+import SkillsBlueprintPage from "./components/SkillsBlueprintPage";
 import FileExplorer from "./components/FileExplorer";
 import WarningBanner from "./components/WarningBanner";
 import StalenessBanner from "./components/StalenessBanner";
@@ -96,6 +97,16 @@ function App() {
   }, []);
 
     const collection = new URLSearchParams(window.location.search).get("collection");
+
+    if (collection === "blueprint") {
+      return (
+        <I18nProvider language="en">
+          <ThemeProvider>
+            <SkillsBlueprintPage />
+          </ThemeProvider>
+        </I18nProvider>
+      );
+    }
 
   if (collection === "articles") {
     return (

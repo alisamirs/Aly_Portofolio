@@ -3,6 +3,14 @@ import { ThemePicker } from "./ThemePicker";
 
 const collections = [
   {
+    key: "blueprint",
+    eyebrow: "SKILLS",
+    title: "Blueprint",
+    description: "A living blueprint of my professional skills, experience, and the work behind them.",
+    action: "Explore my skills",
+    available: true,
+  },
+  {
   key: "articles",
   eyebrow: "WRITING",
   title: "Articles",
@@ -99,10 +107,10 @@ export default function PortfolioHome() {
             <div className="relative">
               <button
                 type="button"
-                aria-label="Share this portfolio"
+                aria-label="Share my portfolio"
                 aria-expanded={isShareOpen}
                 aria-controls="portfolio-share-options"
-                title="Share this portfolio"
+                title="Share my portfolio"
                 onClick={() => {
                   setShareStatus("");
                   setIsShareOpen((open) => !open);
