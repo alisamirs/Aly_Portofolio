@@ -85,6 +85,7 @@ const chords = [
 export default function SkillsBlueprintPage() {
   const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
   const [activeSkillId, setActiveSkillId] = useState<string | null>(null);
+  const [activeProfileSlide, setActiveProfileSlide] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const [soundError, setSoundError] = useState("");
   const audioRef = useRef<AmbientAudio | null>(null);
@@ -94,11 +95,7 @@ export default function SkillsBlueprintPage() {
   useEffect(() => {
     if (!selectedSkillId) return;
     const viewport = slideViewportRef.current;
-    const initialSlide = viewport
-      ? Array.from(viewport.querySelectorAll<HTMLElement>("[data-skill-slide]")).find(
-          (slide) => slide.dataset.skillSlide === selectedSkillId,
-        )
-      : undefined;
+    const initialSlide = viewport?.querySelector<HTMLElement>('[data-profile-slide="0"]');
     initialSlide?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [selectedSkillId]);
 
@@ -115,17 +112,20 @@ export default function SkillsBlueprintPage() {
 
   function openSkill(skillId: string) {
     setActiveSkillId(skillId);
-    setSelectedSkillId(skillId);
+    setActiveProfileSlide(0);
+    if (selectedSkillId === skillId) {
+      goToProfileSlide(0);
+    } else {
+      setSelectedSkillId(skillId);
+    }
   }
 
-  function goToSlide(index: number) {
-    const skill = skills[index];
-    if (!skill) return;
-    const slide = Array.from(
-      slideViewportRef.current?.querySelectorAll<HTMLElement>("[data-skill-slide]") ?? [],
-    ).find((item) => item.dataset.skillSlide === skill.id);
+  function goToProfileSlide(index: number) {
+    const slide = slideViewportRef.current?.querySelector<HTMLElement>(
+      `[data-profile-slide="${index}"]`,
+    );
     slide?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setActiveSkillId(skill.id);
+    setActiveProfileSlide(index);
   }
 
   async function toggleSoundtrack() {
@@ -185,7 +185,7 @@ export default function SkillsBlueprintPage() {
 
   function updateActiveSlide(event: React.UIEvent<HTMLDivElement>) {
     const viewport = event.currentTarget;
-    const slides = Array.from(viewport.querySelectorAll<HTMLElement>("[data-skill-slide]"));
+    const slides = Array.from(viewport.querySelectorAll<HTMLElement>("[data-profile-slide]"));
     const nearest = slides.reduce<HTMLElement | null>((closest, slide) => {
       if (!closest) return slide;
       return Math.abs(slide.offsetTop - viewport.scrollTop) <
@@ -193,10 +193,12 @@ export default function SkillsBlueprintPage() {
         ? slide
         : closest;
     }, null);
-    if (nearest?.dataset.skillSlide) setActiveSkillId(nearest.dataset.skillSlide);
+    const slideIndex = Number(nearest?.dataset.profileSlide);
+    if (Number.isInteger(slideIndex)) setActiveProfileSlide(slideIndex);
   }
 
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
+  const nextProfile = skills[activeIndex + 1];
 
   return (
     <main className="relative h-screen overflow-hidden bg-root text-text-primary">
@@ -231,20 +233,34 @@ export default function SkillsBlueprintPage() {
           {selectedSkill && skills.length > 0 && (
             <span className="hidden font-mono text-xs tracking-[0.2em] text-text-muted sm:inline">
               {String(activeIndex + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}
+              <span className="mx-2 text-accent/50">·</span>
+              SLIDE {String(activeProfileSlide + 1).padStart(2, "0")} / 02
             </span>
           )}
           <ThemePicker />
           <button
             type="button"
             aria-pressed={soundOn}
+            aria-label={soundOn ? "Turn soundtrack off" : "Turn soundtrack on"}
+            title={soundOn ? "Turn soundtrack off" : "Turn soundtrack on"}
             onClick={toggleSoundtrack}
-            className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.14em] transition ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
               soundOn
                 ? "border-accent/50 bg-accent/10 text-accent"
                 : "border-border-medium text-text-secondary hover:border-accent/40 hover:text-accent"
             }`}
           >
-            {soundOn ? "Soundtrack on" : "Soundtrack off"}
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              {soundOn ? (
+                <>
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  <path d="M19 5a10 10 0 0 1 0 14" />
+                </>
+              ) : (
+                <path d="m16 9 5 6m0-6-5 6" />
+              )}
+            </svg>
           </button>
         </div>
       </header>
@@ -260,13 +276,12 @@ export default function SkillsBlueprintPage() {
           ref={slideViewportRef}
           onScroll={updateActiveSlide}
           className="relative z-10 h-full snap-y snap-mandatory overflow-y-auto scroll-smooth pt-20"
-          aria-label="Skills slides"
+          aria-label={`${selectedSkill.name} profile slides`}
         >
-          {skills.map((skill, index) => (
+          {[0, 1].map((slideIndex) => (
             <section
-              key={skill.id}
-              id={`skill-slide-${skill.id}`}
-              data-skill-slide={skill.id}
+              key={`${selectedSkill.id}-${slideIndex}`}
+              data-profile-slide={slideIndex}
               className="relative flex min-h-[calc(100vh-5rem)] snap-start items-center px-6 py-12 sm:px-14 lg:px-24"
             >
               <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-accent/10 lg:block">
@@ -278,42 +293,71 @@ export default function SkillsBlueprintPage() {
               </div>
               <div className="relative z-10 mx-auto w-full max-w-5xl">
                 <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
-                  SKILL PROFILE / {String(index + 1).padStart(2, "0")}
+                  SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
+                  <span className="mx-2 text-accent/50">·</span>
+                  SLIDE {String(slideIndex + 1).padStart(2, "0")} / 02
                 </p>
-                <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{skill.category}</p>
-                <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl lg:text-7xl">
-                  {skill.name}
-                </h1>
-                <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl">
-                  {skill.overview}
-                </p>
-                <div className="mt-8 h-px w-24 bg-accent/60" />
-                {skill.details.split("\n").filter(Boolean).map((detail, detailIndex) => (
-                  <p key={`${skill.id}-${detailIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
-                    {detail}
-                  </p>
-                ))}
-                <div className="mt-12 flex items-center gap-3">
-                  <button
-                    type="button"
-                    disabled={index === 0}
-                    onClick={() => goToSlide(index - 1)}
-                    className="rounded-full border border-border-medium px-5 py-3 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    ↑ Previous
-                  </button>
-                  <button
-                    type="button"
-                    disabled={index === skills.length - 1}
-                    onClick={() => goToSlide(index + 1)}
-                    className="rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    Next skill ↓
-                  </button>
-                </div>
-                <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
-                  Scroll or use the arrows to move between skills
-                </p>
+                <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{selectedSkill.category}</p>
+                {slideIndex === 0 ? (
+                  <>
+                    <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl lg:text-7xl">
+                      {selectedSkill.name}
+                    </h1>
+                    <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl">
+                      {selectedSkill.overview}
+                    </p>
+                    <div className="mt-8 h-px w-24 bg-accent/60" />
+                    <button
+                      type="button"
+                      onClick={() => goToProfileSlide(1)}
+                      className="mt-12 rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10"
+                    >
+                      Continue profile ↓
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-accent/70">In practice</p>
+                    <h1 className="mt-3 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl">
+                      {selectedSkill.name}
+                    </h1>
+                    <div className="mt-8 h-px w-24 bg-accent/60" />
+                    {selectedSkill.details.split("\n").filter(Boolean).map((detail, detailIndex) => (
+                      <p key={`${selectedSkill.id}-${detailIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
+                        {detail}
+                      </p>
+                    ))}
+                    <div className="mt-12 flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => goToProfileSlide(0)}
+                        className="rounded-full border border-border-medium px-5 py-3 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent"
+                      >
+                        ↑ Previous slide
+                      </button>
+                      {nextProfile ? (
+                        <button
+                          type="button"
+                          onClick={() => openSkill(nextProfile.id)}
+                          className="rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10"
+                        >
+                          Next profile: {nextProfile.name} ↓
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSkillId(null)}
+                          className="rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10"
+                        >
+                          Back to Blueprint
+                        </button>
+                      )}
+                    </div>
+                    <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
+                      End of profile
+                    </p>
+                  </>
+                )}
               </div>
             </section>
           ))}
@@ -324,6 +368,7 @@ export default function SkillsBlueprintPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs tracking-[0.3em] text-accent/70">FIELD NOTES / 01</p>
+
                 <h1 className="mt-5 font-heading text-5xl leading-tight text-text-primary sm:text-7xl">Blueprint</h1>
                 <p className="mt-5 max-w-xl text-base leading-7 text-text-secondary sm:text-lg">
                   A living record of the skills, tools, and experience that shape my work. Open a profile to explore it.
@@ -366,7 +411,7 @@ export default function SkillsBlueprintPage() {
               type="button"
               aria-label={`Go to skill ${index + 1}: ${skill.name}`}
               aria-current={activeSkillId === skill.id ? "step" : undefined}
-              onClick={() => goToSlide(index)}
+              onClick={() => openSkill(skill.id)}
               className={`h-2 rounded-full transition-all ${activeSkillId === skill.id ? "w-7 bg-accent" : "w-2 bg-text-muted/50 hover:bg-accent/60"}`}
             />
           ))}
