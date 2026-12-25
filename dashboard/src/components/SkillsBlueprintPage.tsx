@@ -9,13 +9,6 @@ type Skill = {
   details: string;
 };
 
-type AmbientAudio = {
-  context: AudioContext;
-  master: GainNode;
-  voices: OscillatorNode[];
-  timer: number;
-};
-
 const skills: Skill[] = [
   {
     id: "banking-audit",
@@ -75,20 +68,10 @@ const skills: Skill[] = [
   },
 ];
 
-const chords = [
-  [146.83, 220, 293.66],
-  [116.54, 174.61, 233.08],
-  [87.31, 130.81, 174.61],
-  [130.81, 196, 261.63],
-];
-
 export default function SkillsBlueprintPage() {
   const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
   const [activeSkillId, setActiveSkillId] = useState<string | null>(null);
   const [activeProfileSlide, setActiveProfileSlide] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
-  const [soundError, setSoundError] = useState("");
-  const audioRef = useRef<AmbientAudio | null>(null);
   const slideViewportRef = useRef<HTMLDivElement>(null);
   const activeIndex = Math.max(0, skills.findIndex((skill) => skill.id === activeSkillId));
 
@@ -98,17 +81,6 @@ export default function SkillsBlueprintPage() {
     const initialSlide = viewport?.querySelector<HTMLElement>('[data-profile-slide="0"]');
     initialSlide?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [selectedSkillId]);
-
-  useEffect(
-    () => () => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      window.clearInterval(audio.timer);
-      audio.voices.forEach((voice) => voice.stop());
-      void audio.context.close();
-    },
-    [],
-  );
 
   function openSkill(skillId: string) {
     setActiveSkillId(skillId);
@@ -126,61 +98,6 @@ export default function SkillsBlueprintPage() {
     );
     slide?.scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveProfileSlide(index);
-  }
-
-  async function toggleSoundtrack() {
-    const audio = audioRef.current;
-    if (audio) {
-      window.clearInterval(audio.timer);
-      audio.master.gain.setTargetAtTime(0, audio.context.currentTime, 0.15);
-      audio.voices.forEach((voice) => voice.stop(audio.context.currentTime + 0.6));
-      audioRef.current = null;
-      setTimeout(() => void audio.context.close(), 700);
-      setSoundOn(false);
-      return;
-    }
-
-    let context: AudioContext | null = null;
-    try {
-      context = new AudioContext();
-      await context.resume();
-      const master = context.createGain();
-      master.gain.setValueAtTime(0, context.currentTime);
-      master.gain.linearRampToValueAtTime(0.45, context.currentTime + 2.5);
-      master.connect(context.destination);
-
-      const voices = chords[0].map((frequency, index) => {
-        const oscillator = context!.createOscillator();
-        const voiceGain = context!.createGain();
-        oscillator.type = index === 1 ? "triangle" : "sine";
-        oscillator.frequency.value = frequency;
-        voiceGain.gain.value = [0.12, 0.08, 0.055][index];
-        oscillator.connect(voiceGain);
-        voiceGain.connect(master);
-        oscillator.start();
-        return oscillator;
-      });
-
-      let chordIndex = 0;
-      const timer = window.setInterval(() => {
-        chordIndex = (chordIndex + 1) % chords.length;
-        voices.forEach((voice, index) => {
-          voice.frequency.setTargetAtTime(
-            chords[chordIndex][index],
-            context!.currentTime,
-            1.8,
-          );
-        });
-      }, 7000);
-
-      audioRef.current = { context, master, voices, timer };
-      setSoundOn(true);
-      setSoundError("");
-    } catch (error) {
-      if (context) void context.close();
-      console.error("Could not start the blueprint soundtrack.", error);
-      setSoundError("The soundtrack could not start. Check your browser's audio settings.");
-    }
   }
 
   function updateActiveSlide(event: React.UIEvent<HTMLDivElement>) {
@@ -238,38 +155,8 @@ export default function SkillsBlueprintPage() {
             </span>
           )}
           <ThemePicker />
-          <button
-            type="button"
-            aria-pressed={soundOn}
-            aria-label={soundOn ? "Turn soundtrack off" : "Turn soundtrack on"}
-            title={soundOn ? "Turn soundtrack off" : "Turn soundtrack on"}
-            onClick={toggleSoundtrack}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-              soundOn
-                ? "border-accent/50 bg-accent/10 text-accent"
-                : "border-border-medium text-text-secondary hover:border-accent/40 hover:text-accent"
-            }`}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-              {soundOn ? (
-                <>
-                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                  <path d="M19 5a10 10 0 0 1 0 14" />
-                </>
-              ) : (
-                <path d="m16 9 5 6m0-6-5 6" />
-              )}
-            </svg>
-          </button>
         </div>
       </header>
-
-      {soundError && (
-        <p className="absolute right-5 top-24 z-30 max-w-sm rounded-lg border border-diff-changed/30 bg-elevated/95 px-4 py-3 text-sm text-diff-changed" role="status">
-          {soundError}
-        </p>
-      )}
 
       {selectedSkill ? (
         <div

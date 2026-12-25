@@ -26,6 +26,7 @@ import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import type { KeyboardShortcut } from "./hooks/useKeyboardShortcuts";
 import { ThemeProvider } from "./themes/index.ts";
 import { ThemePicker } from "./components/ThemePicker.tsx";
+import { SoundtrackControl } from "./study-music/components/SoundtrackControl";
 import type { ThemeConfig } from "./themes/index.ts";
 import { I18nProvider, useI18n } from "./contexts/I18nContext.tsx";
 import {
@@ -103,9 +104,12 @@ function App() {
       return (
         <I18nProvider language="en">
           <ThemeProvider>
-            <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-root text-text-secondary">Loading soundscape...</div>}>
-              <StudyMusicApp />
-            </Suspense>
+            <>
+              <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-root text-text-secondary">Loading soundscape...</div>}>
+                <StudyMusicApp />
+              </Suspense>
+              <SoundtrackControl />
+            </>
           </ThemeProvider>
         </I18nProvider>
       );
@@ -115,7 +119,10 @@ function App() {
       return (
         <I18nProvider language="en">
           <ThemeProvider>
-            <SkillsBlueprintPage />
+            <>
+              <SkillsBlueprintPage />
+              <SoundtrackControl />
+            </>
           </ThemeProvider>
         </I18nProvider>
       );
@@ -125,7 +132,10 @@ function App() {
     return (
       <I18nProvider language="en">
         <ThemeProvider>
-          <ArticlesPage />
+          <>
+            <ArticlesPage />
+            <SoundtrackControl />
+          </>
         </ThemeProvider>
       </I18nProvider>
     );
@@ -292,16 +302,19 @@ function Dashboard({ accessToken }: { accessToken: string }) {
   return (
     <I18nProvider language={outputLanguage ?? "en"}>
       <ThemeProvider metaTheme={metaTheme}>
-        {new URLSearchParams(window.location.search).get("collection") ? (
-          <DashboardContent
-            accessToken={accessToken}
-            loadError={loadError}
-            graphIssues={graphIssues}
-            graphFreshness={graphFreshness}
-          />
-        ) : (
-          <PortfolioHome />
-        )}
+        <>
+          {new URLSearchParams(window.location.search).get("collection") ? (
+            <DashboardContent
+              accessToken={accessToken}
+              loadError={loadError}
+              graphIssues={graphIssues}
+              graphFreshness={graphFreshness}
+            />
+          ) : (
+            <PortfolioHome />
+          )}
+          <SoundtrackControl />
+        </>
       </ThemeProvider>
     </I18nProvider>
   );

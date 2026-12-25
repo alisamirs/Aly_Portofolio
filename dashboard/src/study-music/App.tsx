@@ -9,30 +9,31 @@ import { StudyGoals } from './components/StudyGoals';
 import { STUDY_PRESETS } from './data/presets';
 import type { AudioPreset, MixerState, TimerState, StudyGoal, StudyLog, VisualizerMode, TimerMode } from './types';
 import { audioEngine } from './lib/audioEngine';
+import {
+  announceSoundtrackMixer,
+  announceSoundtrackPlayback,
+  createSoundtrackMixer,
+  getSelectedSoundtrackPreset,
+  MIXER_CHANGED_EVENT,
+  PLAYBACK_CHANGED_EVENT,
+  PRESET_CHANGED_EVENT,
+  saveSelectedSoundtrackPreset,
+  saveSoundtrackMasterVolume,
+  VOLUME_CHANGED_EVENT,
+} from './soundtrackPreferences';
 import { Sparkles, Sliders, Music, Target, Brain, Info } from 'lucide-react';
 import './theme.css';
 
 export default function App() {
   // 1. Audio State
-  const [activePreset, setActivePreset] = useState<AudioPreset>(STUDY_PRESETS[0]);
+  const [activePreset, setActivePreset] = useState<AudioPreset>(getSelectedSoundtrackPreset);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [visualizerMode, setVisualizerMode] = useState<VisualizerMode>(STUDY_PRESETS[0].visualizerTheme);
+  const [visualizerMode, setVisualizerMode] = useState<VisualizerMode>(activePreset.visualizerTheme);
 
   // 2. Mixer State initialized from preset
-  const [mixer, setMixer] = useState<MixerState>({
-    masterVolume: 0.85,
-    tempo: STUDY_PRESETS[0].bpm,
-    pitchKey: STUDY_PRESETS[0].key,
-    keysVol: STUDY_PRESETS[0].levels.keys,
-    padVol: STUDY_PRESETS[0].levels.pad,
-    arpVol: STUDY_PRESETS[0].levels.arp,
-    binauralVol: STUDY_PRESETS[0].levels.binaural,
-    rainVol: STUDY_PRESETS[0].levels.rain,
-    windVol: STUDY_PRESETS[0].levels.wind,
-    fireVol: STUDY_PRESETS[0].levels.fire,
-    vinylVol: STUDY_PRESETS[0].levels.vinyl,
-    isMuted: false,
-  });
+  const [mixer, setMixer] = useState<MixerState>(() =>
+    createSoundtrackMixer(activePreset),
+  );
 
   // 3. Timer State
   const [timer, setTimer] = useState<TimerState>({
@@ -78,6 +79,43 @@ export default function App() {
   // Active Tab View on Mobile / Tablet
   const [activeTab, setActiveTab] = useState<'presets' | 'mixer' | 'goals'>('presets');
 
+  useEffect(() => {
+    const handlePresetChange = (event: Event) => {
+      const presetId = (event as CustomEvent<string>).detail;
+      const preset = STUDY_PRESETS.find((item) => item.id === presetId);
+      if (!preset) return;
+      setActivePreset(preset);
+      setVisualizerMode(preset.visualizerTheme);
+      setMixer((current) => createSoundtrackMixer(preset, current.masterVolume));
+    };
+    const handleVolumeChange = (event: Event) => {
+      const volume = (event as CustomEvent<number>).detail;
+      if (Number.isFinite(volume)) {
+        setMixer((current) => ({ ...current, masterVolume: volume }));
+      }
+    };
+    const handleMixerChange = (event: Event) => {
+      const nextMixer = (event as CustomEvent<MixerState>).detail;
+      if (nextMixer && Number.isFinite(nextMixer.masterVolume)) setMixer(nextMixer);
+    };
+    const handlePlaybackChange = (event: Event) => {
+      setIsPlaying(Boolean((event as CustomEvent<boolean>).detail));
+    };
+
+    window.addEventListener(PRESET_CHANGED_EVENT, handlePresetChange);
+    window.addEventListener(VOLUME_CHANGED_EVENT, handleVolumeChange);
+    window.addEventListener(MIXER_CHANGED_EVENT, handleMixerChange);
+    window.addEventListener(PLAYBACK_CHANGED_EVENT, handlePlaybackChange);
+    return () => {
+      window.removeEventListener(PRESET_CHANGED_EVENT, handlePresetChange);
+      window.removeEventListener(VOLUME_CHANGED_EVENT, handleVolumeChange);
+      window.removeEventListener(MIXER_CHANGED_EVENT, handleMixerChange);
+      window.removeEventListener(PLAYBACK_CHANGED_EVENT, handlePlaybackChange);
+    };
+  }, []);
+
+  useEffect(() => announceSoundtrackMixer(mixer), [mixer]);
+
   // Save Goal & Logs to LocalStorage
   useEffect(() => {
     try {
@@ -99,24 +137,14 @@ export default function App() {
   const handleSelectPreset = async (preset: AudioPreset) => {
     setActivePreset(preset);
     setVisualizerMode(preset.visualizerTheme);
+    saveSelectedSoundtrackPreset(preset.id);
 
-    const newMixer: MixerState = {
-      ...mixer,
-      tempo: preset.bpm,
-      pitchKey: preset.key,
-      keysVol: preset.levels.keys,
-      padVol: preset.levels.pad,
-      arpVol: preset.levels.arp,
-      binauralVol: preset.levels.binaural,
-      rainVol: preset.levels.rain,
-      windVol: preset.levels.wind,
-      fireVol: preset.levels.fire,
-      vinylVol: preset.levels.vinyl,
-    };
+    const newMixer = createSoundtrackMixer(preset, mixer.masterVolume);
     setMixer(newMixer);
 
     await audioEngine.startPreset(preset, newMixer);
     setIsPlaying(true);
+    announceSoundtrackPlayback(true);
   };
 
   // Toggle Master Play / Pause
@@ -124,15 +152,18 @@ export default function App() {
     if (!isPlaying) {
       await audioEngine.startPreset(activePreset, mixer);
       setIsPlaying(true);
+      announceSoundtrackPlayback(true);
     } else {
       audioEngine.pause();
       setIsPlaying(false);
+      announceSoundtrackPlayback(false);
     }
   };
 
   // Handle Mixer Level Adjustments
   const handleChangeMixer = (newMixer: MixerState) => {
     setMixer(newMixer);
+    saveSoundtrackMasterVolume(newMixer.masterVolume);
     audioEngine.applyMixerState(newMixer);
   };
 
