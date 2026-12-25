@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ThemePicker } from "./ThemePicker";
 
 const collections = [
@@ -54,6 +55,39 @@ function openCollection(key: string) {
 }
 
 export default function PortfolioHome() {
+  const [isShareOpen, setIsShareOpen] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
+  const supportsNativeShare = Reflect.has(navigator, "share");
+  const shareUrl = window.location.href;
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const shareText = "Check out Ali Samir's professional portfolio.";
+
+  async function copyShareLink() {
+    if (!navigator.clipboard) {
+      setShareStatus("Clipboard unavailable. Select the link above to copy it.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareStatus("Link copied!");
+    } catch {
+      setShareStatus("Could not copy the link. Select the link above to copy it.");
+    }
+  }
+
+  async function shareWithDevice() {
+    if (!supportsNativeShare) return;
+
+    try {
+      await navigator.share({ title: document.title, text: shareText, url: shareUrl });
+      setIsShareOpen(false);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setShareStatus("Sharing failed. Choose another option below.");
+    }
+  }
+
   return (
     <main className="min-h-screen overflow-auto bg-root text-text-primary noise-overlay">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-16">
@@ -62,13 +96,68 @@ export default function PortfolioHome() {
         </div>
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <circle cx="6" cy="12" r="2" />
-                <circle cx="18" cy="6" r="2" />
-                <circle cx="18" cy="18" r="2" />
-                <path d="m8 11 8-4M8 13l8 4" />
-              </svg>
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Share this portfolio"
+                aria-expanded={isShareOpen}
+                aria-controls="portfolio-share-options"
+                title="Share this portfolio"
+                onClick={() => {
+                  setShareStatus("");
+                  setIsShareOpen((open) => !open);
+                }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent transition-colors hover:border-accent hover:bg-accent/20"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
+                  <circle cx="6" cy="12" r="2" />
+                  <circle cx="18" cy="6" r="2" />
+                  <circle cx="18" cy="18" r="2" />
+                  <path d="m8 11 8-4M8 13l8 4" />
+                </svg>
+              </button>
+              {isShareOpen && (
+                <div
+                  id="portfolio-share-options"
+                  className="absolute left-0 top-full z-20 mt-2 w-72 rounded-xl border border-border-medium bg-elevated p-4 text-text-primary shadow-xl"
+                  aria-label="Share options"
+                >
+                  <p className="text-sm font-semibold">Share this portfolio</p>
+                  <div className="mt-3 flex gap-2">
+                    <input
+                      aria-label="Portfolio link"
+                      readOnly
+                      value={shareUrl}
+                      onFocus={(event) => event.currentTarget.select()}
+                      className="min-w-0 flex-1 rounded-lg border border-border-subtle bg-surface px-2 py-2 text-xs text-text-secondary"
+                    />
+                    <button
+                      type="button"
+                      onClick={copyShareLink}
+                      className="rounded-lg border border-accent/50 bg-accent/10 px-3 py-2 text-xs font-medium text-accent hover:bg-accent/20"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  {supportsNativeShare && (
+                    <button
+                      type="button"
+                      onClick={shareWithDevice}
+                      className="mt-3 w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-left text-sm hover:border-accent/50"
+                    >
+                      More sharing options...
+                    </button>
+                  )}
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-text-secondary">
+                    <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsShareOpen(false)} className="hover:text-accent">Facebook</a>
+                    <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsShareOpen(false)} className="hover:text-accent">WhatsApp</a>
+                    <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsShareOpen(false)} className="hover:text-accent">LinkedIn</a>
+                    <a href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsShareOpen(false)} className="hover:text-accent">X</a>
+                    <a href={`mailto:?subject=${encodeURIComponent("Ali Samir's portfolio")}&body=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} onClick={() => setIsShareOpen(false)} className="hover:text-accent">Email</a>
+                  </div>
+                  {shareStatus && <p className="mt-3 text-xs text-text-secondary" role="status">{shareStatus}</p>}
+                </div>
+              )}
             </div>
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Ali Samir</p>
