@@ -8,6 +8,7 @@ import {
   createSoundtrackMixer,
   getSelectedSoundtrackPreset,
   getSoundtrackMasterVolume,
+  getSoundtrackPlaybackState,
   MIXER_CHANGED_EVENT,
   PLAYBACK_CHANGED_EVENT,
   PRESET_CHANGED_EVENT,
@@ -20,7 +21,7 @@ export function SoundtrackControl() {
   const [preset, setPreset] = useState(getSelectedSoundtrackPreset);
   const [volume, setVolume] = useState(getSoundtrackMasterVolume);
   const [mixer, setMixer] = useState(() => createSoundtrackMixer(preset, volume));
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(getSoundtrackPlaybackState);
   const [isBusy, setIsBusy] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [error, setError] = useState("");

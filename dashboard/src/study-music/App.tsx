@@ -14,6 +14,7 @@ import {
   announceSoundtrackPlayback,
   createSoundtrackMixer,
   getSelectedSoundtrackPreset,
+  getSoundtrackPlaybackState,
   MIXER_CHANGED_EVENT,
   PLAYBACK_CHANGED_EVENT,
   PRESET_CHANGED_EVENT,
@@ -27,7 +28,7 @@ import './theme.css';
 export default function App() {
   // 1. Audio State
   const [activePreset, setActivePreset] = useState<AudioPreset>(getSelectedSoundtrackPreset);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState<boolean>(getSoundtrackPlaybackState);
   const [visualizerMode, setVisualizerMode] = useState<VisualizerMode>(activePreset.visualizerTheme);
 
   // 2. Mixer State initialized from preset

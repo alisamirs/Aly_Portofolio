@@ -77,7 +77,9 @@ const collections: Collection[] = [
 function openCollection(key: string) {
   const params = new URLSearchParams(window.location.search);
   params.set("collection", key);
-  window.location.href = `${import.meta.env.BASE_URL}?${params.toString()}`;
+  window.history.pushState(null, "", `${import.meta.env.BASE_URL}?${params.toString()}`);
+  window.scrollTo(0, 0);
+  window.dispatchEvent(new PopStateEvent("popstate"));
 }
 
 export default function PortfolioHome() {

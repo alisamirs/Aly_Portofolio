@@ -15,6 +15,7 @@ import type { DashboardFreshnessReport } from "../freshness";
 import MobileBottomNav from "./MobileBottomNav";
 import type { MobileTab } from "./MobileBottomNav";
 import MobileDrawer from "./MobileDrawer";
+import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
 const CodeViewer = lazy(() => import("./CodeViewer"));
 const LearnPanel = lazy(() => import("./LearnPanel"));
@@ -104,6 +105,8 @@ export default function MobileLayout({
         <h1 className="font-heading text-base flex-1 min-w-0 truncate text-center text-text-primary tracking-wide">
           {graph?.project.name ?? t.common.appName}
         </h1>
+
+        <SoundtrackControl />
 
         <button
           type="button"

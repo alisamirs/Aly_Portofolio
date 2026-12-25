@@ -9,6 +9,7 @@ export const MIXER_CHANGED_EVENT = "study-music:mixer-changed";
 export const PLAYBACK_CHANGED_EVENT = "study-music:playback-changed";
 export const DEFAULT_PRESET_ID = "celestial-space";
 const DEFAULT_MASTER_VOLUME = 0.85;
+let soundtrackIsPlaying = false;
 
 export function getSelectedSoundtrackPreset(): AudioPreset {
   try {
@@ -77,7 +78,12 @@ export function createSoundtrackMixer(
 }
 
 export function announceSoundtrackPlayback(isPlaying: boolean): void {
+  soundtrackIsPlaying = isPlaying;
   window.dispatchEvent(new CustomEvent(PLAYBACK_CHANGED_EVENT, { detail: isPlaying }));
+}
+
+export function getSoundtrackPlaybackState(): boolean {
+  return soundtrackIsPlaying;
 }
 
 export function announceSoundtrackMixer(mixer: MixerState): void {

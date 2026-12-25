@@ -92,10 +92,65 @@ function resolveInitialToken(): string | null {
 
 function App() {
   const [accessToken, setAccessToken] = useState<string | null>(resolveInitialToken);
+  const [, setNavigationVersion] = useState(0);
 
   const handleTokenValid = useCallback((token: string) => {
     sessionStorage.setItem(SESSION_TOKEN_KEY, token);
     setAccessToken(token);
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => setNavigationVersion((version) => version + 1);
+    const handleInternalNavigation = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest("a");
+      if (
+        !anchor ||
+        (anchor.target && anchor.target !== "_self") ||
+        anchor.hasAttribute("download")
+      ) {
+        return;
+      }
+
+      const destination = new URL(anchor.href, window.location.href);
+      if (destination.origin !== window.location.origin) return;
+      const basePath = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
+      const basePrefix = basePath.endsWith("/") ? basePath : `${basePath}/`;
+      if (
+        destination.pathname !== basePrefix.slice(0, -1) &&
+        !destination.pathname.startsWith(basePrefix)
+      ) {
+        return;
+      }
+      if (
+        destination.pathname === window.location.pathname &&
+        destination.search === window.location.search
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      window.history.pushState(null, "", destination.href);
+      window.scrollTo(0, 0);
+      setNavigationVersion((version) => version + 1);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    document.addEventListener("click", handleInternalNavigation);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      document.removeEventListener("click", handleInternalNavigation);
+    };
   }, []);
 
   const collection = new URLSearchParams(window.location.search).get("collection");
@@ -537,15 +592,12 @@ function DashboardContent({
       <header className="flex items-center px-3 sm:px-5 py-3 bg-surface border-b border-border-subtle shrink-0 gap-2 sm:gap-4">
         {/* Left â€” fixed */}
         <div className="flex items-center gap-3 sm:gap-5 shrink-0 min-w-0">
-          <button
-            type="button"
-            onClick={() => {
-              window.location.href = import.meta.env.BASE_URL;
-            }}
+          <a
+            href={import.meta.env.BASE_URL}
             className="hidden rounded-lg border border-border-medium bg-elevated px-2.5 py-1.5 text-xs text-text-muted transition-colors hover:border-accent/50 hover:text-accent sm:inline-flex"
           >
             Portfolio
-          </button>
+          </a>
           <h1 className="font-heading text-base sm:text-lg text-text-primary tracking-wide truncate max-w-[160px] sm:max-w-[220px] lg:max-w-none">
             {graph?.project.name ?? t.common.appName}
           </h1>
