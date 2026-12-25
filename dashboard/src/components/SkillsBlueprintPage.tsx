@@ -132,19 +132,12 @@ function loadSkills(): SkillState {
   }
 }
 
-function makeSkillId() {
-  return typeof crypto.randomUUID === "function"
-    ? crypto.randomUUID()
-    : `skill-${Date.now()}`;
-}
-
 export default function SkillsBlueprintPage() {
   const [skillState, setSkillState] = useState(loadSkills);
   const [status, setStatus] = useState(skillState.notice);
   const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
   const [activeSkillId, setActiveSkillId] = useState<string | null>(null);
   const [editingSkillId, setEditingSkillId] = useState<string | null>(null);
-  const [isAddingSkill, setIsAddingSkill] = useState(false);
   const [draft, setDraft] = useState<SkillDraft>(emptyDraft);
   const [soundOn, setSoundOn] = useState(false);
   const [soundError, setSoundError] = useState("");
@@ -186,15 +179,16 @@ export default function SkillsBlueprintPage() {
     }
   }
 
-  function openEditor(skill?: Skill) {
-    setEditingSkillId(skill?.id ?? null);
-    setIsAddingSkill(!skill);
-    setDraft(skill ? { name: skill.name, category: skill.category, overview: skill.overview, details: skill.details } : emptyDraft);
+  function openEditor(skill: Skill) {
+    setEditingSkillId(skill.id);
+    setDraft({ name: skill.name, category: skill.category, overview: skill.overview, details: skill.details });
     setStatus("");
   }
 
   function saveSkill(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!editingSkillId) return;
+
     const normalizedDraft = {
       name: draft.name.trim(),
       category: draft.category.trim(),
@@ -207,21 +201,11 @@ export default function SkillsBlueprintPage() {
       return;
     }
 
-    const nextSkills = editingSkillId
-      ? skills.map((skill) =>
-          skill.id === editingSkillId ? { ...skill, ...normalizedDraft } : skill,
-        )
-      : [...skills, { id: makeSkillId(), ...normalizedDraft }];
-
+    const nextSkills = skills.map((skill) =>
+      skill.id === editingSkillId ? { ...skill, ...normalizedDraft } : skill,
+    );
     persistSkills(nextSkills);
     setEditingSkillId(null);
-    setIsAddingSkill(false);
-    setDraft(emptyDraft);
-  }
-
-  function deleteSkill(skill: Skill) {
-    if (!window.confirm(`Delete "${skill.name}" from your blueprint?`)) return;
-    persistSkills(skills.filter((item) => item.id !== skill.id));
   }
 
   function openSkill(skillId: string) {
@@ -310,7 +294,7 @@ export default function SkillsBlueprintPage() {
 
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
   const editingSkill = skills.find((skill) => skill.id === editingSkillId);
-  const isEditorOpen = isAddingSkill || Boolean(editingSkill);
+  const isEditorOpen = Boolean(editingSkill);
 
   return (
     <main className="relative h-screen overflow-hidden bg-[#070b13] text-[#e8edf5]">
@@ -439,16 +423,9 @@ export default function SkillsBlueprintPage() {
                 <p className="font-mono text-xs tracking-[0.3em] text-cyan-200/65">FIELD NOTES / 01</p>
                 <h1 className="mt-5 font-heading text-5xl leading-tight text-white sm:text-7xl">Blueprint</h1>
                 <p className="mt-5 max-w-xl text-base leading-7 text-white/55 sm:text-lg">
-                  A living record of the skills, tools, and experience that shape my work. Open a profile to explore it, or edit the blueprint as it grows.
+                  A living record of the skills, tools, and experience that shape my work. Open a profile to explore it, or edit an existing entry.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => openEditor()}
-                className="rounded-full border border-cyan-100/35 bg-cyan-100/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-50 transition hover:border-cyan-100/65 hover:bg-cyan-100/15"
-              >
-                + Add a skill
-              </button>
             </div>
 
             {status && <p className="mt-6 text-sm text-cyan-100/75" role="status">{status}</p>}
@@ -456,7 +433,7 @@ export default function SkillsBlueprintPage() {
             {isEditorOpen && (
               <form onSubmit={saveSkill} className="mt-10 grid gap-5 rounded-2xl border border-cyan-100/20 bg-white/[0.04] p-6 sm:grid-cols-2 sm:p-8">
                 <div className="sm:col-span-2">
-                  <h2 className="font-heading text-2xl text-white">{editingSkill ? "Edit skill" : "Add a skill"}</h2>
+                  <h2 className="font-heading text-2xl text-white">Edit skill</h2>
                   <p className="mt-2 text-sm text-white/50">Changes are saved in this browser.</p>
                 </div>
                 <label className="grid gap-2 text-xs uppercase tracking-[0.16em] text-white/60">
@@ -477,7 +454,7 @@ export default function SkillsBlueprintPage() {
                 </label>
                 <div className="flex flex-wrap gap-3 sm:col-span-2">
                   <button type="submit" className="rounded-full bg-cyan-100 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-950 transition hover:bg-white">Save skill</button>
-                  <button type="button" onClick={() => { setEditingSkillId(null); setIsAddingSkill(false); setStatus(""); }} className="rounded-full border border-white/15 px-6 py-3 text-xs uppercase tracking-[0.16em] text-white/65 transition hover:border-white/35 hover:text-white">Cancel</button>
+                  <button type="button" onClick={() => { setEditingSkillId(null); setStatus(""); }} className="rounded-full border border-white/15 px-6 py-3 text-xs uppercase tracking-[0.16em] text-white/65 transition hover:border-white/35 hover:text-white">Cancel</button>
                 </div>
               </form>
             )}
@@ -495,7 +472,6 @@ export default function SkillsBlueprintPage() {
                     </button>
                     <div className="flex gap-3">
                       <button type="button" onClick={() => openEditor(skill)} className="text-xs text-white/45 transition hover:text-cyan-100">Edit</button>
-                      <button type="button" onClick={() => deleteSkill(skill)} className="text-xs text-white/45 transition hover:text-rose-200">Delete</button>
                     </div>
                   </div>
                 </article>
@@ -503,7 +479,7 @@ export default function SkillsBlueprintPage() {
             </section>
             {skills.length === 0 && (
               <p className="mt-12 rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-white/50">
-                Your blueprint is ready for its first skill.
+                Add skills to the starter list in the repository to populate your blueprint.
               </p>
             )}
             <p className="mt-10 border-t border-white/10 pt-5 text-xs text-white/35">
