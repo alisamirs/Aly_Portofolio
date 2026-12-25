@@ -37,7 +37,6 @@ function Reader({ article }: { article: ArticleRecord }) {
   const previous = articles[index - 1];
   const next = articles[index + 1];
   return <article className="mx-auto max-w-3xl py-10 sm:py-14">
-    <button type="button" onClick={() => navigate()} className="mb-8 text-sm text-text-muted hover:text-accent">← All articles</button>
     <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-text-muted"><time dateTime={article.date}>{date(article.date, "long")}</time><span>·</span><span>{article.readTime}</span><span>·</span><span className="text-emerald-400">{article.status}</span></div>
     <h1 className="font-heading text-3xl leading-tight text-text-primary sm:text-5xl">{article.title}</h1>
     <p className="mt-5 border-b border-border-subtle pb-8 text-lg leading-8 text-text-secondary">{article.summary}</p>
@@ -70,7 +69,17 @@ export default function ArticlesCollectionPage() {
   const published = articles.filter((article) => article.status === "published").length;
 
   return <main className="min-h-screen overflow-auto bg-root text-text-primary noise-overlay"><div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-    <header className="flex items-center justify-between gap-4 border-b border-border-subtle pb-5"><button type="button" onClick={() => go()} className="font-heading text-lg text-text-primary hover:text-accent">Ali Samir <span className="text-text-muted">/ Articles</span></button><div className="flex items-center gap-3"><a href={import.meta.env.BASE_URL} className="rounded-lg border border-border-medium bg-elevated px-3 py-2 text-sm text-text-secondary hover:border-accent/50 hover:text-accent">Portfolio</a><ThemePicker /></div></header>
+    <header className="flex items-center justify-between gap-4 border-b border-border-subtle pb-5">
+      <div className="flex items-center gap-4">
+        {selected ? (
+          <button type="button" onClick={() => go()} className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent">← Articles</button>
+        ) : (
+          <a href={import.meta.env.BASE_URL} className="rounded-full border border-border-medium px-4 py-2 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent">← Portfolio</a>
+        )}
+        <span className="font-heading text-lg text-text-primary">Articles</span>
+      </div>
+      <ThemePicker />
+    </header>
     {selected ? <Reader article={selected} /> : <>
       <section className="max-w-3xl py-12 sm:py-16"><p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Writing · Audit · Accounting</p><h1 className="mt-4 font-heading text-4xl leading-tight text-text-primary sm:text-6xl">Articles</h1><p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg">A growing collection of practical notes on audit, accounting, and professional development.</p></section>
       <section className="grid gap-3 sm:grid-cols-3" aria-label="Article collection status">{[["Articles", articles.length, "in the collection"], ["Published", published, "ready to read"], ["Topics", topics.length - 1, "areas covered"]].map(([label, value, detail]) => <div key={label} className="rounded-2xl border border-border-subtle bg-surface/70 p-5"><p className="text-xs uppercase tracking-[0.18em] text-text-muted">{label}</p><p className="mt-2 font-heading text-3xl text-accent">{value}</p><p className="text-xs text-text-secondary">{detail}</p></div>)}</section>
