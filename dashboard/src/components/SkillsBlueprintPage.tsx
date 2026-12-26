@@ -2,70 +2,189 @@ import { useEffect, useRef, useState } from "react";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
+type SkillSlide = {
+  eyebrow: string;
+  heading: string;
+  content: string;
+  backgroundImage?: string;
+  image?: {
+    src: string;
+    alt: string;
+    position?: "left" | "right";
+  };
+};
+
 type Skill = {
   id: string;
   name: string;
   category: string;
-  overview: string;
-  details: string;
+  slides: [SkillSlide, ...SkillSlide[]];
 };
 
+function publicAssetUrl(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+}
+
 const skills: Skill[] = [
+    {
+    id: "banking-audit",
+    name: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
+    category: "Banking & financial services",
+    slides: [
+      {
+        eyebrow: "Banking & financial services",
+        heading: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
+        content: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
+        backgroundImage: "dashboard/public/images/blueprint/20261226124640.png",
+      },
+      {
+        eyebrow: "Banking & financial services",
+        heading: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
+        content: "A direct relationship exists between objectives, components, and the organizational structure of the entity. \nThe COSO framework is designed to be flexible and adaptable to the unique needs of different organizations, allowing them to tailor their internal control systems to their specific risks and objectives.",
+        image: {
+  src: "images/blueprint/dashboard/Picture1.png",
+  alt: "CISO logo",
+  position: "right",
+}
+      },
+    ],
+  },
   {
     id: "banking-audit",
     name: "Banking & financial services audit",
     category: "Industry experience",
-    overview: "Audit experience across banks, financial institutions, and other sectors.",
-    details: "Worked on external audit engagements in banking and financial services, as well as retail and manufacturing.",
+    slides: [
+      {
+        eyebrow: "Industry experience",
+        heading: "Banking & financial services audit",
+        content: "Audit experience across banks, financial institutions, and other sectors.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Banking & financial services audit",
+        content: "Worked on external audit engagements in banking and financial services, as well as retail and manufacturing.",
+      },
+    ],
   },
   {
     id: "internal-controls",
     name: "Internal controls",
     category: "Audit & assurance",
-    overview: "Evaluate internal control components and test controls in a banking environment.",
-    details: "Understand control design, perform tests of controls, and document the work and evidence gathered.",
+    slides: [
+      {
+        eyebrow: "Audit & assurance",
+        heading: "Internal controls",
+        content: "Evaluate internal control components and test controls in a banking environment.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Internal controls",
+        content: "Understand control design, perform tests of controls, and document the work and evidence gathered.",
+      },
+    ],
   },
   {
     id: "financial-statements",
     name: "Financial statement analysis",
     category: "Financial reporting",
-    overview: "Perform analytical procedures and review financial statement disclosures.",
-    details: "Check disclosures for compliance with Egyptian accounting standards, applicable laws, and regulatory requirements.",
+    slides: [
+      {
+        eyebrow: "Financial reporting",
+        heading: "Financial statement analysis",
+        content: "Perform analytical procedures and review financial statement disclosures.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Financial statement analysis",
+        content: "Check disclosures for compliance with Egyptian accounting standards, applicable laws, and regulatory requirements.",
+      },
+    ],
   },
   {
     id: "audit-evidence",
     name: "Audit evidence & working papers",
     category: "Audit & assurance",
-    overview: "Design tailored audit procedures and document conclusions with appropriate evidence.",
-    details: "Consider the nature of the account and circumstances of the engagement when performing procedures and preparing working papers.",
+    slides: [
+      {
+        eyebrow: "Audit & assurance",
+        heading: "Audit evidence & working papers",
+        content: "Design tailored audit procedures and document conclusions with appropriate evidence.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Audit evidence & working papers",
+        content: "Consider the nature of the account and circumstances of the engagement when performing procedures and preparing working papers.",
+      },
+    ],
   },
   {
     id: "audit-reporting",
     name: "Audit reporting & documentation",
     category: "Audit & assurance",
-    overview: "Prepare engagement documentation and auditor reporting for review.",
-    details: "Document audit work in accordance with regulatory requirements and International Standards on Auditing.",
+    slides: [
+      {
+        eyebrow: "Audit & assurance",
+        heading: "Audit reporting & documentation",
+        content: "Prepare engagement documentation and auditor reporting for review.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Audit reporting & documentation",
+        content: "Document audit work in accordance with regulatory requirements and International Standards on Auditing.",
+      },
+    ],
   },
   {
     id: "audit-platforms",
     name: "Atlas audit platform",
     category: "Technology",
-    overview: "Experience using the Forvis Mazars Atlas online audit platform.",
-    details: "Use audit technology to support engagement workflows and document the audit process.",
+    slides: [
+      {
+        eyebrow: "Technology",
+        heading: "Atlas audit platform",
+        content: "Experience using the Forvis Mazars Atlas online audit platform.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Atlas audit platform",
+        content: "Use audit technology to support engagement workflows and document the audit process.",
+      },
+    ],
   },
   {
     id: "excel-python",
     name: "Microsoft Office & Python in Excel",
     category: "Technology",
-    overview: "Use Microsoft Office tools, including Python in Excel.",
-    details: "Apply spreadsheet and office tools to support professional work and analysis.",
+    slides: [
+      {
+        eyebrow: "Technology",
+        heading: "Microsoft Office & Python in Excel",
+        content: "Use Microsoft Office tools, including Python in Excel.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Microsoft Office & Python in Excel",
+        content: "Apply spreadsheet and office tools to support professional work and analysis.",
+      },
+    ],
   },
   {
     id: "communication",
     name: "Communication & adaptability",
     category: "Professional skills",
-    overview: "Communicate effectively and adapt while working with people from different cultures.",
-    details: "Bring presentation, time-management, and collaboration skills to professional engagements.",
+    slides: [
+      {
+        eyebrow: "Professional skills",
+        heading: "Communication & adaptability",
+        content: "Communicate effectively and adapt while working with people from different cultures.",
+      },
+      {
+        eyebrow: "In practice",
+        heading: "Communication & adaptability",
+        content: "Bring presentation, time-management, and collaboration skills to professional engagements.",
+      },
+    ],
+
   },
 ];
 
@@ -117,6 +236,7 @@ export default function SkillsBlueprintPage() {
 
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
   const nextProfile = skills[activeIndex + 1];
+  const profileSlideCount = selectedSkill?.slides.length ?? 0;
 
   return (
     <main className="relative h-screen overflow-hidden bg-root text-text-primary">
@@ -152,7 +272,7 @@ export default function SkillsBlueprintPage() {
             <span className="hidden font-mono text-xs tracking-[0.2em] text-text-muted sm:inline">
               {String(activeIndex + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}
               <span className="mx-2 text-accent/50">·</span>
-              SLIDE {String(activeProfileSlide + 1).padStart(2, "0")} / 02
+              SLIDE {String(activeProfileSlide + 1).padStart(2, "0")} / {String(profileSlideCount).padStart(2, "0")}
             </span>
           )}
           <SoundtrackControl />
@@ -167,64 +287,72 @@ export default function SkillsBlueprintPage() {
           className="relative z-10 h-full snap-y snap-mandatory overflow-y-auto scroll-smooth pt-20"
           aria-label={`${selectedSkill.name} profile slides`}
         >
-          {[0, 1].map((slideIndex) => (
-            <section
-              key={`${selectedSkill.id}-${slideIndex}`}
-              data-profile-slide={slideIndex}
-              className="relative flex min-h-[calc(100vh-5rem)] snap-start items-center px-6 py-12 sm:px-14 lg:px-24"
-            >
-              <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-accent/10 lg:block">
-                <div className="absolute inset-[12%] rounded-full border border-accent/10" />
-                <div className="absolute inset-[26%] rounded-full border border-accent/10" />
-                <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-accent/10 to-transparent" />
-                <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-accent/10 to-transparent" />
-                <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
-              </div>
-              <div className="relative z-10 mx-auto w-full max-w-5xl">
-                <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
-                  SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
-                  <span className="mx-2 text-accent/50">·</span>
-                  SLIDE {String(slideIndex + 1).padStart(2, "0")} / 02
-                </p>
-                <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{selectedSkill.category}</p>
-                {slideIndex === 0 ? (
-                  <>
-                    <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl lg:text-7xl">
-                      {selectedSkill.name}
-                    </h1>
-                    <p className="mt-8 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl">
-                      {selectedSkill.overview}
+          {selectedSkill.slides.map((slide, slideIndex) => {
+            const imageElement = slide.image ? (
+              <img
+                src={publicAssetUrl(slide.image.src)}
+                alt={slide.image.alt}
+                className="mx-auto max-h-[55vh] w-full max-w-md object-contain"
+              />
+            ) : null;
+
+            return (
+              <section
+                key={`${selectedSkill.id}-${slideIndex}`}
+                data-profile-slide={slideIndex}
+                className="relative flex min-h-[calc(100vh-5rem)] snap-start items-center px-6 py-12 sm:px-14 lg:px-24"
+                style={slide.backgroundImage ? {
+                  backgroundImage: `linear-gradient(90deg, rgba(2, 6, 23, .92), rgba(2, 6, 23, .42)), url("${publicAssetUrl(slide.backgroundImage)}")`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                } : undefined}
+              >
+                {!slide.image && (
+                  <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-accent/10 lg:block">
+                    <div className="absolute inset-[12%] rounded-full border border-accent/10" />
+                    <div className="absolute inset-[26%] rounded-full border border-accent/10" />
+                    <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-accent/10 to-transparent" />
+                    <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-accent/10 to-transparent" />
+                    <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
+                  </div>
+                )}
+                <div className={`relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 ${slide.image ? "lg:grid-cols-2" : ""}`}>
+                  {slide.image?.position === "left" && imageElement}
+                  <div className="w-full min-w-0">
+                    <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
+                      SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
+                      <span className="mx-2 text-accent/50">·</span>
+                      SLIDE {String(slideIndex + 1).padStart(2, "0")} / {String(profileSlideCount).padStart(2, "0")}
                     </p>
-                    <div className="mt-8 h-px w-24 bg-accent/60" />
-                    <button
-                      type="button"
-                      onClick={() => goToProfileSlide(1)}
-                      className="mt-12 rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10"
-                    >
-                      Continue profile ↓
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-accent/70">In practice</p>
-                    <h1 className="mt-3 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl">
-                      {selectedSkill.name}
+                    <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{slide.eyebrow}</p>
+                    <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl">
+                      {slide.heading}
                     </h1>
                     <div className="mt-8 h-px w-24 bg-accent/60" />
-                    {selectedSkill.details.split("\n").filter(Boolean).map((detail, detailIndex) => (
-                      <p key={`${selectedSkill.id}-${detailIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
-                        {detail}
+                    {slide.content.split("\n").filter(Boolean).map((paragraph, paragraphIndex) => (
+                      <p key={`${selectedSkill.id}-${slideIndex}-${paragraphIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
+                        {paragraph}
                       </p>
                     ))}
                     <div className="mt-12 flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => goToProfileSlide(0)}
-                        className="rounded-full border border-border-medium px-5 py-3 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent"
-                      >
-                        ↑ Previous slide
-                      </button>
-                      {nextProfile ? (
+                      {slideIndex > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => goToProfileSlide(slideIndex - 1)}
+                          className="rounded-full border border-border-medium px-5 py-3 text-xs uppercase tracking-[0.16em] text-text-secondary transition hover:border-accent/50 hover:text-accent"
+                        >
+                          ↑ Previous slide
+                        </button>
+                      )}
+                      {slideIndex + 1 < profileSlideCount ? (
+                        <button
+                          type="button"
+                          onClick={() => goToProfileSlide(slideIndex + 1)}
+                          className="rounded-full border border-accent/35 bg-accent/5 px-5 py-3 text-xs uppercase tracking-[0.16em] text-accent transition hover:border-accent/65 hover:bg-accent/10"
+                        >
+                          Continue profile ↓
+                        </button>
+                      ) : nextProfile ? (
                         <button
                           type="button"
                           onClick={() => openSkill(nextProfile.id)}
@@ -242,14 +370,17 @@ export default function SkillsBlueprintPage() {
                         </button>
                       )}
                     </div>
-                    <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
-                      End of profile
-                    </p>
-                  </>
-                )}
-              </div>
-            </section>
-          ))}
+                    {slideIndex + 1 === profileSlideCount && (
+                      <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
+                        End of profile
+                      </p>
+                    )}
+                  </div>
+                  {slide.image && slide.image.position !== "left" && imageElement}
+                </div>
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="relative z-10 h-full overflow-y-auto pt-20">
@@ -271,7 +402,7 @@ export default function SkillsBlueprintPage() {
                     <span className="font-mono text-[10px] tracking-[0.24em] text-accent/65">PROFILE / {String(index + 1).padStart(2, "0")}</span>
                     <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-text-muted">{skill.category}</p>
                     <h2 className="mt-3 font-heading text-2xl leading-snug text-text-primary">{skill.name}</h2>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{skill.overview}</p>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{skill.slides[0].content}</p>
                   <div className="mt-6 flex items-center justify-between gap-3">
                       <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-accent transition hover:text-accent-bright">
                       Open profile <span aria-hidden="true">↗</span>
