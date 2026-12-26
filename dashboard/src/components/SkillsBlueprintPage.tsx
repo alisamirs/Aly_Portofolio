@@ -41,11 +41,6 @@ const skills: Skill[] = [
         eyebrow: "Banking & financial services",
         heading: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
         content: "A direct relationship exists between objectives, components, and the organizational structure of the entity. \nThe COSO framework is designed to be flexible and adaptable to the unique needs of different organizations, allowing them to tailor their internal control systems to their specific risks and objectives.",
-        image: {
-  src: "images/blueprint/dashboard/Picture1.png",
-  alt: "CISO logo",
-  position: "right",
-}
       },
     ],
   },
