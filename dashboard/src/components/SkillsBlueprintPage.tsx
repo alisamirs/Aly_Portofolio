@@ -27,20 +27,65 @@ function publicAssetUrl(path: string) {
 
 const skills: Skill[] = [
     {
-    id: "banking-audit",
+    id: "coso-audit",
     name: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
     category: "Banking & financial services",
     slides: [
       {
         eyebrow: "Banking & financial services",
-        heading: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
+        heading: "Overview",
         content: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
-        backgroundImage: "dashboard/public/images/blueprint/20261226124640.png",
+        backgroundImage: "images/blueprint/20261226124640.png",
       },
       {
         eyebrow: "Banking & financial services",
-        heading: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
-        content: "A direct relationship exists between objectives, components, and the organizational structure of the entity. \nThe COSO framework is designed to be flexible and adaptable to the unique needs of different organizations, allowing them to tailor their internal control systems to their specific risks and objectives.",
+        heading: "Reading the COSO cube",
+        content: "A direct relationship exists between objectives, components, and the organizational structure of the entity.\nThe columns represent three objective categories: operations, reporting, and compliance.\nThe rows represent the five components of internal control. The third dimension represents the entity's organizational structure.",
+      },
+      {
+        eyebrow: "COSO framework",
+        heading: "Principles and points of focus",
+        content: "Each of the five internal control components contains principles. COSO 2013 defines 17 principles, which are suitable for all entities.\nIf a relevant principle is not present and functioning, its associated component cannot be present and functioning.\nCOSO 2013 identifies 87 points of focus that describe significant characteristics of the 17 principles. Management may determine that a point of focus is not suitable or relevant, and may identify other considerations based on the circumstances.",
+      },
+      {
+        eyebrow: "COSO framework",
+        heading: "Using points of focus",
+        content: "Points of focus describe the important characteristics, or attributes, of each principle in greater detail.\nThey can assist management in designing, implementing, and conducting internal control, and in determining whether relevant principles are present and functioning.",
+      },
+      {
+        eyebrow: "COSO framework",
+        heading: "Three categories of objectives",
+        content: "Operations objectives concern the effectiveness and efficiency of the entity's operations, including its mission, vision, operational and financial performance goals, and safeguarding assets. Examples include productivity, quality, environmental practices, innovation, and customer and employee satisfaction.\nReporting objectives concern reports prepared for the organization and its stakeholders. They may be financial or nonfinancial, and internal or external.\nCompliance objectives require the entity to conduct activities in accordance with applicable laws and regulations, including requirements relating to human resources, taxation, and the environment.",
+      },
+      {
+        eyebrow: "Internal control",
+        heading: "Preventive, detective, and corrective controls",
+        content: "Control activities may be preventive, detective, or corrective/limiting.\nA preventive control seeks to stop a failure to achieve an objective or address a risk. A detective control identifies when an objective is not being achieved or a risk is not being addressed before the operation has concluded, so action can be corrected.\nManagement completes and documents corrective actions to remediate internal control deficiencies promptly. These actions include resolving audit findings.",
+      },
+      {
+        eyebrow: "Engagement and responsibilities",
+        heading: "Governance and auditor responsibilities",
+        content: "The bank's board of directors is responsible for implementing and maintaining effective internal control over financial reporting. It is also responsible for assessing the design and implementation of internal control as of December 31, 2023, and assessing design deficiencies.\nThe auditor's responsibility is to obtain suitable assurance about the adequacy of the design and implementation of internal control based on the COSO 2013 framework.\nThe audit was conducted in accordance with Egyptian Auditing Standards No. 3000, \"Assurance Engagements Other than Audits or Reviews of Historical Financial Information.\" The standard requires planning and performing procedures to obtain suitable assurance about the fairness, in all material respects, of the Board's assessment of internal control over financial reporting against the related COSO 2013 control objectives.",
+      },
+      {
+        eyebrow: "Engagement and responsibilities",
+        heading: "Audit scope",
+        content: "Review the adequacy and suitability of the bank's internal control framework against the COSO 2013 model.\nIdentify areas for improvement and evaluate the effectiveness of internal control over financial reporting, including the design, implementation, and operation of key controls identified in the report.\nTest the remediation plan and management's actions addressing internal control deficiencies and gaps reported by the internal audit team.",
+      },
+      {
+        eyebrow: "Engagement procedures",
+        heading: "Data validation",
+        content: "Obtain walkthrough documentation for the Risk and Control Matrices (RCMs) to confirm that methods and controls are followed and supported by adequate documentation and review.\nSelect relevant samples from each control activity and collect appropriate evidence to assess whether the processes described in the RCMs are in place.",
+      },
+      {
+        eyebrow: "RCM procedures",
+        heading: "Trade finance and credit policy",
+        content: "Trade Finance (TR.F): Verify that letters of credit and guarantees comply with international and local standards and Islamic Shari'a principles. The control should address rights and obligations; walkthroughs should document compliance with Shari'a principles and policy.\nTrade Finance (TR.F): Verify that the tariff is adequately implemented and commissions on trade finance transactions are accurate. The control should address rights and obligations.\nTrade Finance (TR.F): Verify that the service-level agreement is implemented to support adequate and accurate document acceptance. The control should address rights and obligations.\nTrade Finance (TR.F): Verify that trade-related chart-of-account entries and general ledger accounts reconcile to core banking and are correctly reflected or mapped using walkthrough reports. The control should address presentation and disclosure.\nCredit Policy (C.P.1): Check new or renewed products approved during the year and obtain sign-off on product manuals. The control should include product proposal design, profitability simulation, and a market scan.",
+      },
+      {
+        eyebrow: "RCM procedures",
+        heading: "Treasury",
+        content: "CBE accounts: Confirm they are not overdrawn and regulatory reserve requirements are met. Check that CBE foreign-currency reserve files are password-protected to prevent human error.\nDeal documentation: Confirm deals are documented through email, fax, or recorded landlines, and that traders close deals on recorded phones.\nTrading limits: Confirm traders stay within their authorized trading limits and the bank's credit limit to avoid commitments above ADIB's risk appetite. The risk appetite framework was not included in the walkthrough.\nCBE regulations: Confirm new regulations are discussed with the Treasurer and relevant business units and added to the dealer desk guide. Include a checklist of CBE circulars in the walkthrough.\nFunding and liquidity plan: Review significant management information and reporting, key roles and decision-makers, the communication plan, the liquidity position, liquidity stress scenarios and stress tests, requested deviations, and requested limits with their rationale. Obtain the liquidity stress scenarios and stress test.",
       },
     ],
   },
