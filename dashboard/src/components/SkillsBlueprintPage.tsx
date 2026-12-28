@@ -460,7 +460,7 @@ export default function SkillsBlueprintPage() {
         <div
           ref={slideViewportRef}
           onScroll={updateActiveSlide}
-          className="relative z-10 h-full snap-y snap-mandatory overflow-y-auto scroll-smooth pt-20"
+          className="absolute inset-x-0 bottom-0 top-20 z-10 snap-y snap-mandatory overflow-y-auto scroll-smooth"
           aria-label={`${selectedSkill.name} profile slides`}
         >
           {selectedSkill.slides.map((slide, slideIndex) => {
@@ -476,7 +476,7 @@ export default function SkillsBlueprintPage() {
               <section
                 key={`${selectedSkill.id}-${slideIndex}`}
                 data-profile-slide={slideIndex}
-                className="relative h-[calc(100dvh-5rem)] snap-start overflow-hidden pl-4 pr-12 py-4 sm:pl-8 sm:pr-14 sm:py-6 lg:px-14"
+                className="relative h-full snap-start overflow-hidden pl-4 pr-12 py-4 sm:pl-8 sm:pr-14 sm:py-6 lg:px-14"
                 style={slide.backgroundImage ? {
                   backgroundImage: `linear-gradient(90deg, rgba(2, 6, 23, .92), rgba(2, 6, 23, .42)), url("${publicAssetUrl(slide.backgroundImage)}")`,
                   backgroundSize: "cover",
