@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
+type SkillSlideSection = {
+  heading?: string;
+  paragraphs: string[];
+  columns?: boolean;
+};
+
 type SkillSlide = {
   eyebrow: string;
   heading: string;
-  content: string;
+  content: string | SkillSlideSection[];
+  contentGrid?: boolean;
   backgroundImage?: string;
   image?: {
     src: string;
@@ -25,67 +32,195 @@ function publicAssetUrl(path: string) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 }
 
+function slidePreview(slide: SkillSlide) {
+  if (typeof slide.content === "string") {
+    return slide.content.split("\n").find(Boolean) ?? "";
+  }
+  return slide.content.flatMap((section) => section.paragraphs).find(Boolean) ?? "";
+}
+
+function slideSections(slide: SkillSlide): SkillSlideSection[] {
+  if (typeof slide.content === "string") {
+    return [{ paragraphs: slide.content.split("\n").filter(Boolean) }];
+  }
+  return slide.content;
+}
+
 const skills: Skill[] = [
-    {
+  {
     id: "coso-audit",
     name: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
     category: "Banking & financial services",
     slides: [
       {
-        eyebrow: "Banking & financial services",
+        eyebrow: "",
         heading: "Overview",
-        content: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
-        backgroundImage: "images/blueprint/20261226124640.png",
+        content: [{
+          paragraphs: [
+            "COSO stands for: Committee of Sponsoring Organizations of the Treadway Commission.",
+            "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
+            "COSO 2013 retains the core definition and the five components of internal control.",
+          ],
+        }],
+        image: { src: "images/blueprint/coso-slide-01.png", alt: "COSO emblem", position: "right" },
       },
       {
-        eyebrow: "Banking & financial services",
-        heading: "Reading the COSO cube",
-        content: "A direct relationship exists between objectives, components, and the organizational structure of the entity.\nThe columns represent three objective categories: operations, reporting, and compliance.\nThe rows represent the five components of internal control. The third dimension represents the entity's organizational structure.",
+        eyebrow: "",
+        heading: "COSO cube",
+        content: [{
+          paragraphs: [
+            "The COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.",
+            "A direct relationship exists between objectives, components, and the organizational structure of the entity.",
+            "At the top of the cube, there are 3 categories of objectives: operations, reporting, and compliance, They are represented by the columns.",
+            "On the face of the cube, there are 5 components of internal control, they are represented by the rows.",
+            "On the side of the cube (third dimension), there is the ",
+            "organizational structure of the entity.",
+          ],
+        }],
+        image: { src: "images/blueprint/coso-slide-02.png", alt: "COSO cube", position: "right" },
       },
       {
-        eyebrow: "COSO framework",
-        heading: "Principles and points of focus",
-        content: "Each of the five internal control components contains principles. COSO 2013 defines 17 principles, which are suitable for all entities.\nIf a relevant principle is not present and functioning, its associated component cannot be present and functioning.\nCOSO 2013 identifies 87 points of focus that describe significant characteristics of the 17 principles. Management may determine that a point of focus is not suitable or relevant, and may identify other considerations based on the circumstances.",
+        eyebrow: "",
+        heading: "COSO cube",
+        contentGrid: true,
+        content: [{
+          columns: true,
+          paragraphs: [
+            "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013",
+            "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.",
+            "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.",
+            "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.",
+          ],
+        }],
       },
       {
-        eyebrow: "COSO framework",
-        heading: "Using points of focus",
-        content: "Points of focus describe the important characteristics, or attributes, of each principle in greater detail.\nThey can assist management in designing, implementing, and conducting internal control, and in determining whether relevant principles are present and functioning.",
+        eyebrow: "",
+        heading: "COSO cube",
+        content: [{
+          paragraphs: [
+            "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.",
+            "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.",
+          ],
+        }],
+        image: { src: "images/blueprint/coso-slide-04.png", alt: "COSO internal control components and principles", position: "right" },
       },
       {
-        eyebrow: "COSO framework",
-        heading: "Three categories of objectives",
-        content: "Operations objectives concern the effectiveness and efficiency of the entity's operations, including its mission, vision, operational and financial performance goals, and safeguarding assets. Examples include productivity, quality, environmental practices, innovation, and customer and employee satisfaction.\nReporting objectives concern reports prepared for the organization and its stakeholders. They may be financial or nonfinancial, and internal or external.\nCompliance objectives require the entity to conduct activities in accordance with applicable laws and regulations, including requirements relating to human resources, taxation, and the environment.",
+        eyebrow: "",
+        heading: "COSO Objectives",
+        contentGrid: true,
+        content: [
+          {
+            heading: "Operations Objectives:",
+            paragraphs: [
+              "They pertain to effectiveness and efficiency of the entity’s operations (its basic mission and vision), including operational and financial performance goals, and safeguarding assets against loss. e.g., improving financial performance, productivity, quality, environmental practices, innovation, and customer and employee satisfaction.",
+            ],
+          },
+          {
+            heading: "Reporting Objectives:",
+            paragraphs: [
+              "They pertain to the preparation of reports for use by organizations and stakeholders, they relate to financial or nonfinancial reporting and to internal or external reporting.",
+            ],
+          },
+          {
+            heading: "Compliance Objectives",
+            paragraphs: [
+              "An entity must conduct activities in accordance with applicable laws and regulations, An entity must understand which laws, rules and regulations apply across the entity. e.g., Human resources, taxation, environmental compliance, etc.",
+            ],
+          },
+        ],
       },
       {
-        eyebrow: "Internal control",
-        heading: "Preventive, detective, and corrective controls",
-        content: "Control activities may be preventive, detective, or corrective/limiting.\nA preventive control seeks to stop a failure to achieve an objective or address a risk. A detective control identifies when an objective is not being achieved or a risk is not being addressed before the operation has concluded, so action can be corrected.\nManagement completes and documents corrective actions to remediate internal control deficiencies promptly. These actions include resolving audit findings.",
+        eyebrow: "",
+        heading: "Types of controls",
+        content: [{
+          columns: true,
+          paragraphs: [
+            "The controls may be Preventive, Detective, and Corrective / limiting controls",
+            "Control activities can be either preventive or detective. The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. A preventive control activity prevents an entity from failing to achieve an objective or address a risk. A detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
+            "Management then completes and documents corrective actions to remediate internal control deficiencies on a timely basis. These corrective actions include resolution of audit findings. ",
+          ],
+        }],
       },
       {
-        eyebrow: "Engagement and responsibilities",
-        heading: "Governance and auditor responsibilities",
-        content: "The bank's board of directors is responsible for implementing and maintaining effective internal control over financial reporting. It is also responsible for assessing the design and implementation of internal control as of December 31, 2023, and assessing design deficiencies.\nThe auditor's responsibility is to obtain suitable assurance about the adequacy of the design and implementation of internal control based on the COSO 2013 framework.\nThe audit was conducted in accordance with Egyptian Auditing Standards No. 3000, \"Assurance Engagements Other than Audits or Reviews of Historical Financial Information.\" The standard requires planning and performing procedures to obtain suitable assurance about the fairness, in all material respects, of the Board's assessment of internal control over financial reporting against the related COSO 2013 control objectives.",
+        eyebrow: "",
+        heading: "Engagement and responsibilities summary",
+        contentGrid: true,
+        content: [
+          {
+            heading: "Responsibilities of the board of directors and those in charge of governance",
+            paragraphs: [
+              "The bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+            ],
+          },
+          {
+            heading: "My responsibilities ",
+            paragraphs: [
+              "My responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+              "I conducted my audit in accordance with the Egyptian Auditing Standards No. 3000 “Assurance Engagements Other than Audits or Reviews of Historical Financial Information”. This standard requires to plan and perform procedures to obtain suitable assurance about the fairness of the Board’s assessment of the internal control related to the financial reporting, in all material respects, to achieve the related control objectives stated in the COSO 2013 framework.",
+            ],
+          },
+        ],
       },
       {
-        eyebrow: "Engagement and responsibilities",
+        eyebrow: "",
         heading: "Audit scope",
-        content: "Review the adequacy and suitability of the bank's internal control framework against the COSO 2013 model.\nIdentify areas for improvement and evaluate the effectiveness of internal control over financial reporting, including the design, implementation, and operation of key controls identified in the report.\nTest the remediation plan and management's actions addressing internal control deficiencies and gaps reported by the internal audit team.",
+        content: [{
+          heading: "Our audit scope",
+          paragraphs: [
+            "to review the adequacy and suitability of the internal control framework adopted by the bank, based on the COSO 2013 model, ",
+            "to identify any areas for improvement or enhancement, to evaluate the effectiveness of the internal control system over financial reporting, including the design, implementation, and operation of the key controls identified in the report. ",
+            "to test the remediation plan and actions taken by the management to address the internal control deficiencies and gaps reported by the internal audit team.",
+          ],
+        }],
+        image: { src: "images/blueprint/coso-slide-08.jpeg", alt: "Scope assessment illustration", position: "right" },
       },
       {
-        eyebrow: "Engagement procedures",
-        heading: "Data validation",
-        content: "Obtain walkthrough documentation for the Risk and Control Matrices (RCMs) to confirm that methods and controls are followed and supported by adequate documentation and review.\nSelect relevant samples from each control activity and collect appropriate evidence to assess whether the processes described in the RCMs are in place.",
+        eyebrow: "",
+        heading: "Data Validation ",
+        content: [{
+          paragraphs: [
+            "Me and my colleagues conducted data validation which involve getting the walk-though documentation related to RCMs to ensures that methods / controls are followed, supported by adequate supporting documents and reviewal.",
+            "We collected the proper evidence by selecting relevant sample from each control activity to assess if the process introduced in the RCMs are already in place",
+          ],
+        }],
+        image: { src: "images/blueprint/coso-slide-09.jpeg", alt: "Data validation illustration", position: "right" },
       },
       {
-        eyebrow: "RCM procedures",
-        heading: "Trade finance and credit policy",
-        content: "Trade Finance (TR.F): Verify that letters of credit and guarantees comply with international and local standards and Islamic Shari'a principles. The control should address rights and obligations; walkthroughs should document compliance with Shari'a principles and policy.\nTrade Finance (TR.F): Verify that the tariff is adequately implemented and commissions on trade finance transactions are accurate. The control should address rights and obligations.\nTrade Finance (TR.F): Verify that the service-level agreement is implemented to support adequate and accurate document acceptance. The control should address rights and obligations.\nTrade Finance (TR.F): Verify that trade-related chart-of-account entries and general ledger accounts reconcile to core banking and are correctly reflected or mapped using walkthrough reports. The control should address presentation and disclosure.\nCredit Policy (C.P.1): Check new or renewed products approved during the year and obtain sign-off on product manuals. The control should include product proposal design, profitability simulation, and a market scan.",
+        eyebrow: "Trade Finance - RCM",
+        heading: "Procedures",
+        contentGrid: true,
+        content: [
+          {
+            columns: true,
+            paragraphs: [
+              "TR.F: Ensure the compliance of all LCs / Guarantees with the international standards and local standards & to be limited within its rulings that comply with principles of Islamic Shari’a . (Control should include Rights and Obligations assertion, Documentation of compliance with principles of Islamic Shari’a and policy are not included in the Walkthrough)",
+              "TR.F: Ensure the Adequacy of implemented Tariff and the accuracy of commission applied to TF transactions (Control should include Rights and Obligations assertion.)",
+              "TR.F: Ensure the implementation of the SLA to guarantee the adequate and accuracy of docs acceptance (Control should include Rights and Obligations assertion.)",
+              "TR.F: Trade team is making the required proof for all chart of accounts & GLs related to Trade to make sure that all of these GLs are completely matching with core banking and reflected / mapped correctly by generating TW reports. (Control should include Presentation and Disclosure assertion.)",
+            ],
+          },
+          {
+            heading: "Credit policy - RCM",
+            paragraphs: [
+              "C.P 1: Check for the new products / renewed products approved during the Year and sign-off on product manuals. (the control should include designing the product proposal and provide profitability simulation / Market scan)",
+            ],
+          },
+        ],
       },
       {
-        eyebrow: "RCM procedures",
-        heading: "Treasury",
-        content: "CBE accounts: Confirm they are not overdrawn and regulatory reserve requirements are met. Check that CBE foreign-currency reserve files are password-protected to prevent human error.\nDeal documentation: Confirm deals are documented through email, fax, or recorded landlines, and that traders close deals on recorded phones.\nTrading limits: Confirm traders stay within their authorized trading limits and the bank's credit limit to avoid commitments above ADIB's risk appetite. The risk appetite framework was not included in the walkthrough.\nCBE regulations: Confirm new regulations are discussed with the Treasurer and relevant business units and added to the dealer desk guide. Include a checklist of CBE circulars in the walkthrough.\nFunding and liquidity plan: Review significant management information and reporting, key roles and decision-makers, the communication plan, the liquidity position, liquidity stress scenarios and stress tests, requested deviations, and requested limits with their rationale. Obtain the liquidity stress scenarios and stress test.",
+        eyebrow: "Treasury - RCM",
+        heading: "Procedures",
+        content: [{
+          columns: true,
+          paragraphs: [
+            "TREG.: Make sure CBE account is not overdrawn and Regulatory Reserve Requirements are met. (How to make sure that the CBE FCY reserve files is password protected to avoid any human error).",
+            "TREG.: All deals should be documented through mails, fax, or recorded landlines, Traders should close deals on recorded phones only. (How to make sure that the deals are recorded).",
+            "TREG.: All traders should abide within their authorized trading limits and the bank's credit limit to avoid commitments above ADIB's risk appetite. (Risk appetite framework not included in the walkthrough).",
+            "TREG.: Traders should abide with all CBE Regulations, through discussing any new regulation with Treasurer and concerned business units and adding them to dealer desk guide. (Checklist containing all the CBE circulars should be included in the walkthrough).",
+            "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
+            "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
+          ],
+        }],
       },
     ],
   },
@@ -275,6 +410,7 @@ export default function SkillsBlueprintPage() {
   }
 
   const selectedSkill = skills.find((skill) => skill.id === selectedSkillId);
+  const isCosoPresentation = selectedSkill?.id === "coso-audit";
   const nextProfile = skills[activeIndex + 1];
   const profileSlideCount = selectedSkill?.slides.length ?? 0;
 
@@ -302,13 +438,13 @@ export default function SkillsBlueprintPage() {
               ← Portfolio
             </a>
           )}
-          <div className="hidden min-w-0 sm:block">
+          {!isCosoPresentation && <div className="hidden min-w-0 sm:block">
             <p className="truncate text-[10px] uppercase tracking-[0.3em] text-accent/70">Professional archive</p>
             <p className="truncate text-sm tracking-wide text-text-primary">Blueprint / Skills</p>
-          </div>
+          </div>}
         </div>
         <div className="flex items-center gap-3">
-          {selectedSkill && skills.length > 0 && (
+          {selectedSkill && skills.length > 0 && !isCosoPresentation && (
             <span className="hidden font-mono text-xs tracking-[0.2em] text-text-muted sm:inline">
               {String(activeIndex + 1).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}
               <span className="mx-2 text-accent/50">·</span>
@@ -332,7 +468,7 @@ export default function SkillsBlueprintPage() {
               <img
                 src={publicAssetUrl(slide.image.src)}
                 alt={slide.image.alt}
-                className="mx-auto max-h-[55vh] w-full max-w-md object-contain"
+                className="mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"
               />
             ) : null;
 
@@ -340,14 +476,14 @@ export default function SkillsBlueprintPage() {
               <section
                 key={`${selectedSkill.id}-${slideIndex}`}
                 data-profile-slide={slideIndex}
-                className="relative flex min-h-[calc(100vh-5rem)] snap-start items-center px-6 py-12 sm:px-14 lg:px-24"
+                className="relative h-[calc(100dvh-5rem)] snap-start overflow-hidden pl-4 pr-12 py-4 sm:pl-8 sm:pr-14 sm:py-6 lg:px-14"
                 style={slide.backgroundImage ? {
                   backgroundImage: `linear-gradient(90deg, rgba(2, 6, 23, .92), rgba(2, 6, 23, .42)), url("${publicAssetUrl(slide.backgroundImage)}")`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 } : undefined}
               >
-                {!slide.image && (
+                {!slide.image && !isCosoPresentation && (
                   <div aria-hidden="true" className="absolute right-[12%] top-1/2 hidden h-[min(56vh,30rem)] w-[min(56vh,30rem)] -translate-y-1/2 rounded-full border border-accent/10 lg:block">
                     <div className="absolute inset-[12%] rounded-full border border-accent/10" />
                     <div className="absolute inset-[26%] rounded-full border border-accent/10" />
@@ -356,25 +492,45 @@ export default function SkillsBlueprintPage() {
                     <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
                   </div>
                 )}
-                <div className={`relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 ${slide.image ? "lg:grid-cols-2" : ""}`}>
+                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${slide.image ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
                   {slide.image?.position === "left" && imageElement}
-                  <div className="w-full min-w-0">
+                  <div className="flex h-full min-h-0 min-w-0 flex-col">
+                    {!isCosoPresentation && (
                     <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
                       SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
                       <span className="mx-2 text-accent/50">·</span>
                       SLIDE {String(slideIndex + 1).padStart(2, "0")} / {String(profileSlideCount).padStart(2, "0")}
                     </p>
-                    <p className="mt-7 text-xs font-medium uppercase tracking-[0.24em] text-text-muted">{slide.eyebrow}</p>
-                    <h1 className="mt-4 max-w-3xl font-heading text-4xl leading-tight text-text-primary sm:text-6xl">
+                    )}
+                    {slide.eyebrow && (
+                      <p className="text-xs font-medium tracking-[0.12em] text-text-muted">{slide.eyebrow}</p>
+                    )}
+                    <h1 className="mt-2 max-w-3xl font-heading text-2xl leading-tight text-text-primary sm:text-3xl lg:text-4xl">
                       {slide.heading}
                     </h1>
-                    <div className="mt-8 h-px w-24 bg-accent/60" />
-                    {slide.content.split("\n").filter(Boolean).map((paragraph, paragraphIndex) => (
-                      <p key={`${selectedSkill.id}-${slideIndex}-${paragraphIndex}`} className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-text-secondary sm:text-base">
-                        {paragraph}
-                      </p>
-                    ))}
-                    <div className="mt-12 flex flex-wrap items-center gap-3">
+                    <div className="mt-3 h-px w-16 shrink-0 bg-accent/60" />
+                    <div className={`mt-3 min-h-0 flex-1 content-start overflow-hidden ${slide.contentGrid ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-col gap-3"}`}>
+                      {slideSections(slide).map((section, sectionIndex) => (
+                        <div key={`${selectedSkill.id}-${slideIndex}-section-${sectionIndex}`} className="min-w-0">
+                          {section.heading && (
+                            <h2 className="mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm">
+                              {section.heading}
+                            </h2>
+                          )}
+                          <div className={section.columns ? "grid grid-cols-1 gap-y-2 sm:grid-cols-2 sm:gap-x-4" : "space-y-2"}>
+                            {section.paragraphs.map((paragraph, paragraphIndex) => (
+                              <p
+                                key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
+                                className="text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
+                              >
+                                {paragraph}
+                              </p>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    {!isCosoPresentation && <div className="mt-4 flex shrink-0 flex-wrap items-center gap-3">
                       {slideIndex > 0 && (
                         <button
                           type="button"
@@ -409,8 +565,8 @@ export default function SkillsBlueprintPage() {
                           Back to Blueprint
                         </button>
                       )}
-                    </div>
-                    {slideIndex + 1 === profileSlideCount && (
+                    </div>}
+                    {!isCosoPresentation && slideIndex + 1 === profileSlideCount && (
                       <p className="mt-7 text-[10px] uppercase tracking-[0.22em] text-text-muted">
                         End of profile
                       </p>
@@ -418,6 +574,11 @@ export default function SkillsBlueprintPage() {
                   </div>
                   {slide.image && slide.image.position !== "left" && imageElement}
                 </div>
+                {isCosoPresentation && (
+                  <span className="absolute bottom-3 left-4 z-10 font-mono text-[10px] text-text-muted">
+                    {slideIndex + 1}
+                  </span>
+                )}
               </section>
             );
           })}
@@ -442,7 +603,7 @@ export default function SkillsBlueprintPage() {
                     <span className="font-mono text-[10px] tracking-[0.24em] text-accent/65">PROFILE / {String(index + 1).padStart(2, "0")}</span>
                     <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-text-muted">{skill.category}</p>
                     <h2 className="mt-3 font-heading text-2xl leading-snug text-text-primary">{skill.name}</h2>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{skill.slides[0].content}</p>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{slidePreview(skill.slides[0])}</p>
                   <div className="mt-6 flex items-center justify-between gap-3">
                       <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-accent transition hover:text-accent-bright">
                       Open profile <span aria-hidden="true">↗</span>
@@ -463,16 +624,16 @@ export default function SkillsBlueprintPage() {
         </div>
       )}
 
-      {selectedSkill && skills.length > 1 && (
-        <nav aria-label="Skill slide navigation" className="absolute bottom-6 right-4 z-20 flex flex-col gap-2 sm:right-8">
-          {skills.map((skill, index) => (
+      {selectedSkill && selectedSkill.slides.length > 1 && (
+        <nav aria-label="Slide navigation" className="absolute bottom-6 right-4 z-20 flex flex-col gap-2 sm:right-8">
+          {selectedSkill.slides.map((_, index) => (
             <button
-              key={skill.id}
+              key={`${selectedSkill.id}-slide-${index}`}
               type="button"
-              aria-label={`Go to skill ${index + 1}: ${skill.name}`}
-              aria-current={activeSkillId === skill.id ? "step" : undefined}
-              onClick={() => openSkill(skill.id)}
-              className={`h-2 rounded-full transition-all ${activeSkillId === skill.id ? "w-7 bg-accent" : "w-2 bg-text-muted/50 hover:bg-accent/60"}`}
+              aria-label={`Go to slide ${index + 1} of ${selectedSkill.slides.length}`}
+              aria-current={activeProfileSlide === index ? "step" : undefined}
+              onClick={() => goToProfileSlide(index)}
+              className={`h-2 rounded-full transition-all ${activeProfileSlide === index ? "w-7 bg-accent" : "w-2 bg-text-muted/50 hover:bg-accent/60"}`}
             />
           ))}
         </nav>

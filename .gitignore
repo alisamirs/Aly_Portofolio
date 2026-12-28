@@ -15,6 +15,17 @@ _site/
 dashboard/node_modules/
 dashboard/dist/
 dashboard/public/
+!dashboard/public/
+dashboard/public/*
+!dashboard/public/images/
+dashboard/public/images/*
+!dashboard/public/images/blueprint/
+dashboard/public/images/blueprint/*
+!dashboard/public/images/blueprint/coso-slide-01.png
+!dashboard/public/images/blueprint/coso-slide-02.png
+!dashboard/public/images/blueprint/coso-slide-04.png
+!dashboard/public/images/blueprint/coso-slide-08.jpeg
+!dashboard/public/images/blueprint/coso-slide-09.jpeg
 dashboard/*.tsbuildinfo
 
 # Quarto output generated for the public deployment
