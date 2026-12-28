@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import cosoSlide01 from "../assets/blueprint/coso-slide-01.png";
+import cosoSlide02 from "../assets/blueprint/coso-slide-02.png";
+import cosoSlide04 from "../assets/blueprint/coso-slide-04.png";
+import cosoSlide08 from "../assets/blueprint/coso-slide-08.jpeg";
+import cosoSlide09 from "../assets/blueprint/coso-slide-09.jpeg";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
@@ -62,7 +67,7 @@ const skills: Skill[] = [
             "COSO 2013 retains the core definition and the five components of internal control.",
           ],
         }],
-        image: { src: "images/blueprint/coso-slide-01.png", alt: "COSO emblem", position: "right" },
+        image: { src: cosoSlide01, alt: "COSO emblem", position: "right" },
       },
       {
         eyebrow: "",
@@ -77,7 +82,7 @@ const skills: Skill[] = [
             "organizational structure of the entity.",
           ],
         }],
-        image: { src: "images/blueprint/coso-slide-02.png", alt: "COSO cube", position: "right" },
+        image: { src: cosoSlide02, alt: "COSO cube", position: "right" },
       },
       {
         eyebrow: "",
@@ -102,7 +107,7 @@ const skills: Skill[] = [
             "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.",
           ],
         }],
-        image: { src: "images/blueprint/coso-slide-04.png", alt: "COSO internal control components and principles", position: "right" },
+        image: { src: cosoSlide04, alt: "COSO internal control components and principles", position: "right" },
       },
       {
         eyebrow: "",
@@ -172,7 +177,7 @@ const skills: Skill[] = [
             "to test the remediation plan and actions taken by the management to address the internal control deficiencies and gaps reported by the internal audit team.",
           ],
         }],
-        image: { src: "images/blueprint/coso-slide-08.jpeg", alt: "Scope assessment illustration", position: "right" },
+        image: { src: cosoSlide08, alt: "Scope assessment illustration", position: "right" },
       },
       {
         eyebrow: "",
@@ -183,7 +188,7 @@ const skills: Skill[] = [
             "We collected the proper evidence by selecting relevant sample from each control activity to assess if the process introduced in the RCMs are already in place",
           ],
         }],
-        image: { src: "images/blueprint/coso-slide-09.jpeg", alt: "Data validation illustration", position: "right" },
+        image: { src: cosoSlide09, alt: "Data validation illustration", position: "right" },
       },
       {
         eyebrow: "Trade Finance - RCM",
@@ -466,7 +471,7 @@ export default function SkillsBlueprintPage() {
           {selectedSkill.slides.map((slide, slideIndex) => {
             const imageElement = slide.image ? (
               <img
-                src={publicAssetUrl(slide.image.src)}
+                src={slide.image.src}
                 alt={slide.image.alt}
                 className="mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"
               />
