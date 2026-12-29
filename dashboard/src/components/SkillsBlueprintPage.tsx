@@ -7,9 +7,16 @@ import cosoSlide09 from "../assets/blueprint/coso-slide-09.jpeg";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
+type SkillSlideTextRun = {
+  text: string;
+  font?: "body" | "heading" | "mono";
+};
+
+type SkillSlideParagraph = string | { runs: SkillSlideTextRun[] };
+
 type SkillSlideSection = {
   heading?: string;
-  paragraphs: string[];
+  paragraphs: SkillSlideParagraph[];
   columns?: boolean;
 };
 
@@ -37,11 +44,24 @@ function publicAssetUrl(path: string) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 }
 
+const textRunFontClasses = {
+  body: "font-sans",
+  heading: "font-heading",
+  mono: "font-mono",
+};
+
+function paragraphText(paragraph: SkillSlideParagraph) {
+  return typeof paragraph === "string"
+    ? paragraph
+    : paragraph.runs.map((run) => run.text).join("");
+}
+
 function slidePreview(slide: SkillSlide) {
   if (typeof slide.content === "string") {
     return slide.content.split("\n").find(Boolean) ?? "";
   }
-  return slide.content.flatMap((section) => section.paragraphs).find(Boolean) ?? "";
+  const paragraph = slide.content.flatMap((section) => section.paragraphs).find(Boolean);
+  return paragraph ? paragraphText(paragraph) : "";
 }
 
 function slideSections(slide: SkillSlide): SkillSlideSection[] {
@@ -62,8 +82,15 @@ const skills: Skill[] = [
         heading: "COSO Framework",
         content: [{
           paragraphs: [
-            "COSO stands for the Committee of Sponsoring Organizations of the Treadway Commission. It was established in 1985 by five professional organizations: AAA, AICPA, FEI, IIA, and IMA.",
-            "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance. ",
+            {
+              runs: [
+                { text: "COSO stands for: ", font: "mono" },
+                { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading" },
+                { text: "\n\n It was established in 1985 by five professional organizations: " },
+                { text: "AAA, AICPA, FEI, IIA, and IMA. \n\n", font: "mono" },
+              ],
+            },
+            "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance. \n\n \n\n",
             "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
             "The COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework",
             "COSO 2013 retains the core definition and the five components of internal control.",            
@@ -564,7 +591,16 @@ export default function SkillsBlueprintPage() {
                                 key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
                                 className="text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
                               >
-                                {paragraph}
+                                {typeof paragraph === "string"
+                                  ? paragraph
+                                  : paragraph.runs.map((run, runIndex) => (
+                                      <span
+                                        key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
+                                        className={run.font ? textRunFontClasses[run.font] : undefined}
+                                      >
+                                        {run.text}
+                                      </span>
+                                    ))}
                               </p>
                             ))}
                           </div>
