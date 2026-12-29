@@ -93,7 +93,7 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "COSO stands for: ", font: "mono" },
+                { text: "COSO stands for: ", font: "mono", size: "lg" },
                 { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
                 { text: "It was established in 1985 by five professional organizations: ", size: "lg" },
                 { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
