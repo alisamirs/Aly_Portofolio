@@ -10,6 +10,7 @@ import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 type SkillSlideTextRun = {
   text: string;
   font?: "body" | "heading" | "mono";
+  size?: "xs" | "sm" | "base" | "lg" | "xl";
 };
 
 type SkillSlideParagraph = string | { runs: SkillSlideTextRun[] };
@@ -50,6 +51,14 @@ const textRunFontClasses = {
   mono: "font-mono",
 };
 
+const textRunSizeClasses = {
+  xs: "text-[10px] sm:text-xs",
+  sm: "text-xs sm:text-sm",
+  base: "text-sm sm:text-base",
+  lg: "text-base sm:text-lg",
+  xl: "text-lg sm:text-xl",
+};
+
 function paragraphText(paragraph: SkillSlideParagraph) {
   return typeof paragraph === "string"
     ? paragraph
@@ -85,15 +94,15 @@ const skills: Skill[] = [
             {
               runs: [
                 { text: "COSO stands for: ", font: "mono" },
-                { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading" },
-                { text: "\n\nIt was established in 1985 by five professional organizations: " },
-                { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono" },
+                { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
+                { text: "It was established in 1985 by five professional organizations: ", size: "lg" },
+                { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
+                { text: "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.\n\n", font: "mono", size: "lg" },
+                { text: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.", font: "mono", size: "lg" },
+                { text: "\n\nThe COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework", font: "mono", size: "lg" },
+                { text: "COSO 2013 retains the core definition and the five components of internal control.\n\n", font: "mono", size: "lg" },
               ],
-            },
-            "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.\n\n\n\n",
-            "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
-            "The COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework",
-            "COSO 2013 retains the core definition and the five components of internal control.",            
+            },            
           ],
         }],
         image: { src: cosoSlide01, alt: "COSO emblem", position: "right" },
@@ -596,7 +605,10 @@ export default function SkillsBlueprintPage() {
                                   : paragraph.runs.map((run, runIndex) => (
                                       <span
                                         key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
-                                        className={run.font ? textRunFontClasses[run.font] : undefined}
+                                        className={[
+                                          run.font ? textRunFontClasses[run.font] : "",
+                                          run.size ? textRunSizeClasses[run.size] : "",
+                                        ].filter(Boolean).join(" ") || undefined}
                                       >
                                         {run.text}
                                       </span>
