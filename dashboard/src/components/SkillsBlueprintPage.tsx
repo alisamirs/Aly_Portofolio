@@ -382,6 +382,40 @@ export default function SkillsBlueprintPage() {
     initialSlide?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [selectedSkillId]);
 
+  useEffect(() => {
+    if (!selectedSkillId) return;
+
+    function handleSlideKeyDown(event: KeyboardEvent) {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.closest("input, textarea, select, [role='menu'], [role='listbox']"))
+      ) {
+        return;
+      }
+
+      const currentSkill = skills.find((skill) => skill.id === selectedSkillId);
+      const lastSlideIndex = (currentSkill?.slides.length ?? 1) - 1;
+      const nextSlideIndex = event.key === "ArrowDown"
+        ? Math.min(activeProfileSlide + 1, lastSlideIndex)
+        : event.key === "ArrowUp"
+          ? Math.max(activeProfileSlide - 1, 0)
+          : activeProfileSlide;
+
+      if (nextSlideIndex === activeProfileSlide) return;
+
+      event.preventDefault();
+      goToProfileSlide(nextSlideIndex);
+    }
+
+    window.addEventListener("keydown", handleSlideKeyDown);
+    return () => window.removeEventListener("keydown", handleSlideKeyDown);
+  }, [activeProfileSlide, selectedSkillId]);
+
   function openSkill(skillId: string) {
     setActiveSkillId(skillId);
     setActiveProfileSlide(0);
