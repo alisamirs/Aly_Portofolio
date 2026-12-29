@@ -54,23 +54,25 @@ function slideSections(slide: SkillSlide): SkillSlideSection[] {
 const skills: Skill[] = [
   {
     id: "coso-audit",
-    name: "Committee of Sponsoring Organizations of the Treadway Commission (COSO) audit",
+    name: "COSO Framework",
     category: "Banking & financial services",
     slides: [
       {
-        eyebrow: "",
-        heading: "Overview",
+        eyebrow: "Overview",
+        heading: "COSO Framework",
         content: [{
           paragraphs: [
-            "COSO stands for: Committee of Sponsoring Organizations of the Treadway Commission.",
+            "COSO stands for the Committee of Sponsoring Organizations of the Treadway Commission. It was established in 1985 by five professional organizations: AAA, AICPA, FEI, IIA, and IMA.",
+            "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance. ",
             "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.",
-            "COSO 2013 retains the core definition and the five components of internal control.",
+            "The COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework",
+            "COSO 2013 retains the core definition and the five components of internal control.",            
           ],
         }],
         image: { src: cosoSlide01, alt: "COSO emblem", position: "right" },
       },
       {
-        eyebrow: "",
+        eyebrow: "Overview",
         heading: "COSO cube",
         content: [{
           paragraphs: [
