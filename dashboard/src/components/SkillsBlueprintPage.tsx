@@ -589,7 +589,7 @@ export default function SkillsBlueprintPage() {
                             {section.paragraphs.map((paragraph, paragraphIndex) => (
                               <p
                                 key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
-                                className="text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
+                                className="whitespace-pre-wrap text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
                               >
                                 {typeof paragraph === "string"
                                   ? paragraph
