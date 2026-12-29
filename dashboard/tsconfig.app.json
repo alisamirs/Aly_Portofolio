@@ -16,9 +16,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-    "baseUrl": ".",
     "paths": {
-      "@tax-dashboard/*": ["src/*"]
+      "@tax-dashboard/*": ["./src/*"]
     }
   },
   "include": ["src"]

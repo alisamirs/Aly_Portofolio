@@ -101,10 +101,6 @@ const skills: Skill[] = [
             },
             {
               runs: [
-                { text: "COSO stands for: ", font: "mono", size: "lg" },
-                { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
-                { text: " It was established in 1985 by five professional organizations: ", size: "lg" },
-                { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
                 { text: "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.\n\n", font: "mono", size: "lg" },
                 { text: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.", font: "mono", size: "lg" },
                 { text: "\n\nThe COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework", font: "mono", size: "lg" },
