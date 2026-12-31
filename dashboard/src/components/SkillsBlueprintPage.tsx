@@ -244,6 +244,7 @@ const skills: Skill[] = [
         image: {
           src: cosoSlide04,
           alt: "COSO internal control components and principles",
+          position: "right",
           width: "20rem",
           height: "20rem",
         },
@@ -644,13 +645,18 @@ export default function SkillsBlueprintPage() {
           {selectedSkill.slides.map((slide, slideIndex) => {
             const sections = slideSections(slide);
             const hasSideImage = slide.image && slide.image.position !== "bottom-right";
+            const hasRightColumnImage =
+              slide.image !== undefined &&
+              slide.image.position !== "left" &&
+              slide.image.position !== "bottom-right" &&
+              sections.some((section) => section.columns);
             const hasCustomImageSize = Boolean(slide.image?.width || slide.image?.height);
             const imageElement = slide.image ? (
               <img
                 src={slide.image.src}
                 alt={slide.image.alt}
                 className={hasCustomImageSize
-                  ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : "mx-auto"}`
+                  ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : hasRightColumnImage ? "lg:justify-self-end" : "mx-auto"}`
                   : slide.image.position === "bottom-right"
                     ? "max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain sm:col-start-2 sm:justify-self-end"
                     : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
@@ -680,9 +686,9 @@ export default function SkillsBlueprintPage() {
                     <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
                   </div>
                 )}
-                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
+                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasRightColumnImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
                   {slide.image?.position === "left" && imageElement}
-                  <div className="flex h-full min-h-0 min-w-0 flex-col">
+                  <div className={`flex h-full min-h-0 min-w-0 flex-col ${hasRightColumnImage ? "lg:col-span-2" : ""}`}>
                     {!isCosoPresentation && (
                     <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
                       SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
@@ -705,7 +711,11 @@ export default function SkillsBlueprintPage() {
                               {section.heading}
                             </h2>
                           )}
-                          <div className={section.columns ? "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4" : "flex flex-col"}>
+                          <div className={section.columns
+                            ? hasRightColumnImage
+                              ? "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-x-4"
+                              : "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4"
+                            : "flex flex-col"}>
                             {section.paragraphs.map((paragraph, paragraphIndex) => {
                               const formatting = typeof paragraph === "string" ? undefined : paragraph;
                               const paragraphSizeClass = formatting?.size
