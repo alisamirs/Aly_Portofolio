@@ -204,7 +204,7 @@ const skills: Skill[] = [
             {
               size: "lg",
               align: "justify",
-              spacingAfter: "large",
+              spacingAfter: "medium",
               runs: [
                 { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning." },
               ],
@@ -212,7 +212,7 @@ const skills: Skill[] = [
             {
               size: "lg",
               align: "left",
-              spacingAfter: "small",
+              spacingAfter: "medium",
               runs: [
                 { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles." },
               ],
@@ -220,7 +220,7 @@ const skills: Skill[] = [
             {
               size: "lg",
               align: "justify",
-              spacingAfter: "none",
+              spacingAfter: "medium",
               runs: [
                 { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance." },
               ],
@@ -228,7 +228,7 @@ const skills: Skill[] = [
             {
               size: "lg",
               align: "justify",
-              spacingAfter: "none",
+              spacingAfter: "medium",
               text: "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.",
             },
             {
