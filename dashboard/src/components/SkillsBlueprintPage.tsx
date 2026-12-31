@@ -189,7 +189,7 @@ const skills: Skill[] = [
       {
         eyebrow: "Overview",
         heading: "COSO cube",
-        contentGrid: true,
+        contentGrid: false,
         content: [{
           columns: true,
           paragraphs: [
@@ -239,7 +239,7 @@ const skills: Skill[] = [
             },
           ],
         }],
-        image: { src: cosoSlide04, alt: "COSO internal control components and principles",},
+        image: { src: cosoSlide04, alt: "COSO internal control components and principles", position: "right" },
       },
       {
         eyebrow: "",
