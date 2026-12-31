@@ -239,7 +239,7 @@ const skills: Skill[] = [
             },
           ],
         }],
-        image: { src: cosoSlide04, alt: "COSO internal control components and principles", position: "bottom-right" },
+        image: { src: cosoSlide04, alt: "COSO internal control components and principles",},
       },
       {
         eyebrow: "",
