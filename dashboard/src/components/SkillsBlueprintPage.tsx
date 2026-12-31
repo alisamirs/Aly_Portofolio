@@ -244,8 +244,8 @@ const skills: Skill[] = [
         image: {
           src: cosoSlide04,
           alt: "COSO internal control components and principles",
-          width: "15rem",
-          height: "15rem",
+          width: "20rem",
+          height: "20rem",
         },
       },
       {
