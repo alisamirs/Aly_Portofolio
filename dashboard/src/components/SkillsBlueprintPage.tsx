@@ -189,7 +189,7 @@ const skills: Skill[] = [
       {
         eyebrow: "Overview",
         heading: "COSO cube",
-        contentGrid: false,
+        contentGrid: true,
         content: [{
           columns: true,
           paragraphs: [
