@@ -635,13 +635,14 @@ export default function SkillsBlueprintPage() {
           aria-label={`${selectedSkill.name} profile slides`}
         >
           {selectedSkill.slides.map((slide, slideIndex) => {
+            const sections = slideSections(slide);
             const hasSideImage = slide.image && slide.image.position !== "bottom-right";
             const imageElement = slide.image ? (
               <img
                 src={slide.image.src}
                 alt={slide.image.alt}
                 className={slide.image.position === "bottom-right"
-                  ? "ml-auto max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain"
+                  ? "max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain sm:col-start-2 sm:justify-self-end"
                   : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
               />
             ) : null;
@@ -666,7 +667,7 @@ export default function SkillsBlueprintPage() {
                     <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
                   </div>
                 )}
-                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : slide.image ? "grid-rows-[minmax(0,1fr)_auto]" : "grid-rows-1"}`}>
+                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
                   {slide.image?.position === "left" && imageElement}
                   <div className="flex h-full min-h-0 min-w-0 flex-col">
                     {!isCosoPresentation && (
@@ -684,7 +685,7 @@ export default function SkillsBlueprintPage() {
                     </h1>
                     <div className="mt-3 h-px w-16 shrink-0 bg-accent/60" />
                     <div className={`mt-3 min-h-0 flex-1 content-start overflow-hidden ${slide.contentGrid ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-col gap-3"}`}>
-                      {slideSections(slide).map((section, sectionIndex) => (
+                      {sections.map((section, sectionIndex) => (
                         <div key={`${selectedSkill.id}-${slideIndex}-section-${sectionIndex}`} className="min-w-0">
                           {section.heading && (
                             <h2 className="mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm">
@@ -723,6 +724,10 @@ export default function SkillsBlueprintPage() {
                                 </p>
                               );
                             })}
+                            {section.columns &&
+                              slide.image?.position === "bottom-right" &&
+                              sectionIndex === sections.length - 1 &&
+                              imageElement}
                           </div>
                         </div>
                       ))}
@@ -769,7 +774,10 @@ export default function SkillsBlueprintPage() {
                       </p>
                     )}
                   </div>
-                  {slide.image && slide.image.position !== "left" && imageElement}
+                  {slide.image &&
+                    slide.image.position !== "left" &&
+                    slide.image.position !== "bottom-right" &&
+                    imageElement}
                 </div>
                 {isCosoPresentation && (
                   <span className="absolute bottom-3 left-4 z-10 font-mono text-[10px] text-text-muted">
