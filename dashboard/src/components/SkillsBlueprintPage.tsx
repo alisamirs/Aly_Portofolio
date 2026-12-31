@@ -110,7 +110,7 @@ const skills: Skill[] = [
                 { text: "COSO stands for: ", size: "lg"},
                 { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
                 { text: " It was established in 1985 by five professional organizations: ", size: "lg" },
-                { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
+                { text: "AAA, AICPA, FEI, IIA, and IMA.", font: "mono", size: "lg" },
               ]
             },
             {
@@ -171,7 +171,7 @@ const skills: Skill[] = [
       {
         eyebrow: "",
         heading: "COSO cube",
-        contentGrid: true,
+        contentGrid: false,
         content: [{
           columns: true,
           paragraphs: [
@@ -182,7 +182,12 @@ const skills: Skill[] = [
                 { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", size: "lg" },
                 { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.", size: "lg" },
               ],
-            },            
+              
+            },
+            
+              "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.", 
+              "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", 
+              "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.",             
           ],
         }],
       },
