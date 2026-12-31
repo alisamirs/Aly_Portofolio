@@ -107,7 +107,7 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "COSO stands for: ", size: "lg", lineSpacing: "relaxed" },
+                { text: "COSO stands for: ", size: "lg"},
                 { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
                 { text: " It was established in 1985 by five professional organizations: ", size: "lg" },
                 { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
@@ -115,7 +115,7 @@ const skills: Skill[] = [
             },
             {
               runs: [
-                { text: "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.\n\n", size: "lg" },
+                { text: "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.", size: "lg" },
               ]
             },
             {
@@ -140,7 +140,8 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "\n\nThe COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
+                { text: "\n\nThe COSO cube illustrates the three dimensions of internal controls: ", size: "lg" },
+                { text: "objectives, components, and organizational structure.", font: "heading", size: "lg" },
               ],
             },
             {
@@ -176,13 +177,12 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "The COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
+                { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013", size: "lg" },
+                { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.", size: "lg" },
+                { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", size: "lg" },
+                { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.", size: "lg" },
               ],
-            },
-            "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013",
-            "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.",
-            "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.",
-            "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.",
+            },            
           ],
         }],
       },
