@@ -14,11 +14,16 @@ type SkillSlideTextRun = {
   lineSpacing?: "tight" | "normal" | "relaxed" | "loose";
 };
 
-type SkillSlideParagraph = string | {
-  runs: SkillSlideTextRun[];
+type SkillSlideParagraphFormatting = {
+  size?: SkillSlideTextRun["size"];
   align?: "left" | "center" | "right" | "justify";
   spacingAfter?: "none" | "small" | "medium" | "large";
 };
+
+type SkillSlideParagraph =
+  | string
+  | (SkillSlideParagraphFormatting & { text: string })
+  | (SkillSlideParagraphFormatting & { runs: SkillSlideTextRun[] });
 
 type SkillSlideSection = {
   heading?: string;
@@ -35,7 +40,7 @@ type SkillSlide = {
   image?: {
     src: string;
     alt: string;
-    position?: "left" | "right";
+    position?: "left" | "right" | "bottom-right";
   };
 };
 
@@ -79,7 +84,7 @@ const paragraphSpacingValues = {
 };
 
 function paragraphLineHeight(paragraph: SkillSlideParagraph) {
-  if (typeof paragraph === "string") return undefined;
+  if (typeof paragraph === "string" || "text" in paragraph) return undefined;
   const lineSpacing = paragraph.runs.find((run) => run.lineSpacing)?.lineSpacing;
   return lineSpacing ? lineSpacingValues[lineSpacing] : undefined;
 }
@@ -87,7 +92,9 @@ function paragraphLineHeight(paragraph: SkillSlideParagraph) {
 function paragraphText(paragraph: SkillSlideParagraph) {
   return typeof paragraph === "string"
     ? paragraph
-    : paragraph.runs.map((run) => run.text).join("");
+    : "text" in paragraph
+      ? paragraph.text
+      : paragraph.runs.map((run) => run.text).join("");
 }
 
 function slidePreview(slide: SkillSlide) {
@@ -187,46 +194,52 @@ const skills: Skill[] = [
           columns: true,
           paragraphs: [
             {
+              size: "lg",
               align: "left",
               spacingAfter: "medium",
               runs: [
-                { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013", size: "lg" },
+                { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013" },
               ],
             },
             {
+              size: "lg",
               align: "justify",
               spacingAfter: "large",
               runs: [
-                { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.", size: "lg" },
+                { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning." },
               ],
             },
             {
+              size: "lg",
               align: "left",
               spacingAfter: "small",
               runs: [
-                { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", size: "lg" },
+                { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles." },
               ],
             },
             {
+              size: "lg",
               align: "justify",
               spacingAfter: "none",
               runs: [
-                { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.", size: "lg" },
+                { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance." },
               ],
+            },
+            {
+              size: "lg",
+              align: "justify",
+              spacingAfter: "none",
+              text: "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.",
+            },
+            {
+              size: "lg",
+              align: "justify",
+              spacingAfter: "medium",
+              text: "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.",
             },
           ],
         }],
-      },
-      {
-        eyebrow: "",
-        heading: "COSO cube",
-        content: [{
-          paragraphs: [
-            "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.",
-            "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.",
-          ],
-        }],
-        image: { src: cosoSlide04, alt: "COSO internal control components and principles", position: "right" },
+        image: { src: cosoSlide04, alt: "COSO internal control components and principles", position: "bottom-right" },
       },
       {
         eyebrow: "",
@@ -622,11 +635,14 @@ export default function SkillsBlueprintPage() {
           aria-label={`${selectedSkill.name} profile slides`}
         >
           {selectedSkill.slides.map((slide, slideIndex) => {
+            const hasSideImage = slide.image && slide.image.position !== "bottom-right";
             const imageElement = slide.image ? (
               <img
                 src={slide.image.src}
                 alt={slide.image.alt}
-                className="mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"
+                className={slide.image.position === "bottom-right"
+                  ? "ml-auto max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain"
+                  : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
               />
             ) : null;
 
@@ -650,7 +666,7 @@ export default function SkillsBlueprintPage() {
                     <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
                   </div>
                 )}
-                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${slide.image ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
+                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : slide.image ? "grid-rows-[minmax(0,1fr)_auto]" : "grid-rows-1"}`}>
                   {slide.image?.position === "left" && imageElement}
                   <div className="flex h-full min-h-0 min-w-0 flex-col">
                     {!isCosoPresentation && (
@@ -678,18 +694,21 @@ export default function SkillsBlueprintPage() {
                           <div className={section.columns ? "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4" : "flex flex-col"}>
                             {section.paragraphs.map((paragraph, paragraphIndex) => {
                               const formatting = typeof paragraph === "string" ? undefined : paragraph;
+                              const paragraphSizeClass = formatting?.size
+                                ? textRunSizeClasses[formatting.size]
+                                : "text-[10px] sm:text-xs lg:text-[13px]";
                               return (
                                 <p
                                   key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
-                                  className="whitespace-pre-wrap text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
+                                  className={`whitespace-pre-wrap ${paragraphSizeClass} leading-[1.3] text-text-secondary sm:leading-[1.35]`}
                                   style={{
                                     lineHeight: paragraphLineHeight(paragraph),
                                     textAlign: formatting?.align,
                                     marginBottom: paragraphSpacingValues[formatting?.spacingAfter ?? "medium"],
                                   }}
                                 >
-                                  {typeof paragraph === "string"
-                                    ? paragraph
+                                  {typeof paragraph === "string" || "text" in paragraph
+                                    ? paragraphText(paragraph)
                                     : paragraph.runs.map((run, runIndex) => (
                                         <span
                                           key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
