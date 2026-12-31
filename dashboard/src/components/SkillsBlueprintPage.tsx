@@ -41,6 +41,8 @@ type SkillSlide = {
     src: string;
     alt: string;
     position?: "left" | "right" | "bottom-right";
+    width?: string;
+    height?: string;
   };
 };
 
@@ -239,7 +241,12 @@ const skills: Skill[] = [
             },
           ],
         }],
-        image: { src: cosoSlide04, alt: "COSO internal control components and principles",},
+        image: {
+          src: cosoSlide04,
+          alt: "COSO internal control components and principles",
+          width: "15rem",
+          height: "15rem",
+        },
       },
       {
         eyebrow: "",
@@ -637,13 +644,19 @@ export default function SkillsBlueprintPage() {
           {selectedSkill.slides.map((slide, slideIndex) => {
             const sections = slideSections(slide);
             const hasSideImage = slide.image && slide.image.position !== "bottom-right";
+            const hasCustomImageSize = Boolean(slide.image?.width || slide.image?.height);
             const imageElement = slide.image ? (
               <img
                 src={slide.image.src}
                 alt={slide.image.alt}
-                className={slide.image.position === "bottom-right"
-                  ? "max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain sm:col-start-2 sm:justify-self-end"
-                  : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
+                className={hasCustomImageSize
+                  ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : "mx-auto"}`
+                  : slide.image.position === "bottom-right"
+                    ? "max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain sm:col-start-2 sm:justify-self-end"
+                    : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
+                style={hasCustomImageSize
+                  ? { width: slide.image.width, height: slide.image.height }
+                  : undefined}
               />
             ) : null;
 
