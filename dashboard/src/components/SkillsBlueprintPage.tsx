@@ -14,7 +14,11 @@ type SkillSlideTextRun = {
   lineSpacing?: "tight" | "normal" | "relaxed" | "loose";
 };
 
-type SkillSlideParagraph = string | { runs: SkillSlideTextRun[] };
+type SkillSlideParagraph = string | {
+  runs: SkillSlideTextRun[];
+  align?: "left" | "center" | "right" | "justify";
+  spacingAfter?: "none" | "small" | "medium" | "large";
+};
 
 type SkillSlideSection = {
   heading?: string;
@@ -65,6 +69,13 @@ const lineSpacingValues = {
   normal: 1.35,
   relaxed: 1.5,
   loose: 1.75,
+};
+
+const paragraphSpacingValues = {
+  none: 0,
+  small: "0.25rem",
+  medium: "0.5rem",
+  large: "1rem",
 };
 
 function paragraphLineHeight(paragraph: SkillSlideParagraph) {
@@ -126,7 +137,7 @@ const skills: Skill[] = [
             },
             {
               runs: [
-                { text: '"COSO 2013 retains the core definition and the five components of internal control."'},
+                { text: '"@COSO 2013 retains the core definition and the five components of internal control."'},
               ],
             },            
           ],
@@ -169,25 +180,40 @@ const skills: Skill[] = [
         image: { src: cosoSlide02, alt: "COSO cube", position: "right" },
       },
       {
-        eyebrow: "",
+        eyebrow: "Overview",
         heading: "COSO cube",
         contentGrid: false,
         content: [{
           columns: true,
           paragraphs: [
             {
+              align: "left",
+              spacingAfter: "medium",
               runs: [
                 { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013", size: "lg" },
+              ],
+            },
+            {
+              align: "justify",
+              spacingAfter: "large",
+              runs: [
                 { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.", size: "lg" },
+              ],
+            },
+            {
+              align: "left",
+              spacingAfter: "small",
+              runs: [
                 { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", size: "lg" },
+              ],
+            },
+            {
+              align: "justify",
+              spacingAfter: "none",
+              runs: [
                 { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.", size: "lg" },
               ],
-              
             },
-            
-              "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.", 
-              "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.", 
-              "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.",             
           ],
         }],
       },
@@ -649,28 +675,35 @@ export default function SkillsBlueprintPage() {
                               {section.heading}
                             </h2>
                           )}
-                          <div className={section.columns ? "grid grid-cols-1 gap-y-2 sm:grid-cols-2 sm:gap-x-4" : "space-y-2"}>
-                            {section.paragraphs.map((paragraph, paragraphIndex) => (
-                              <p
-                                key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
-                                className="whitespace-pre-wrap text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
-                                style={{ lineHeight: paragraphLineHeight(paragraph) }}
-                              >
-                                {typeof paragraph === "string"
-                                  ? paragraph
-                                  : paragraph.runs.map((run, runIndex) => (
-                                      <span
-                                        key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
-                                        className={[
-                                          run.font ? textRunFontClasses[run.font] : "",
-                                          run.size ? textRunSizeClasses[run.size] : "",
-                                        ].filter(Boolean).join(" ") || undefined}
-                                      >
-                                        {run.text}
-                                      </span>
-                                    ))}
-                              </p>
-                            ))}
+                          <div className={section.columns ? "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4" : "flex flex-col"}>
+                            {section.paragraphs.map((paragraph, paragraphIndex) => {
+                              const formatting = typeof paragraph === "string" ? undefined : paragraph;
+                              return (
+                                <p
+                                  key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
+                                  className="whitespace-pre-wrap text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
+                                  style={{
+                                    lineHeight: paragraphLineHeight(paragraph),
+                                    textAlign: formatting?.align,
+                                    marginBottom: paragraphSpacingValues[formatting?.spacingAfter ?? "medium"],
+                                  }}
+                                >
+                                  {typeof paragraph === "string"
+                                    ? paragraph
+                                    : paragraph.runs.map((run, runIndex) => (
+                                        <span
+                                          key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
+                                          className={[
+                                            run.font ? textRunFontClasses[run.font] : "",
+                                            run.size ? textRunSizeClasses[run.size] : "",
+                                          ].filter(Boolean).join(" ") || undefined}
+                                        >
+                                          {run.text}
+                                        </span>
+                                      ))}
+                                </p>
+                              );
+                            })}
                           </div>
                         </div>
                       ))}
