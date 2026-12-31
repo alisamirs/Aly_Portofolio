@@ -141,9 +141,25 @@ const skills: Skill[] = [
             {
               runs: [
                 { text: "\n\nThe COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
+              ],
+            },
+            {
+              runs: [
                 { text: "A direct relationship exists between objectives, components, and the organizational structure of the entity.", size: "lg", lineSpacing: "relaxed" },
+              ],
+            },
+            {
+              runs: [  
                 { text: "At the top of the cube, there are 3 categories of objectives: operations, reporting, and compliance, They are represented by the columns.", size: "lg", lineSpacing: "tight" },
+              ],
+            },
+            {
+              runs: [  
                 { text: "On the face of the cube, there are 5 components of internal control, they are represented by the rows.", size: "lg", lineSpacing: "tight" },
+              ],
+            },
+              {
+              runs: [  
                 { text: "On the side of the cube (third dimension), there is the organizational structure of the entity.", size: "lg", lineSpacing: "tight" },
               ]
             }          
