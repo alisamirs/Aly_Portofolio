@@ -11,6 +11,7 @@ type SkillSlideTextRun = {
   text: string;
   font?: "body" | "heading" | "mono";
   size?: "xs" | "sm" | "base" | "lg" | "xl";
+  lineSpacing?: "tight" | "normal" | "relaxed" | "loose";
 };
 
 type SkillSlideParagraph = string | { runs: SkillSlideTextRun[] };
@@ -59,6 +60,19 @@ const textRunSizeClasses = {
   xl: "text-lg sm:text-xl",
 };
 
+const lineSpacingValues = {
+  tight: 1.15,
+  normal: 1.35,
+  relaxed: 1.5,
+  loose: 1.75,
+};
+
+function paragraphLineHeight(paragraph: SkillSlideParagraph) {
+  if (typeof paragraph === "string") return undefined;
+  const lineSpacing = paragraph.runs.find((run) => run.lineSpacing)?.lineSpacing;
+  return lineSpacing ? lineSpacingValues[lineSpacing] : undefined;
+}
+
 function paragraphText(paragraph: SkillSlideParagraph) {
   return typeof paragraph === "string"
     ? paragraph
@@ -93,7 +107,7 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "COSO stands for: ", size: "lg" },
+                { text: "COSO stands for: ", size: "lg", lineSpacing: "relaxed" },
                 { text: "Committee of Sponsoring Organizations of the Treadway Commission.", font: "heading", size: "lg" },
                 { text: " It was established in 1985 by five professional organizations: ", size: "lg" },
                 { text: "AAA, AICPA, FEI, IIA, and IMA.\n\n", font: "mono", size: "lg" },
@@ -102,13 +116,17 @@ const skills: Skill[] = [
             {
               runs: [
                 { text: "COSO develops guidance on internal control, enterprise risk management, fraud deterrence, and governance.\n\n", size: "lg" },
+              ]
+            },
+            {
+              runs: [
                 { text: "COSO’s mission is to provide thought leadership through the development of comprehensive frameworks and guidance on enterprise risk management, internal control and fraud deterrence designed to improve organizational performance and governance and to reduce the extent of fraud in organization.", size: "lg" },
                 { text: "\n\nThe COSO Framework is a widely used model for designing, implementing, and evaluating internal control and enterprise risk management. Its main internal-control version is the 2013 COSO Internal Control—Integrated Framework", size: "lg" },
               ]
             },
             {
               runs: [
-                { text: "COSO 2013 retains the core definition and the five components of internal control."},
+                { text: '"COSO 2013 retains the core definition and the five components of internal control."'},
               ],
             },            
           ],
@@ -122,11 +140,11 @@ const skills: Skill[] = [
           paragraphs: [
             {
               runs: [
-                { text: "The COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
-                { text: "\n\nA direct relationship exists between objectives, components, and the organizational structure of the entity.", size: "lg" },
-                { text: "\n\nAt the top of the cube, there are 3 categories of objectives: operations, reporting, and compliance, They are represented by the columns.", size: "lg" },
-                { text: "\n\nOn the face of the cube, there are 5 components of internal control, they are represented by the rows.", size: "lg" },
-                { text: "\n\nOn the side of the cube (third dimension), there is the organizational structure of the entity.", size: "lg" },
+                { text: "\n\nThe COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
+                { text: "A direct relationship exists between objectives, components, and the organizational structure of the entity.", size: "lg", lineSpacing: "relaxed" },
+                { text: "At the top of the cube, there are 3 categories of objectives: operations, reporting, and compliance, They are represented by the columns.", size: "lg", lineSpacing: "tight" },
+                { text: "On the face of the cube, there are 5 components of internal control, they are represented by the rows.", size: "lg", lineSpacing: "tight" },
+                { text: "On the side of the cube (third dimension), there is the organizational structure of the entity.", size: "lg", lineSpacing: "tight" },
               ]
             }          
           ],
@@ -140,6 +158,11 @@ const skills: Skill[] = [
         content: [{
           columns: true,
           paragraphs: [
+            {
+              runs: [
+                { text: "The COSO cube illustrates the three dimensions of internal controls: objectives, components, and organizational structure.", size: "lg" },
+              ],
+            },
             "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013",
             "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.",
             "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.",
@@ -610,6 +633,7 @@ export default function SkillsBlueprintPage() {
                               <p
                                 key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
                                 className="whitespace-pre-wrap text-[10px] leading-[1.3] text-text-secondary sm:text-xs sm:leading-[1.35] lg:text-[13px]"
+                                style={{ lineHeight: paragraphLineHeight(paragraph) }}
                               >
                                 {typeof paragraph === "string"
                                   ? paragraph
