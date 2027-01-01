@@ -245,8 +245,8 @@ const skills: Skill[] = [
           src: cosoSlide04,
           alt: "COSO internal control components and principles",
           position: "right",
-          width: "28rem",
-          height: "28rem",
+          width: "100%",
+          height: "min(28vh, 18rem)",
         },
       },
       {
@@ -653,7 +653,7 @@ export default function SkillsBlueprintPage() {
             const isCosoPrinciplesSlide =
               selectedSkill.id === "coso-audit" && slideIndex === 2;
             const slideGridLayoutClass = isCosoPrinciplesSlide
-              ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-rows-1 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)_minmax(20rem,1.2fr)]"
+              ? "grid-rows-1"
               : hasRightColumnImage
                 ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(16rem,.9fr)] lg:grid-rows-1"
                 : hasSideImage
@@ -664,12 +664,16 @@ export default function SkillsBlueprintPage() {
               <img
                 src={slide.image.src}
                 alt={slide.image.alt}
-                className={hasCustomImageSize
+                className={isCosoPrinciplesSlide
+                  ? "h-full max-h-full w-full max-w-full object-contain sm:col-start-2"
+                  : hasCustomImageSize
                   ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : hasRightColumnImage ? "lg:justify-self-end" : "mx-auto"}`
                   : slide.image.position === "bottom-right"
                     ? "max-h-[min(20vh,10rem)] w-[min(34vw,15rem)] object-contain sm:col-start-2 sm:justify-self-end"
                     : "mx-auto max-h-[20vh] w-full max-w-sm object-contain lg:max-h-[min(62vh,34rem)]"}
-                style={hasCustomImageSize
+                style={isCosoPrinciplesSlide
+                  ? { width: slide.image.width, height: slide.image.height }
+                  : hasCustomImageSize
                   ? { width: slide.image.width, height: slide.image.height }
                   : undefined}
               />
@@ -697,7 +701,7 @@ export default function SkillsBlueprintPage() {
                 )}
                 <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${slideGridLayoutClass}`}>
                   {slide.image?.position === "left" && imageElement}
-                  <div className={`flex h-full min-h-0 min-w-0 flex-col ${hasRightColumnImage ? "lg:col-span-2" : ""}`}>
+                  <div className={`flex h-full min-h-0 min-w-0 flex-col ${hasRightColumnImage && !isCosoPrinciplesSlide ? "lg:col-span-2" : ""}`}>
                     {!isCosoPresentation && (
                     <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
                       SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
@@ -721,7 +725,9 @@ export default function SkillsBlueprintPage() {
                             </h2>
                           )}
                           <div className={section.columns
-                            ? hasRightColumnImage
+                            ? isCosoPrinciplesSlide
+                              ? "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-3"
+                              : hasRightColumnImage
                               ? "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-x-4"
                               : "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4"
                             : "flex flex-col"}>
@@ -757,7 +763,7 @@ export default function SkillsBlueprintPage() {
                               );
                             })}
                             {section.columns &&
-                              slide.image?.position === "bottom-right" &&
+                              (slide.image?.position === "bottom-right" || isCosoPrinciplesSlide) &&
                               sectionIndex === sections.length - 1 &&
                               imageElement}
                           </div>
@@ -809,6 +815,7 @@ export default function SkillsBlueprintPage() {
                   {slide.image &&
                     slide.image.position !== "left" &&
                     slide.image.position !== "bottom-right" &&
+                    !isCosoPrinciplesSlide &&
                     imageElement}
                 </div>
                 {isCosoPresentation && (
