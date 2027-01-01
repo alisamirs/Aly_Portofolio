@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Presentation } from "pptx-wasm";
-import pptxWasmUrl from "pptx-wasm/wasm?url";
-import cosoPresentationUrl from "../assets/blueprint/COSO.pptx?url";
 import cosoSlide01 from "../assets/blueprint/coso-slide-01.png";
 import cosoSlide02 from "../assets/blueprint/coso-slide-02.png";
 import cosoSlide04 from "../assets/blueprint/coso-slide-04.png";
@@ -53,7 +50,6 @@ type Skill = {
   id: string;
   name: string;
   category: string;
-  presentationSrc?: string;
   slides: [SkillSlide, ...SkillSlide[]];
 };
 
@@ -118,132 +114,11 @@ function slideSections(slide: SkillSlide): SkillSlideSection[] {
   return slide.content;
 }
 
-function PowerPointSlide({
-  presentation,
-  index,
-  slideCount,
-  onRenderError,
-}: {
-  presentation: Presentation;
-  index: number;
-  slideCount: number;
-  onRenderError: (message: string) => void;
-}) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const canvas = canvasRef.current;
-    if (!section || !canvas) return;
-
-    let disposed = false;
-    const render = () => {
-      const { width, height } = section.getBoundingClientRect();
-      if (width <= 0 || height <= 0) return;
-
-      presentation.render(index, canvas, { width, height, fit: "contain" }).catch((error: unknown) => {
-        if (!disposed) {
-          onRenderError(error instanceof Error ? error.message : String(error));
-        }
-      });
-    };
-    const resizeObserver = new ResizeObserver(render);
-    resizeObserver.observe(section);
-    const unsubscribe = presentation.onAssetsReady(render);
-    render();
-
-    return () => {
-      disposed = true;
-      resizeObserver.disconnect();
-      unsubscribe();
-    };
-  }, [index, onRenderError, presentation]);
-
-  return (
-    <section
-      ref={sectionRef}
-      data-profile-slide={index}
-      aria-label={`Slide ${index + 1} of ${slideCount}`}
-      className="relative h-full min-h-full snap-start overflow-hidden"
-    >
-      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
-      <span className="sr-only">{presentation.text(index)}</span>
-    </section>
-  );
-}
-
-function PowerPointDeck({ src }: { src: string }) {
-  const [presentation, setPresentation] = useState<Presentation | null>(null);
-  const [slideCount, setSlideCount] = useState(0);
-  const [error, setError] = useState<string | null>(null);
-  const reportRenderError = (message: string) => setError(message);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let disposed = false;
-    let openedPresentation: Presentation | null = null;
-
-    Presentation.open(src, { signal: controller.signal, wasm: pptxWasmUrl })
-      .then((opened) => {
-        if (disposed) {
-          opened.destroy();
-          return;
-        }
-        openedPresentation = opened;
-        setPresentation(opened);
-        setSlideCount(opened.slideCount);
-      })
-      .catch((reason: unknown) => {
-        if (!disposed) {
-          setError(reason instanceof Error ? reason.message : String(reason));
-        }
-      });
-
-    return () => {
-      disposed = true;
-      controller.abort();
-      openedPresentation?.destroy();
-    };
-  }, [src]);
-
-  if (error) {
-    return (
-      <p role="alert" className="p-6 text-sm text-text-secondary">
-        Unable to render this PowerPoint: {error}
-      </p>
-    );
-  }
-
-  if (!presentation) {
-    return <p role="status" className="p-6 text-sm text-text-secondary">Loading presentation…</p>;
-  }
-
-  if (slideCount === 0) {
-    return <p role="alert" className="p-6 text-sm text-text-secondary">This PowerPoint has no slides.</p>;
-  }
-
-  return (
-    <div className="h-full min-h-full">
-      {Array.from({ length: slideCount }, (_, index) => (
-        <PowerPointSlide
-          key={index}
-          presentation={presentation}
-          index={index}
-          slideCount={slideCount}
-          onRenderError={reportRenderError}
-        />
-      ))}
-    </div>
-  );
-}
-
 const skills: Skill[] = [
   {
     id: "coso-audit",
     name: "COSO Framework",
     category: "Banking & financial services",
-    presentationSrc: cosoPresentationUrl,
     slides: [
       {
         eyebrow: "Overview",
@@ -664,12 +539,7 @@ export default function SkillsBlueprintPage() {
       }
 
       const currentSkill = skills.find((skill) => skill.id === selectedSkillId);
-      const renderedSlideCount = slideViewportRef.current?.querySelectorAll("[data-profile-slide]").length;
-      const slideCount = currentSkill?.presentationSrc
-        ? renderedSlideCount ?? 0
-        : currentSkill?.slides.length ?? 1;
-      if (slideCount === 0) return;
-      const lastSlideIndex = slideCount - 1;
+      const lastSlideIndex = (currentSkill?.slides.length ?? 1) - 1;
       const nextSlideIndex = event.key === "ArrowDown"
         ? Math.min(activeProfileSlide + 1, lastSlideIndex)
         : event.key === "ArrowUp"
@@ -772,9 +642,7 @@ export default function SkillsBlueprintPage() {
           className="absolute inset-x-0 bottom-0 top-20 z-10 snap-y snap-mandatory overflow-y-auto scroll-smooth"
           aria-label={`${selectedSkill.name} profile slides`}
         >
-          {selectedSkill.presentationSrc ? (
-            <PowerPointDeck src={selectedSkill.presentationSrc} />
-          ) : selectedSkill.slides.map((slide, slideIndex) => {
+          {selectedSkill.slides.map((slide, slideIndex) => {
             const sections = slideSections(slide);
             const hasSideImage = slide.image && slide.image.position !== "bottom-right";
             const hasRightColumnImage =
@@ -963,9 +831,7 @@ export default function SkillsBlueprintPage() {
                     <span className="font-mono text-[10px] tracking-[0.24em] text-accent/65">PROFILE / {String(index + 1).padStart(2, "0")}</span>
                     <p className="mt-7 text-[10px] uppercase tracking-[0.2em] text-text-muted">{skill.category}</p>
                     <h2 className="mt-3 font-heading text-2xl leading-snug text-text-primary">{skill.name}</h2>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">
-                      {skill.presentationSrc ? "Open the PowerPoint profile to view its latest slides." : slidePreview(skill.slides[0])}
-                    </p>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-text-secondary">{slidePreview(skill.slides[0])}</p>
                   <div className="mt-6 flex items-center justify-between gap-3">
                       <button type="button" onClick={() => openSkill(skill.id)} className="text-xs font-semibold uppercase tracking-[0.17em] text-accent transition hover:text-accent-bright">
                       Open profile <span aria-hidden="true">↗</span>
