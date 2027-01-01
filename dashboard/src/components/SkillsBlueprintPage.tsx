@@ -245,8 +245,8 @@ const skills: Skill[] = [
           src: cosoSlide04,
           alt: "COSO internal control components and principles",
           position: "right",
-          width: "20rem",
-          height: "20rem",
+          width: "28rem",
+          height: "28rem",
         },
       },
       {
@@ -650,6 +650,15 @@ export default function SkillsBlueprintPage() {
               slide.image.position !== "left" &&
               slide.image.position !== "bottom-right" &&
               sections.some((section) => section.columns);
+            const isCosoPrinciplesSlide =
+              selectedSkill.id === "coso-audit" && slideIndex === 2;
+            const slideGridLayoutClass = isCosoPrinciplesSlide
+              ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-rows-1 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)_minmax(20rem,1.2fr)]"
+              : hasRightColumnImage
+                ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(16rem,.9fr)] lg:grid-rows-1"
+                : hasSideImage
+                  ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1"
+                  : "grid-rows-1";
             const hasCustomImageSize = Boolean(slide.image?.width || slide.image?.height);
             const imageElement = slide.image ? (
               <img
@@ -686,7 +695,7 @@ export default function SkillsBlueprintPage() {
                     <span className="absolute left-[16%] top-[24%] h-2 w-2 rounded-full bg-accent shadow-[0_0_22px_var(--glow-accent-strong)]" />
                   </div>
                 )}
-                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${hasRightColumnImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : hasSideImage ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-1" : "grid-rows-1"}`}>
+                <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${slideGridLayoutClass}`}>
                   {slide.image?.position === "left" && imageElement}
                   <div className={`flex h-full min-h-0 min-w-0 flex-col ${hasRightColumnImage ? "lg:col-span-2" : ""}`}>
                     {!isCosoPresentation && (
