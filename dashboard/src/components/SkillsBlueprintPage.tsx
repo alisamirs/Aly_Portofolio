@@ -641,7 +641,7 @@ export default function SkillsBlueprintPage() {
                 src={slide.image.src}
                 alt={slide.image.alt}
                 className={isCosoPrinciplesSlide
-                  ? "h-full max-h-full w-full max-w-full object-contain sm:col-start-2"
+                  ? "h-full max-h-full w-full max-w-full object-contain sm:col-start-2 sm:-translate-y-20"
                   : hasCustomImageSize
                   ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : hasRightColumnImage ? "lg:justify-self-end" : "mx-auto"}`
                   : slide.image.position === "bottom-right"
