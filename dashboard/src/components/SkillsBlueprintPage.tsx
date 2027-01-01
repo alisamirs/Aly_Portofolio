@@ -200,7 +200,9 @@ const skills: Skill[] = [
               align: "left",
               spacingAfter: "medium",
               runs: [
-                { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013" },
+                { text: "Each of the five components of internal control contains principles. There are 17 new principles in COSO 2013 \n\n" },
+                { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning.\n\n" },
+                { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles.\n\n" },
               ],
             },
             {
@@ -208,36 +210,10 @@ const skills: Skill[] = [
               align: "justify",
               spacingAfter: "medium",
               runs: [
-                { text: "All 17 principles are suitable to all entities which means that if a relevant principle is not present and functioning, the associated component cannot be present and functioning." },
+                { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance.\n\n" },
+                { text: "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.\n\n" },
+                { text: "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.\n\n" },
               ],
-            },
-            {
-              size: "lg",
-              align: "left",
-              spacingAfter: "medium",
-              runs: [
-                { text: "There are 87 points of focus in COSO 2013; They represent the most significant characteristics of the 17 principles. They help to describe the principles." },
-              ],
-            },
-            {
-              size: "lg",
-              align: "justify",
-              spacingAfter: "medium",
-              runs: [
-                { text: "Management may determine that some of the points of focus are not suitable or relevant and may identify and consider others based on specific circumstance." },
-              ],
-            },
-            {
-              size: "lg",
-              align: "justify",
-              spacingAfter: "medium",
-              text: "Each principle has important characteristics, called attributes (Focus Point), which explain principles in greater detail.",
-            },
-            {
-              size: "lg",
-              align: "justify",
-              spacingAfter: "medium",
-              text: "The points of focus may assist management in designing, implementing and conducting internal control and in determining whether relevant principles are, in fact, present and functioning.",
             },
           ],
         }],
