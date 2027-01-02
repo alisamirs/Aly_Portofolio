@@ -154,7 +154,7 @@ const skills: Skill[] = [
         image: { src: cosoSlide01, alt: "COSO emblem", position: "right" },
       },
       {
-        eyebrow: "Overview",
+        eyebrow: "Objectives, Components, and Principles",
         heading: "COSO cube",
         content: [{
           paragraphs: [
@@ -189,7 +189,7 @@ const skills: Skill[] = [
         image: { src: cosoSlide02, alt: "COSO cube", position: "right" },
       },
       {
-        eyebrow: "Overview",
+        eyebrow: "Objectives, Components, and Principles",
         heading: "COSO cube",
         contentGrid: false,
         content: [{
@@ -226,120 +226,246 @@ const skills: Skill[] = [
         },
       },
       {
-        eyebrow: "",
+        eyebrow: "Objectives, Components, and Principles",
         heading: "COSO Objectives",
         contentGrid: true,
         content: [
           {
             heading: "Operations Objectives:",
             paragraphs: [
-              "They pertain to effectiveness and efficiency of the entity’s operations (its basic mission and vision), including operational and financial performance goals, and safeguarding assets against loss. e.g., improving financial performance, productivity, quality, environmental practices, innovation, and customer and employee satisfaction.",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "They pertain to effectiveness and efficiency of the entity’s operations (its basic mission and vision), including operational and financial performance goals, and safeguarding assets against loss. e.g., improving financial performance, productivity, quality, environmental practices, innovation, and customer and employee satisfaction.",
+              },
             ],
           },
           {
             heading: "Reporting Objectives:",
             paragraphs: [
-              "They pertain to the preparation of reports for use by organizations and stakeholders, they relate to financial or nonfinancial reporting and to internal or external reporting.",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "They pertain to the preparation of reports for use by organizations and stakeholders, they relate to financial or nonfinancial reporting and to internal or external reporting.",
+              },
             ],
           },
           {
             heading: "Compliance Objectives",
             paragraphs: [
-              "An entity must conduct activities in accordance with applicable laws and regulations, An entity must understand which laws, rules and regulations apply across the entity. e.g., Human resources, taxation, environmental compliance, etc.",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "An entity must conduct activities in accordance with applicable laws and regulations, An entity must understand which laws, rules and regulations apply across the entity. e.g., Human resources, taxation, environmental compliance, etc.",
+              },
             ],
           },
         ],
       },
       {
-        eyebrow: "",
+        eyebrow: "Preventive, Detective, and Corrective controls",
         heading: "Types of controls",
         content: [{
           columns: true,
           paragraphs: [
-            "The controls may be Preventive, Detective, and Corrective / limiting controls",
-            "Control activities can be either preventive or detective. The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. A preventive control activity prevents an entity from failing to achieve an objective or address a risk. A detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
-            "Management then completes and documents corrective actions to remediate internal control deficiencies on a timely basis. These corrective actions include resolution of audit findings. ",
+            {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            text:"The controls may be Preventive, Detective, and Corrective / limiting controls",
+            },
+            {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            text:"Control activities can be either preventive or detective. The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. A preventive control activity prevents an entity from failing to achieve an objective or address a risk. A detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
+            },
+            {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            text:"Management then completes and documents corrective actions to remediate internal control deficiencies on a timely basis. These corrective actions include resolution of audit findings. ",
+            },
           ],
         }],
       },
       {
-        eyebrow: "",
+        eyebrow: "Auditor's and Management responsibilities",
         heading: "Engagement and responsibilities summary",
         contentGrid: true,
         content: [
           {
             heading: "Responsibilities of the board of directors and those in charge of governance",
             paragraphs: [
-              "The bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "The bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+              },
             ],
           },
           {
             heading: "My responsibilities ",
             paragraphs: [
-              "My responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
-              "I conducted my audit in accordance with the Egyptian Auditing Standards No. 3000 “Assurance Engagements Other than Audits or Reviews of Historical Financial Information”. This standard requires to plan and perform procedures to obtain suitable assurance about the fairness of the Board’s assessment of the internal control related to the financial reporting, in all material respects, to achieve the related control objectives stated in the COSO 2013 framework.",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "My responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+              },
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "I conducted my audit in accordance with the Egyptian Auditing Standards No. 3000 “Assurance Engagements Other than Audits or Reviews of Historical Financial Information”. This standard requires to plan and perform procedures to obtain suitable assurance about the fairness of the Board’s assessment of the internal control related to the financial reporting, in all material respects, to achieve the related control objectives stated in the COSO 2013 framework.",
+              },
             ],
           },
         ],
       },
       {
-        eyebrow: "",
+        eyebrow: "Our audit scope",
         heading: "Audit scope",
         content: [{
-          heading: "Our audit scope",
           paragraphs: [
-            "to review the adequacy and suitability of the internal control framework adopted by the bank, based on the COSO 2013 model, ",
-            "to identify any areas for improvement or enhancement, to evaluate the effectiveness of the internal control system over financial reporting, including the design, implementation, and operation of the key controls identified in the report. ",
-            "to test the remediation plan and actions taken by the management to address the internal control deficiencies and gaps reported by the internal audit team.",
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "to review the adequacy and suitability of the internal control framework adopted by the bank, based on the COSO 2013 model, ",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "to identify any areas for improvement or enhancement, to evaluate the effectiveness of the internal control system over financial reporting, including the design, implementation, and operation of the key controls identified in the report. ",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "to test the remediation plan and actions taken by the management to address the internal control deficiencies and gaps reported by the internal audit team.",
+            },
           ],
         }],
         image: { src: cosoSlide08, alt: "Scope assessment illustration", position: "right" },
       },
       {
-        eyebrow: "",
+        eyebrow: "Evidence for testing of operating effectiveness",
         heading: "Data Validation ",
         content: [{
           paragraphs: [
-            "Me and my colleagues conducted data validation which involve getting the walk-though documentation related to RCMs to ensures that methods / controls are followed, supported by adequate supporting documents and reviewal.",
-            "We collected the proper evidence by selecting relevant sample from each control activity to assess if the process introduced in the RCMs are already in place",
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "Me and my colleagues conducted data validation which involve getting the walk-though documentation related to RCMs to ensures that methods / controls are followed, supported by adequate supporting documents and reviewal.",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "We collected the proper evidence by selecting relevant sample from each control activity to assess if the process introduced in the RCMs are already in place",
+            },
           ],
         }],
         image: { src: cosoSlide09, alt: "Data validation illustration", position: "right" },
       },
       {
-        eyebrow: "Trade Finance - RCM",
+        eyebrow: "Procedures & Findings",
         heading: "Procedures",
         contentGrid: true,
         content: [
           {
             columns: true,
+            heading: "Trade Finance - RCM",
             paragraphs: [
-              "TR.F: Ensure the compliance of all LCs / Guarantees with the international standards and local standards & to be limited within its rulings that comply with principles of Islamic Shari’a . (Control should include Rights and Obligations assertion, Documentation of compliance with principles of Islamic Shari’a and policy are not included in the Walkthrough)",
-              "TR.F: Ensure the Adequacy of implemented Tariff and the accuracy of commission applied to TF transactions (Control should include Rights and Obligations assertion.)",
-              "TR.F: Ensure the implementation of the SLA to guarantee the adequate and accuracy of docs acceptance (Control should include Rights and Obligations assertion.)",
-              "TR.F: Trade team is making the required proof for all chart of accounts & GLs related to Trade to make sure that all of these GLs are completely matching with core banking and reflected / mapped correctly by generating TW reports. (Control should include Presentation and Disclosure assertion.)",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "TR.F: Ensure the compliance of all LCs / Guarantees with the international standards and local standards & to be limited within its rulings that comply with principles of Islamic Shari’a . (Control should include Rights and Obligations assertion, Documentation of compliance with principles of Islamic Shari’a and policy are not included in the Walkthrough)",
+              },
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "TR.F: Ensure the Adequacy of implemented Tariff and the accuracy of commission applied to TF transactions (Control should include Rights and Obligations assertion.)",
+              },
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "TR.F: Ensure the implementation of the SLA to guarantee the adequate and accuracy of docs acceptance (Control should include Rights and Obligations assertion.)",
+              },
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "TR.F: Trade team is making the required proof for all chart of accounts & GLs related to Trade to make sure that all of these GLs are completely matching with core banking and reflected / mapped correctly by generating TW reports. (Control should include Presentation and Disclosure assertion.)",
+              },
             ],
           },
           {
             heading: "Credit policy - RCM",
             paragraphs: [
-              "C.P 1: Check for the new products / renewed products approved during the Year and sign-off on product manuals. (the control should include designing the product proposal and provide profitability simulation / Market scan)",
+              {
+                size: "lg",
+                align: "left",
+                spacingAfter: "medium",
+                text: "C.P 1: Check for the new products / renewed products approved during the Year and sign-off on product manuals. (the control should include designing the product proposal and provide profitability simulation / Market scan)",
+              },
             ],
           },
         ],
       },
       {
-        eyebrow: "Treasury - RCM",
+        eyebrow: "Procedures & Findings",
         heading: "Procedures",
         content: [{
           columns: true,
+          heading: "Treasury - RCM",
           paragraphs: [
-            "TREG.: Make sure CBE account is not overdrawn and Regulatory Reserve Requirements are met. (How to make sure that the CBE FCY reserve files is password protected to avoid any human error).",
-            "TREG.: All deals should be documented through mails, fax, or recorded landlines, Traders should close deals on recorded phones only. (How to make sure that the deals are recorded).",
-            "TREG.: All traders should abide within their authorized trading limits and the bank's credit limit to avoid commitments above ADIB's risk appetite. (Risk appetite framework not included in the walkthrough).",
-            "TREG.: Traders should abide with all CBE Regulations, through discussing any new regulation with Treasurer and concerned business units and adding them to dealer desk guide. (Checklist containing all the CBE circulars should be included in the walkthrough).",
-            "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
-            "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: Make sure CBE account is not overdrawn and Regulatory Reserve Requirements are met. (How to make sure that the CBE FCY reserve files is password protected to avoid any human error).",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: All deals should be documented through mails, fax, or recorded landlines, Traders should close deals on recorded phones only. (How to make sure that the deals are recorded).",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: All traders should abide within their authorized trading limits and the bank's credit limit to avoid commitments above ADIB's risk appetite. (Risk appetite framework not included in the walkthrough).",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: Traders should abide with all CBE Regulations, through discussing any new regulation with Treasurer and concerned business units and adding them to dealer desk guide. (Checklist containing all the CBE circulars should be included in the walkthrough).",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
+            },
+            {
+              size: "lg",
+              align: "left",
+              spacingAfter: "medium",
+              text: "TREG.: Review Funding And Liquidity Plan & check that it must include the following components: Significant MIS/reporting, significant roles and responsibilities including key decision makers and communication plan, overview of liquidity condition , description of Liquidity stress scenarios, stress test, requested deviations (if any), requested limits and rationale. (Shall obtain Liquidity stress scenarios and stress test).",
+            },
           ],
         }],
       },
