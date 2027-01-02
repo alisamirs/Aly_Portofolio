@@ -36,6 +36,7 @@ type SkillSlide = {
   heading: string;
   content: string | SkillSlideSection[];
   contentGrid?: boolean;
+  additionalContent?: string[];
   backgroundImage?: string;
   image?: {
     src: string;
@@ -292,13 +293,13 @@ const skills: Skill[] = [
         contentGrid: true,
         content: [
           {
-            heading: "Responsibilities of the board of directors and those charged with governance TCWG\n\n",
+            heading: "Responsibilities of the board of directors and those charged with governance TCWG",
             paragraphs: [
               {
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "\n\nThe bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+                text: "\nThe bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
               },
             ],
           },
@@ -309,7 +310,7 @@ const skills: Skill[] = [
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "\n\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+                text: "\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
               },
               {
                 size: "lg",
@@ -324,6 +325,11 @@ const skills: Skill[] = [
       {
         eyebrow: "Our audit scope",
         heading: "Audit scope",
+        additionalContent: [
+          "Our engagement was conducted to obtain assurance on the Board of Directors' assessment of the adequacy of the design and operating effectiveness of the Bank's internal control over financial reporting (ICFR) relating to significant operations as at 31 December 2025, in accordance with the COSO Internal Control – Integrated Framework (2013), pursuant to Article 125 of Central Bank and Banking System Law No. 194 of 2020 and the Central Bank of Egypt's instructions dated 4 August 2022.",
+          "For the purpose of this engagement, significant operations were identified by the Bank's management based on their potential impact on the Bank's financial statements.",
+          "The scope of our engagement was restricted to internal controls relevant to financial reporting and did not extend to providing an assurance conclusion on controls relating to the Bank's operational objectives or compliance objectives, notwithstanding their inclusion in the Board of Directors' overall assessment.",
+        ],
         content: [{
           paragraphs: [
             {
@@ -748,7 +754,11 @@ export default function SkillsBlueprintPage() {
               sections.some((section) => section.columns);
             const isCosoPrinciplesSlide =
               selectedSkill.id === "coso-audit" && slideIndex === 2;
-            const slideGridLayoutClass = isCosoPrinciplesSlide
+            const additionalContent = slide.additionalContent;
+            const hasAdditionalContent = Boolean(additionalContent?.length);
+            const slideGridLayoutClass = hasAdditionalContent
+              ? "grid-rows-[minmax(0,1fr)_auto_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-[minmax(0,1fr)_auto]"
+              : isCosoPrinciplesSlide
               ? "grid-rows-1"
               : hasRightColumnImage
                 ? "grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(16rem,.9fr)] lg:grid-rows-1"
@@ -945,6 +955,18 @@ export default function SkillsBlueprintPage() {
                     slide.image.position !== "bottom-right" &&
                     !isCosoPrinciplesSlide &&
                     imageElement}
+                  {additionalContent && (
+                    <div className="min-w-0 text-sm leading-relaxed text-text-secondary sm:text-base lg:col-span-2">
+                      {additionalContent.map((paragraph, paragraphIndex) => (
+                        <p
+                          key={`${selectedSkill.id}-${slideIndex}-additional-${paragraphIndex}`}
+                          className={paragraphIndex + 1 < additionalContent.length ? "mb-3" : undefined}
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 {isCosoPresentation && (
                   <span className="absolute bottom-3 left-4 z-10 font-mono text-[10px] text-text-muted">
