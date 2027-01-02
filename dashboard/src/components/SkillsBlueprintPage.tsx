@@ -641,7 +641,7 @@ export default function SkillsBlueprintPage() {
                 src={slide.image.src}
                 alt={slide.image.alt}
                 className={isCosoPrinciplesSlide
-                  ? "h-full max-h-full w-full max-w-full object-contain sm:col-start-2 sm:-translate-y-20"
+                  ? "h-full max-h-full w-full max-w-full object-contain"
                   : hasCustomImageSize
                   ? `max-h-full max-w-full object-contain ${slide.image.position === "bottom-right" ? "sm:col-start-2 sm:justify-self-end" : hasRightColumnImage ? "lg:justify-self-end" : "mx-auto"}`
                   : slide.image.position === "bottom-right"
@@ -693,58 +693,87 @@ export default function SkillsBlueprintPage() {
                     </h1>
                     <div className="mt-3 h-px w-16 shrink-0 bg-accent/60" />
                     <div className={`mt-3 min-h-0 flex-1 content-start overflow-hidden ${slide.contentGrid ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-col gap-3"}`}>
-                      {sections.map((section, sectionIndex) => (
-                        <div key={`${selectedSkill.id}-${slideIndex}-section-${sectionIndex}`} className="min-w-0">
-                          {section.heading && (
-                            <h2 className="mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm">
-                              {section.heading}
-                            </h2>
-                          )}
-                          <div className={section.columns
-                            ? isCosoPrinciplesSlide
-                              ? "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-3"
-                              : hasRightColumnImage
-                              ? "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-x-4"
-                              : "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4"
-                            : "flex flex-col"}>
-                            {section.paragraphs.map((paragraph, paragraphIndex) => {
-                              const formatting = typeof paragraph === "string" ? undefined : paragraph;
-                              const paragraphSizeClass = formatting?.size
-                                ? textRunSizeClasses[formatting.size]
-                                : "text-[10px] sm:text-xs lg:text-[13px]";
-                              return (
-                                <p
-                                  key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
-                                  className={`whitespace-pre-wrap ${paragraphSizeClass} leading-[1.3] text-text-secondary sm:leading-[1.35]`}
-                                  style={{
-                                    lineHeight: paragraphLineHeight(paragraph),
-                                    textAlign: formatting?.align,
-                                    marginBottom: paragraphSpacingValues[formatting?.spacingAfter ?? "medium"],
-                                  }}
-                                >
-                                  {typeof paragraph === "string" || "text" in paragraph
-                                    ? paragraphText(paragraph)
-                                    : paragraph.runs.map((run, runIndex) => (
-                                        <span
-                                          key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
-                                          className={[
-                                            run.font ? textRunFontClasses[run.font] : "",
-                                            run.size ? textRunSizeClasses[run.size] : "",
-                                          ].filter(Boolean).join(" ") || undefined}
-                                        >
-                                          {run.text}
-                                        </span>
-                                      ))}
-                                </p>
-                              );
-                            })}
-                            {section.columns &&
-                              (slide.image?.position === "bottom-right" || isCosoPrinciplesSlide) &&
-                              sectionIndex === sections.length - 1 &&
-                              imageElement}
+                      {sections.map((section, sectionIndex) => {
+                        const renderParagraph = (
+                          paragraph: SkillSlideParagraph,
+                          paragraphIndex: number,
+                        ) => {
+                          const formatting = typeof paragraph === "string" ? undefined : paragraph;
+                          const paragraphSizeClass = formatting?.size
+                            ? textRunSizeClasses[formatting.size]
+                            : "text-[10px] sm:text-xs lg:text-[13px]";
+
+                          return (
+                            <p
+                              key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}`}
+                              className={`whitespace-pre-wrap ${paragraphSizeClass} leading-[1.3] text-text-secondary sm:leading-[1.35]`}
+                              style={{
+                                lineHeight: paragraphLineHeight(paragraph),
+                                textAlign: formatting?.align,
+                                marginBottom: isCosoPrinciplesSlide
+                                  ? 0
+                                  : paragraphSpacingValues[formatting?.spacingAfter ?? "medium"],
+                              }}
+                            >
+                              {typeof paragraph === "string" || "text" in paragraph
+                                ? paragraphText(paragraph)
+                                : paragraph.runs.map((run, runIndex) => (
+                                    <span
+                                      key={`${selectedSkill.id}-${slideIndex}-${sectionIndex}-${paragraphIndex}-${runIndex}`}
+                                      className={[
+                                        run.font ? textRunFontClasses[run.font] : "",
+                                        run.size ? textRunSizeClasses[run.size] : "",
+                                      ].filter(Boolean).join(" ") || undefined}
+                                    >
+                                      {run.text}
+                                    </span>
+                                  ))}
+                            </p>
+                          );
+                        };
+
+                        return (
+                          <div key={`${selectedSkill.id}-${slideIndex}-section-${sectionIndex}`} className="min-w-0">
+                            {section.heading && (
+                              <h2 className="mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm">
+                                {section.heading}
+                              </h2>
+                            )}
+                            {isCosoPrinciplesSlide ? (
+                              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <div className="flex min-w-0 flex-col gap-4">
+                                  {section.paragraphs.map((paragraph, paragraphIndex) =>
+                                    paragraphIndex % 2 === 0
+                                      ? renderParagraph(paragraph, paragraphIndex)
+                                      : null,
+                                  )}
+                                </div>
+                                <div className="flex min-w-0 flex-col gap-4">
+                                  {section.paragraphs.map((paragraph, paragraphIndex) =>
+                                    paragraphIndex % 2 === 1
+                                      ? renderParagraph(paragraph, paragraphIndex)
+                                      : null,
+                                  )}
+                                  {imageElement}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className={section.columns
+                                ? hasRightColumnImage
+                                  ? "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-x-4"
+                                  : "grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4"
+                                : "flex flex-col"}
+                              >
+                                {section.paragraphs.map(renderParagraph)}
+                                {section.columns &&
+                                slide.image?.position === "bottom-right" &&
+                                  sectionIndex === sections.length - 1 &&
+                                  imageElement}
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                     {!isCosoPresentation && <div className="mt-4 flex shrink-0 flex-wrap items-center gap-3">
                       {slideIndex > 0 && (
