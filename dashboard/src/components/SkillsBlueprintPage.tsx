@@ -36,7 +36,7 @@ type SkillSlide = {
   heading: string;
   content: string | SkillSlideSection[];
   contentGrid?: boolean;
-  additionalContent?: string[];
+  additionalContent?: SkillSlideParagraph[];
   backgroundImage?: string;
   image?: {
     src: string;
@@ -326,9 +326,36 @@ const skills: Skill[] = [
         eyebrow: "Our audit scope",
         heading: "Audit scope",
         additionalContent: [
-          "Our engagement was conducted to obtain assurance on the Board of Directors' assessment of the adequacy of the design and operating effectiveness of the Bank's internal control over financial reporting (ICFR) relating to significant operations as at 31 December 2025, in accordance with the COSO Internal Control – Integrated Framework (2013), pursuant to Article 125 of Central Bank and Banking System Law No. 194 of 2020 and the Central Bank of Egypt's instructions dated 4 August 2022.",
-          "For the purpose of this engagement, significant operations were identified by the Bank's management based on their potential impact on the Bank's financial statements.",
-          "The scope of our engagement was restricted to internal controls relevant to financial reporting and did not extend to providing an assurance conclusion on controls relating to the Bank's operational objectives or compliance objectives, notwithstanding their inclusion in the Board of Directors' overall assessment.",
+          {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            runs: [
+              {
+                text: "Our engagement was conducted to obtain assurance on the Board of Directors' assessment of the adequacy of the design and operating effectiveness of the Bank's internal control over financial reporting (ICFR) relating to significant operations, in accordance with the COSO Internal Control – Integrated Framework (2013), pursuant to Article 125 of Central Bank and Banking System Law No. 194 of 2020 and the Central Bank of Egypt's instructions dated 4 August 2022.",
+              },
+            ],
+          },
+          {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            runs: [
+              {
+                text: "For the purpose of this engagement, significant operations were identified by the Bank's management based on their potential impact on the Bank's financial statements.",
+              },
+            ],
+          },
+          {
+            size: "lg",
+            align: "left",
+            spacingAfter: "medium",
+            runs: [
+              {
+                text: "The scope of our engagement was restricted to internal controls relevant to financial reporting.",
+              },
+            ],
+          },
         ],
         content: [{
           paragraphs: [
@@ -956,15 +983,39 @@ export default function SkillsBlueprintPage() {
                     !isCosoPrinciplesSlide &&
                     imageElement}
                   {additionalContent && (
-                    <div className="min-w-0 text-sm leading-relaxed text-text-secondary sm:text-base lg:col-span-2">
-                      {additionalContent.map((paragraph, paragraphIndex) => (
-                        <p
-                          key={`${selectedSkill.id}-${slideIndex}-additional-${paragraphIndex}`}
-                          className={paragraphIndex + 1 < additionalContent.length ? "mb-3" : undefined}
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
+                    <div className="min-w-0 lg:col-span-2">
+                      {additionalContent.map((paragraph, paragraphIndex) => {
+                        const formatting = typeof paragraph === "string" ? undefined : paragraph;
+                        const paragraphSizeClass = formatting?.size
+                          ? textRunSizeClasses[formatting.size]
+                          : "text-sm sm:text-base";
+
+                        return (
+                          <p
+                            key={`${selectedSkill.id}-${slideIndex}-additional-${paragraphIndex}`}
+                            className={`leading-relaxed text-text-secondary ${paragraphSizeClass}`}
+                            style={{
+                              lineHeight: paragraphLineHeight(paragraph),
+                              textAlign: formatting?.align,
+                              marginBottom: paragraphSpacingValues[formatting?.spacingAfter ?? "none"],
+                            }}
+                          >
+                            {typeof paragraph === "string" || "text" in paragraph
+                              ? paragraphText(paragraph)
+                              : paragraph.runs.map((run, runIndex) => (
+                                  <span
+                                    key={`${selectedSkill.id}-${slideIndex}-additional-${paragraphIndex}-${runIndex}`}
+                                    className={[
+                                      run.font ? textRunFontClasses[run.font] : "",
+                                      run.size ? textRunSizeClasses[run.size] : "",
+                                    ].filter(Boolean).join(" ") || undefined}
+                                  >
+                                    {run.text}
+                                  </span>
+                                ))}
+                          </p>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
