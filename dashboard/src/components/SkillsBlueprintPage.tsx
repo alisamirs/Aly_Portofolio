@@ -222,7 +222,7 @@ const skills: Skill[] = [
           alt: "COSO internal control components and principles",
           position: "right",
           width: "100%",
-          height: "min(28vh, 18rem)",
+          height: "min(30vh, 20rem)",
         },
       },
       {
