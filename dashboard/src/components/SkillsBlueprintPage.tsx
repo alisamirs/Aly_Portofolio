@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import cosoSlide01 from "../assets/blueprint/coso-slide-01.png";
 import cosoSlide02 from "../assets/blueprint/coso-slide-02.png";
 import cosoSlide04 from "../assets/blueprint/coso-slide-04.png";
-import cosoSlide08 from "../assets/blueprint/coso-slide-08.jpeg";
+import cosoAuditScope from "../assets/blueprint/coso-audit-scope.png";
 import cosoSlide09 from "../assets/blueprint/coso-slide-09.jpeg";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
@@ -275,13 +275,7 @@ const skills: Skill[] = [
             size: "lg",
             align: "left",
             spacingAfter: "medium",
-            text:"The controls may be Preventive, Detective, and Corrective / limiting controls",
-            },
-            {
-            size: "lg",
-            align: "left",
-            spacingAfter: "medium",
-            text:"Control activities can be either preventive or detective. The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. A preventive control activity prevents an entity from failing to achieve an objective or address a risk. A detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
+            text:"\n\nControl activities can be either preventive or detective. \n\n The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. \n\n A preventive control activity prevents an entity from failing to achieve an objective or address a risk. \n\nA detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
             },
             {
             size: "lg",
@@ -298,7 +292,7 @@ const skills: Skill[] = [
         contentGrid: true,
         content: [
           {
-            heading: "Responsibilities of the board of directors and those in charge of governance",
+            heading: "Responsibilities of the board of directors and those charged with governance TCWG\n\n",
             paragraphs: [
               {
                 size: "lg",
@@ -309,7 +303,7 @@ const skills: Skill[] = [
             ],
           },
           {
-            heading: "My responsibilities ",
+            heading: "My responsibilities\n\n",
             paragraphs: [
               {
                 size: "lg",
@@ -352,7 +346,7 @@ const skills: Skill[] = [
             },
           ],
         }],
-        image: { src: cosoSlide08, alt: "Scope assessment illustration", position: "right" },
+        image: { src: cosoAuditScope, alt: "Audit scope illustration", position: "right" },
       },
       {
         eyebrow: "Evidence for testing of operating effectiveness",
