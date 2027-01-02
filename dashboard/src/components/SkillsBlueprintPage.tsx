@@ -299,7 +299,7 @@ const skills: Skill[] = [
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "\nThe bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+                text: "\nThe bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control, and An assessment of the deficiencies in the design of internal control.",
               },
             ],
           },
@@ -310,7 +310,7 @@ const skills: Skill[] = [
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+                text: "\n\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
               },
               {
                 size: "lg",
