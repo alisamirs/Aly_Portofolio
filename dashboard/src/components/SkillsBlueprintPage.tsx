@@ -275,7 +275,7 @@ const skills: Skill[] = [
             size: "lg",
             align: "left",
             spacingAfter: "medium",
-            text:"\n\nControl activities can be either preventive or detective. \n\n The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. \n\n A preventive control activity prevents an entity from failing to achieve an objective or address a risk. \n\nA detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
+            text:"Control activities can be either preventive or detective. \n\n The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. \n\n A preventive control activity prevents an entity from failing to achieve an objective or address a risk. \n\nA detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
             },
             {
             size: "lg",
@@ -298,18 +298,18 @@ const skills: Skill[] = [
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "The bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
+                text: "\n\nThe bank’s board of directors is responsible for implementing and maintaining effective internal control over financial reporting. The board of directors is also responsible for assessing the adequacy of the design and implementation of its internal control as of December 31, 2023, and An assessment of the deficiencies in the design of internal control.",
               },
             ],
           },
           {
-            heading: "My responsibilities\n\n",
+            heading: "My responsibilities",
             paragraphs: [
               {
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "My responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+                text: "\n\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
               },
               {
                 size: "lg",
