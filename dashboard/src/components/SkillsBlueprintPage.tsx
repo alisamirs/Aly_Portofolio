@@ -276,7 +276,7 @@ const skills: Skill[] = [
             size: "lg",
             align: "left",
             spacingAfter: "medium",
-            text:"Control activities can be either preventive or detective. \n\n The main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. \n\n A preventive control activity prevents an entity from failing to achieve an objective or address a risk. \n\nA detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
+            text:"Control activities can be either preventive or detective. \n\nThe main difference between preventive and detective control activities is the timing of a control activity within an entity’s operations. \n\n A preventive control activity prevents an entity from failing to achieve an objective or address a risk. \n\nA detective control activity discovers when an entity is not achieving an objective or addressing a risk before the entity’s operation has concluded and corrects the actions so that the entity achieves the objective or addresses the risk.",
             },
             {
             size: "lg",
@@ -784,7 +784,7 @@ export default function SkillsBlueprintPage() {
             const additionalContent = slide.additionalContent;
             const hasAdditionalContent = Boolean(additionalContent?.length);
             const slideGridLayoutClass = hasAdditionalContent
-              ? "grid-rows-[minmax(0,1fr)_auto_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-[minmax(0,1fr)_auto]"
+              ? "content-start grid-rows-[auto_auto_auto] lg:grid-cols-[minmax(0,1.1fr)_minmax(16rem,.9fr)] lg:grid-rows-[auto_auto]"
               : isCosoPrinciplesSlide
               ? "grid-rows-1"
               : hasRightColumnImage
@@ -834,7 +834,7 @@ export default function SkillsBlueprintPage() {
                 )}
                 <div className={`relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl items-center gap-4 ${slideGridLayoutClass}`}>
                   {slide.image?.position === "left" && imageElement}
-                  <div className={`flex h-full min-h-0 min-w-0 flex-col ${hasRightColumnImage && !isCosoPrinciplesSlide ? "lg:col-span-2" : ""}`}>
+                  <div className={`flex ${hasAdditionalContent ? "h-auto" : "h-full"} min-h-0 min-w-0 flex-col ${hasRightColumnImage && !isCosoPrinciplesSlide ? "lg:col-span-2" : ""}`}>
                     {!isCosoPresentation && (
                     <p className="font-mono text-xs tracking-[0.3em] text-accent/70">
                       SKILL PROFILE / {String(activeIndex + 1).padStart(2, "0")}
