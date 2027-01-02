@@ -3,7 +3,7 @@ import cosoSlide01 from "../assets/blueprint/coso-slide-01.png";
 import cosoSlide02 from "../assets/blueprint/coso-slide-02.png";
 import cosoSlide04 from "../assets/blueprint/coso-slide-04.png";
 import cosoAuditScope from "../assets/blueprint/coso-audit-scope.png";
-import cosoSlide09 from "../assets/blueprint/coso-slide-09.jpeg";
+import cosoControlTesting from "../assets/blueprint/coso-control-testing.png";
 import { ThemePicker } from "./ThemePicker";
 import { SoundtrackControl } from "../study-music/components/SoundtrackControl";
 
@@ -310,7 +310,7 @@ const skills: Skill[] = [
                 size: "lg",
                 align: "left",
                 spacingAfter: "medium",
-                text: "\n\nMy responsibilities are to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
+                text: "\n\nMy responsibilities is to reach a suitable assurance of the adequacy of the design and implementation of the internal control based on the COSO 2013 framework.",
               },
               {
                 size: "lg",
@@ -400,7 +400,11 @@ const skills: Skill[] = [
             },
           ],
         }],
-        image: { src: cosoSlide09, alt: "Data validation illustration", position: "right" },
+        image: {
+          src: cosoControlTesting,
+          alt: "Comparison of Test of Design (TOD) and Test of Operating Effectiveness (TOE)",
+          position: "right",
+        },
       },
       {
         eyebrow: "Procedures & Findings",
