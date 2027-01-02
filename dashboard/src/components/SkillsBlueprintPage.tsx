@@ -861,7 +861,10 @@ export default function SkillsBlueprintPage() {
                         return (
                           <div key={`${selectedSkill.id}-${slideIndex}-section-${sectionIndex}`} className="min-w-0">
                             {section.heading && (
-                              <h2 className="mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm">
+                              <h2 className={isCosoPresentation
+                                ? "mb-2 text-left text-base font-semibold leading-snug text-text-primary sm:text-lg"
+                                : "mb-1 text-[11px] font-semibold leading-snug text-text-primary sm:text-xs lg:text-sm"}
+                              >
                                 {section.heading}
                               </h2>
                             )}
